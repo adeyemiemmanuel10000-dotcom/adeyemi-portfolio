@@ -10,3 +10,5 @@ body{--accent:#ff6b00}
 .filters button.active:hover{color:var(--bg)}
 .preview:focus-visible{outline-offset:-4px}
 @media(max-width:550px){.filters button{padding:12px}.workintro,aside section{padding:22px}.projecthead b{font-size:17px}.projecthead p{font-size:12px}.hero{min-height:390px}}
+
+.project:not(.in-view) .overlay{animation-play-state:paused}
