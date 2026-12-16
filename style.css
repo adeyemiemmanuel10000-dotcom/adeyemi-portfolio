@@ -27,3 +27,5 @@ body{--accent:#ff6b00}
 @keyframes ambient{50%{opacity:.25}}
 @keyframes cover-drift{0%,100%{transform:scale(1.015) translateY(0)}50%{transform:scale(1.035) translateY(-.35%)}}
 @keyframes scan-cover{0%,100%{transform:translateY(-45%);opacity:0}50%{transform:translateY(45%);opacity:1}}
+
+.avatar{width:min(90%,390px);perspective:800px}.avatar img{aspect-ratio:1.094;object-fit:contain;border:0;border-radius:20px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}.about-portrait{display:block;width:76px;height:76px;object-fit:cover;border-radius:50%;margin:16px 0}.bubbles{z-index:1}.annotation{left:0;z-index:2}
