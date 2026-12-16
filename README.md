@@ -1,1 +1,3 @@
-# adeyemi-portfolio
+# Adeyemi portfolio — development checkpoint
+Run `npm start` and visit http://localhost:3000, or open index.html directly. Railway can run npm start with its PORT environment variable. No dependencies.
+This checkpoint uses plain HTML/CSS/JS rather than Next.js to make preview and deployment simple. All eight supplied project covers and external Behance links are included. Motion is preliminary: image reveals, hover zoom, a decorative rotating ring, a tap ripple, shine and pulse overlays. Independent phone, finger, modal and icon animation requires asset separation and remains unfinished. The hero uses the supplied portrait, not the final 3D avatar. Timskill cover was cropped to exclude the notification. Testimonials and development projects await real content. Timskill is provisionally categorized as graphic design. No deployment performed.
