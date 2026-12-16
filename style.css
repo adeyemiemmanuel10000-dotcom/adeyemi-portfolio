@@ -32,3 +32,7 @@ body{--accent:#ff6b00}
 
 /* Compact reference-aligned proportions; preserve complete artwork */
 .layout{grid-template-columns:minmax(0,41.5fr) minmax(0,58.5fr)}#works,aside{min-width:0}.workintro{padding:22px 5%}.workintro h2{font-size:clamp(23px,2.25vw,36px)}.preview{aspect-ratio:16/9;display:grid;place-items:center}.preview img{width:100%;height:100%;object-fit:contain;animation:none!important;transform:none!important}.preview .overlay,.preview .motion-accent{display:none}.avatar{width:min(68%,300px)}.projecthead b{font-size:17px}.projecthead p{font-size:12px}.projecthead>span,.projecthead>div{padding:10px}.filters button{padding:12px 13px}@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.avatar{width:min(65%,260px)}}
+
+/* Microtube: reconstructed logo behind clipped original phone and copy */
+.project-motion-4{aspect-ratio:1728/885}.micro-scene{position:absolute;inset:0;overflow:hidden;background:#091620;pointer-events:none}.micro-mark{position:absolute;width:94%;height:auto;left:26%;top:-37%;animation:micro-rotate 15s linear infinite}.micro-foreground{position:absolute;inset:0;background:url('assets/project-4.webp') center/100% 100% no-repeat;clip-path:polygon(0 0,30% 0,30% 28%,43% 28%,43% 53%,0 53%,0 75%,43% 75%,43% 89%,0 89%,0 100%,52% 100%,58% 15%,60% 10%,64% 8%,69% 8%,88% 14%,92% 18%,94% 25%,93% 37%,88% 100%,0 100%)}
+@keyframes micro-rotate{to{transform:rotate(360deg)}}.project:not(.in-view) .micro-mark{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.micro-scene{display:none}}
