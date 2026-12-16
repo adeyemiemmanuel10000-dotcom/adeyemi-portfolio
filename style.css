@@ -12,3 +12,18 @@ body{--accent:#ff6b00}
 @media(max-width:550px){.filters button{padding:12px}.workintro,aside section{padding:22px}.projecthead b{font-size:17px}.projecthead p{font-size:12px}.hero{min-height:390px}}
 
 .project:not(.in-view) .overlay{animation-play-state:paused}
+
+/* Individual cover treatments: non-destructive motion on flattened artwork */
+.preview .motion-accent{position:absolute;pointer-events:none;inset:0}
+.project-motion-1 .motion-accent{background:radial-gradient(ellipse at 65% 65%,#ffc08720,transparent 65%);animation:ambient 5s ease-in-out infinite}
+.project-motion-2 img{animation:cover-drift 7s ease-in-out infinite}
+.project-motion-3 img{animation:cover-drift 9s ease-in-out infinite reverse}
+.project-motion-4 .ring{border-style:dotted;animation-duration:12s}
+.project-motion-5 .motion-accent{background:linear-gradient(0deg,transparent 45%,#c8a5ff20 50%,transparent 55%);animation:scan-cover 6s ease-in-out infinite}
+.project-motion-6 .tap{animation-duration:2s}
+.project-motion-7 img{animation:cover-drift 8s ease-in-out infinite}
+.project-motion-8 img{animation:cover-drift 6s ease-in-out infinite}
+.project:not(.in-view) .motion-accent,.project:not(.in-view) img{animation-play-state:paused}
+@keyframes ambient{50%{opacity:.25}}
+@keyframes cover-drift{0%,100%{transform:scale(1.015) translateY(0)}50%{transform:scale(1.035) translateY(-.35%)}}
+@keyframes scan-cover{0%,100%{transform:translateY(-45%);opacity:0}50%{transform:translateY(45%);opacity:1}}
