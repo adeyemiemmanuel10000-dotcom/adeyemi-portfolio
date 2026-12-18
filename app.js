@@ -30,13 +30,16 @@ function scene(p,i) {
   const micro = p.micro ? '<span class="micro-scene"><svg class="micro-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4599e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 16"/><circle cx="50" cy="50" r="34" fill="#536f84"/><path d="M39 30 Q35 28 36 34 L36 66 Q36 72 42 68 L69 54 Q75 50 69 46 Z" fill="#4599e6" stroke="#06111d" stroke-width="5"/></svg><span class="micro-logo"></span><span class="micro-copy"></span><span class="micro-badge micro-badge-1"></span><span class="micro-badge micro-badge-2"></span><span class="micro-phone"></span></span>' : '';
   return '<a class="preview project-motion-'+(i+1)+'" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener" aria-label="View '+p.name+' on Behance" style="--matte:'+p.matte+'"><span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img src="'+src+'" alt="'+p.name+' project preview" loading="'+(i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+'</span></span></a>';
 }
+function progressCard(){
+ return '<article class="wip-card" aria-label="Work in progress"><div class="wip-head"><span>'+String(projects.length+1).padStart(2,'0')+'</span><div><b>Work in progress</b><p>More case studies coming soon</p></div><span aria-hidden="true">•••</span></div><div class="wip-art"><h3>More projects coming soon</h3><p>New work is in the making.</p><div class="wip-tape" aria-hidden="true"><div class="wip-track">'+Array.from({length:8},()=>'<span>WORK IN PROGRESS</span>').join('')+'</div></div></div><div class="wip-footer"><span aria-hidden="true">+</span> MORE WORK COMING SOON</div></article>';
+}
 function render() {
   document.querySelectorAll('.project').forEach(e=>{motionObserver.unobserve(e);revealObserver.unobserve(e)});
   const selected=projects.map((p,i)=>({p,i})).filter(({i})=>active===categories[0]||(active===categories[1]&&i!==7)||(active===categories[3]&&i===7));
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i})=>
     '<article class="project" data-project="'+i+'"><a class="projecthead" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
-  ).join('')||'<section>Development projects coming soon.</section>';
+  ).join('')+((active===categories[0]||active===categories[2])?progressCard():'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project').forEach(e=>{motionObserver.observe(e)});
 }
