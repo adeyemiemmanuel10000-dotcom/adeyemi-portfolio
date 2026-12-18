@@ -36,3 +36,38 @@ body{--accent:#ff6b00}
 /* Microtube: reconstructed logo behind clipped original phone and copy */
 .project-motion-4{aspect-ratio:1728/885}.micro-scene{position:absolute;inset:0;overflow:hidden;background:#091620;pointer-events:none}.micro-mark{position:absolute;width:94%;height:auto;left:26%;top:-37%;animation:micro-rotate 15s linear infinite}.micro-foreground{position:absolute;inset:0;background:url('assets/project-4.webp') center/100% 100% no-repeat;clip-path:polygon(0 0,30% 0,30% 28%,43% 28%,43% 53%,0 53%,0 75%,43% 75%,43% 89%,0 89%,0 100%,52% 100%,58% 15%,60% 10%,64% 8%,69% 8%,88% 14%,92% 18%,94% 25%,93% 37%,88% 100%,0 100%)}
 @keyframes micro-rotate{to{transform:rotate(360deg)}}.project:not(.in-view) .micro-mark{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.micro-scene{display:none}}
+
+
+/* Keep every mobile section inside the viewport, without clipping content. */
+@media (max-width:900px) {
+  html { scroll-padding-top: 112px; }
+  header { padding:12px 5%; gap:10px; flex-wrap:wrap; }
+  nav { order:3; flex:0 0 100%; min-width:0; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:13px; }
+  main { margin-inline:0; min-width:0; }
+  .layout { grid-template-columns:minmax(0,1fr); }
+  aside, #works, #projects, .project, .workintro, .wide, .steps, .step { min-width:0; max-width:100%; }
+  .strip { flex-wrap:wrap; gap:6px 12px; }
+  .strip span { min-width:0; overflow-wrap:anywhere; }
+  .bubbles { max-width:min(100%,260px); }
+  .filters { flex-wrap:wrap; overflow:visible; }
+  .filters button { flex:1 1 auto; min-width:0; white-space:normal; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tablehead, .projecthead { grid-template-columns:55px minmax(0,1fr) minmax(0,24%) 45px; }
+  .projecthead > * { min-width:0; overflow-wrap:anywhere; }
+  .preview { min-width:0; max-width:100%; }
+  .preview img { min-width:0; min-height:0; max-width:100%; max-height:100%; }
+  .steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .step { border-bottom:1px solid var(--line); }
+  .contact h2, .contact p { overflow-wrap:anywhere; }
+  footer { gap:8px 12px; flex-wrap:wrap; }
+}
+@media (max-width:550px) {
+  header { padding:12px 16px; }
+  nav { font-size:12px; gap:8px 12px; }
+  .hero { padding-inline:16px; }
+  .workintro, aside section, .wide { padding-inline:20px; }
+  .tablehead, .projecthead { grid-template-columns:38px minmax(0,1fr) 35px; }
+  .tablehead span, .projecthead > span { padding-inline:8px; }
+  .steps { grid-template-columns:minmax(0,1fr); }
+  .step { border-right:0; }
+  .step:last-child { border-bottom:0; }
+}
