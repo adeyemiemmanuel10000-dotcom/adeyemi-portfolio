@@ -199,8 +199,8 @@ $('projects').addEventListener('click',e=>{
  e.preventDefault();
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
- projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener">View case study ↗</a></div><img class="sheet-image" src="assets/project-'+(i+1)+'.webp" alt="'+p.name+' project preview">';
- projectDialog.showModal();document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
+ projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener">See the full work ↗</a></div><img class="sheet-image" src="assets/project-'+(i+1)+'.webp" alt="'+p.name+' project preview">';
+ projectDialog.showModal();projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
 });
 projectDialog.querySelector('.sheet-close').addEventListener('click',closeProject);
 projectDialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});
