@@ -206,14 +206,25 @@ projectDialog.querySelector('.sheet-close').addEventListener('click',closeProjec
 projectDialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});
 projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProject()});
 
-/* Scroll-linked upward curtain on project artwork, independent of artwork motion. */
+/* One-time, full-card curtain reveal, reset only on page reload. */
 (() => {
- const style=document.createElement('style');
- style.textContent='#projects .project{position:relative;top:auto;animation:none;opacity:1;transform:none}.preview .work-curtain{position:absolute;inset:-2px;background:var(--bg);z-index:9;pointer-events:none;transform:translate3d(0,var(--curtain-y,0%),0);will-change:transform;transition:transform .48s cubic-bezier(.22,.61,.36,1)}.preview:focus-visible .work-curtain{transform:translateY(-101%)}@media(prefers-reduced-motion:reduce){.work-curtain{display:none}}';
- document.head.append(style);
- const works=$('works'), list=$('projects');let frame=0;
- function draw(){frame=0;const bottom=desktop.matches?Math.min(innerHeight,works.getBoundingClientRect().bottom):innerHeight;const top=desktop.matches?Math.max(0,works.getBoundingClientRect().top):header.getBoundingClientRect().bottom;
- list.querySelectorAll('.preview').forEach(preview=>{let cover=preview.querySelector('.work-curtain');if(!cover){cover=document.createElement('span');cover.className='work-curtain';cover.setAttribute('aria-hidden','true');preview.append(cover)}const b=preview.getBoundingClientRect();const distance=Math.max(1,Math.max(b.height,(bottom-top)*.95));const progress=Math.max(0,Math.min(1,(bottom-b.top-12)/distance));cover.style.setProperty('--curtain-y',(-103*progress)+'%')});}
- function queue(){if(!frame)frame=requestAnimationFrame(draw)}
- window.addEventListener('scroll',queue,{capture:true,passive:true});window.addEventListener('resize',queue,{passive:true});new MutationObserver(queue).observe(list,{childList:true});draw();
+ const list=$('projects'), revealed=new Set();
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const preview=entry.target, id=preview.closest('[data-project]').dataset.project;
+   revealed.add(id); observer.unobserve(preview);
+   const curtain=preview.querySelector('.work-curtain');
+   if(curtain){curtain.classList.add('is-revealed');setTimeout(()=>curtain.remove(),1900);}
+  }
+ },{threshold:0,rootMargin:'0px 0px -12% 0px'});
+ function prepare(){
+  list.querySelectorAll('.preview').forEach(preview=>{
+   const id=preview.closest('[data-project]').dataset.project;
+   if(revealed.has(id)||reducedMotion.matches||preview.querySelector('.work-curtain'))return;
+   const curtain=document.createElement('span');curtain.className='work-curtain';curtain.setAttribute('aria-hidden','true');preview.append(curtain);observer.observe(preview);
+  });
+ }
+ new MutationObserver(records=>{for(const record of records)for(const node of record.removedNodes)if(node.nodeType===1)node.querySelectorAll('.preview').forEach(p=>observer.unobserve(p));prepare();}).observe(list,{childList:true});
+ prepare();
 })();
