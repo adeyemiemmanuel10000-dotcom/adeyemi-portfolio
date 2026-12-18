@@ -109,3 +109,57 @@ function setCurrentNav(){const hash=location.hash||'#works';document.querySelect
 window.addEventListener('hashchange',setCurrentNav);setCurrentNav();
 const desktop=matchMedia('(min-width: 901px)');
 document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(desktop.matches)$('works').scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'})});
+
+
+/* Following label, only when a real mouse/trackpad and motion preference allow.
+   Preserve native pointer behavior on form fields, focus and touch surfaces. */
+(() => {
+  const media = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const root = document.documentElement;
+  const cursor = document.createElement('div');
+  cursor.className = 'portfolio-pointer';
+  cursor.setAttribute('aria-hidden','true');
+  cursor.innerHTML = '<span class="pointer-arrow"></span><span class="pointer-label">You</span>';
+  document.body.append(cursor);
+  const label = cursor.querySelector('.pointer-label');
+  let active = false, lastX = 0, lastY = 0, frame = 0, labelText = 'You';
+  function hide(){
+    active=false;root.classList.remove('pointer-active');
+    cursor.classList.remove('is-visible','is-pressed','is-project');
+    if(frame){cancelAnimationFrame(frame);frame=0}
+  }
+  function hit(x,y){
+    const target=document.elementFromPoint(x,y);
+    if(!target || target.closest('input,textarea,select,[contenteditable="true"],iframe,.portfolio-splash'))return null;
+    return target;
+  }
+  function draw(){
+    frame=0;
+    if(!active || !media.matches)return;
+    const target=hit(lastX,lastY);
+    if(!target || lastX<0 || lastY<0 || lastX>=document.documentElement.clientWidth || lastY>=innerHeight){hide();return}
+    const project=target.closest('.project');
+    const nextText=project?'See work':'You';
+    if(nextText!==labelText){label.textContent=nextText;labelText=nextText}
+    cursor.classList.toggle('is-project',!!project);
+    cursor.classList.toggle('flip-x',lastX>document.documentElement.clientWidth-115);
+    cursor.classList.toggle('flip-y',lastY>innerHeight-45);
+    cursor.style.transform='translate3d('+lastX+'px,'+lastY+'px,0)';
+    root.classList.add('pointer-active');cursor.classList.add('is-visible');
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+  window.addEventListener('pointermove',e=>{
+    if(!media.matches || e.pointerType!=='mouse'){hide();return}
+    lastX=e.clientX;lastY=e.clientY;active=true;queue();
+  },{passive:true});
+  window.addEventListener('pointerdown',e=>{if(active&&e.pointerType==='mouse')cursor.classList.add('is-pressed')},{passive:true});
+  window.addEventListener('pointerup',()=>cursor.classList.remove('is-pressed'),{passive:true});
+  window.addEventListener('pointercancel',hide,{passive:true});
+  document.addEventListener('pointerout',e=>{if(!e.relatedTarget)hide()},{passive:true});
+  window.addEventListener('scroll',()=>{if(active)queue()},{capture:true,passive:true});
+  window.addEventListener('resize',()=>{if(active)queue()},{passive:true});
+  window.addEventListener('blur',hide);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
+  document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Escape')hide()});
+  media.addEventListener('change',hide);
+})();
