@@ -613,3 +613,7 @@ body.preview-open{overflow:hidden}
 #projects .preview .work-curtain.is-revealed{transform:translateY(-105%);opacity:0}
 #projects .preview:focus-visible .work-curtain{opacity:0;transform:translateY(-105%)}
 @media(prefers-reduced-motion:reduce){#projects .preview .work-curtain{display:none}}
+
+/* Subtle dotted drafting grid behind the selected-work introduction. */
+#works .workintro{background-color:#0e0f10;background-image:radial-gradient(circle,rgba(255,255,255,.065) 1.5px,transparent 1.9px);background-size:16px 16px;background-position:8px 8px}
+body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gradient(circle,rgba(0,0,0,.075) 1.5px,transparent 1.9px)}
