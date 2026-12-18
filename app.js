@@ -38,7 +38,7 @@ function render() {
     '<article class="project" data-project="'+i+'"><a class="projecthead" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
   ).join('')||'<section>Development projects coming soon.</section>';
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
-  document.querySelectorAll('.project').forEach(e=>{revealObserver.observe(e);motionObserver.observe(e)});
+  document.querySelectorAll('.project').forEach(e=>{motionObserver.observe(e)});
 }
 categories.forEach(c=>{
   const button=document.createElement('button');
@@ -205,3 +205,15 @@ $('projects').addEventListener('click',e=>{
 projectDialog.querySelector('.sheet-close').addEventListener('click',closeProject);
 projectDialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});
 projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProject()});
+
+/* Scroll-linked upward curtain on project artwork, independent of artwork motion. */
+(() => {
+ const style=document.createElement('style');
+ style.textContent='#projects .project{position:relative;top:auto;animation:none;opacity:1;transform:none}.preview .work-curtain{position:absolute;inset:0;background:#0e0f10;z-index:8;pointer-events:none;transform:translate3d(0,var(--curtain-y,0%),0);will-change:transform}.preview:focus-visible .work-curtain{transform:translateY(-101%)}@media(prefers-reduced-motion:reduce){.work-curtain{display:none}}';
+ document.head.append(style);
+ const works=$('works'), list=$('projects');let frame=0;
+ function draw(){frame=0;const bottom=desktop.matches?Math.min(innerHeight,works.getBoundingClientRect().bottom):innerHeight;const top=desktop.matches?Math.max(0,works.getBoundingClientRect().top):header.getBoundingClientRect().bottom;
+ list.querySelectorAll('.preview').forEach(preview=>{let cover=preview.querySelector('.work-curtain');if(!cover){cover=document.createElement('span');cover.className='work-curtain';cover.setAttribute('aria-hidden','true');preview.append(cover)}const b=preview.getBoundingClientRect();const distance=Math.max(1,Math.min(b.height,(bottom-top)*.7));const progress=Math.max(0,Math.min(1,(bottom-b.top)/distance));cover.style.setProperty('--curtain-y',(-101*progress)+'%')});}
+ function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+ window.addEventListener('scroll',queue,{capture:true,passive:true});window.addEventListener('resize',queue,{passive:true});new MutationObserver(queue).observe(list,{childList:true});draw();
+})();
