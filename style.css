@@ -563,3 +563,27 @@ nav{gap:clamp(10px,3vw,42px)}
 
 .workintro h1 em{background-size:145% 100%;animation:amber-flow 6s ease-in-out infinite;-webkit-text-fill-color:transparent;}
 @media(prefers-reduced-motion:reduce){.workintro h1 em{animation:none;background-size:100% 100%;}}
+
+/* Stack cards within the existing desktop scroll pane and mobile page. */
+#projects{position:relative;isolation:isolate}
+#projects .project{position:sticky;top:42px;background:var(--panel);opacity:1;transform:none;z-index:1;box-shadow:0 -5px 18px #0002}
+.tablehead{z-index:5}
+@media(max-width:900px){#projects .project{top:calc(var(--nav-height,90px) + 8px)}}
+.project-dialog{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;width:min(960px,100%);max-width:100%;max-height:92dvh;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--panel);color:var(--fg);overflow:auto;overscroll-behavior:contain}
+.project-dialog[open]{animation:sheet-up .38s cubic-bezier(.2,.8,.2,1) both}
+.project-dialog::backdrop{background:#000a;animation:sheet-fade .3s both}
+.project-dialog.closing{animation:sheet-down .28s ease-in both}
+.sheet-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2;font:12px monospace}
+.sheet-close{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:50%;width:40px;height:40px}
+.sheet-content{padding:24px}
+.sheet-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sheet-heading h2{font-size:clamp(26px,5vw,42px);margin:4px 0}
+.sheet-heading p{margin:0;color:var(--muted)}
+.sheet-link{display:inline-block;background:var(--fg);color:var(--bg);padding:14px 20px;border-radius:6px;white-space:nowrap}
+.sheet-image{display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain;background:var(--bg);border-radius:10px}
+body.preview-open{overflow:hidden}
+@keyframes sheet-up{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes sheet-down{to{transform:translateY(105%)}}
+@keyframes sheet-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:550px){.sheet-heading{align-items:flex-start;flex-direction:column}.sheet-content{padding:16px}}
+@media(prefers-reduced-motion:reduce){#projects .project{position:relative;top:auto}.project-dialog[open],.project-dialog.closing,.project-dialog::backdrop{animation:none}}
