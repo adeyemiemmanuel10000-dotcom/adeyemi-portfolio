@@ -338,3 +338,83 @@ body.light .filters button.active,body.light .filters button.active:hover{color:
 @keyframes pay-title-backdrop{0%,6%{opacity:1;transform:scaleX(1)}23%,94%{opacity:0;transform:scaleX(1)}100%{opacity:1;transform:scaleX(1)}}
 @keyframes pay-title-in{0%,5%{opacity:0;transform:translateY(1.8%)}20%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(1.8%)}}
 .contact.reveal{animation:section-rise .6s cubic-bezier(.2,.7,.2,1) both,contact-amber 8s ease-in-out infinite}
+
+/* Blue pointer feedback on fine-pointer devices. The normal cursor remains
+   available on touch, text inputs and when reduced motion is requested. */
+body{--hover-blue:#2496f4;--hover-blue-text:#62b9ff}
+body.light{--hover-blue:#0873d3;--hover-blue-text:#075eaf}
+.portfolio-pointer{
+  display:none;position:fixed;top:0;left:0;width:15px;height:20px;
+  z-index:90;pointer-events:none!important;opacity:0;visibility:hidden;
+  will-change:transform;transition:opacity .1s ease,visibility .1s;
+  filter:drop-shadow(0 2px 3px #0004);
+}
+.portfolio-pointer .pointer-arrow{
+  position:absolute;top:0;left:0;width:14px;height:20px;
+  background:#167fe4;clip-path:polygon(0 0,100% 65%,60% 65%,65% 100%,44% 100%,34% 70%,0 92%);
+}
+.portfolio-pointer .pointer-label{
+  position:absolute;top:12px;left:13px;display:flex;align-items:center;gap:5px;
+  padding:6px 10px;border-radius:999px;background:#167fe4;color:white;
+  white-space:nowrap;font-size:12px;font-weight:600;line-height:1;
+  box-shadow:0 2px 9px #0003;transition:background .18s,transform .18s;
+}
+.portfolio-pointer .pointer-label::before{content:'';width:6px;height:6px;border-radius:50%;background:white;opacity:.9;flex:none}
+.portfolio-pointer.is-project .pointer-label{background:#0963c6}
+.portfolio-pointer.is-pressed .pointer-label{transform:scale(.93)}
+.portfolio-pointer.flip-x .pointer-label{left:auto;right:15px}
+.portfolio-pointer.flip-y .pointer-label{top:auto;bottom:20px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .portfolio-pointer{display:block}
+  .portfolio-pointer.is-visible{opacity:1;visibility:visible}
+  html.pointer-active,html.pointer-active body,html.pointer-active body *{cursor:none!important}
+}
+
+/* Actual project hover: crisp blue focus corners and title emphasis. */
+.preview::after{
+  content:'';position:absolute;inset:9px;z-index:5;pointer-events:none;
+  color:var(--hover-blue);opacity:0;transition:opacity .24s ease;
+  background:
+    linear-gradient(currentColor,currentColor) top left/16px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) top left/2px 16px no-repeat,
+    linear-gradient(currentColor,currentColor) top right/16px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) top right/2px 16px no-repeat,
+    linear-gradient(currentColor,currentColor) bottom left/16px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) bottom left/2px 16px no-repeat,
+    linear-gradient(currentColor,currentColor) bottom right/16px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) bottom right/2px 16px no-repeat;
+}
+.project:focus-within .preview::after{opacity:1}
+.project:focus-within .projecthead b,.project:focus-within .projecthead>span:last-child{color:var(--hover-blue-text)}
+@media(hover:hover) and (pointer:fine){
+  .project:hover .preview::after{opacity:1}
+  .project:hover .projecthead b,.project:hover .projecthead>span:last-child{color:var(--hover-blue-text)}
+  .preview:hover img{filter:none}
+}
+
+/* Your About section uses its own forest-green drafting grid. */
+#about-details{
+  --warm-1:#ffd3a0;--warm-2:#ff9c46;--warm-3:#ffca72;--accent:#d5f7dc;
+  position:relative;overflow:hidden;isolation:isolate;text-align:center;
+  background-color:#124b35;
+  background-image:
+    radial-gradient(ellipse at 50% 18%,#3a865f55 0%,transparent 68%),
+    linear-gradient(#c2f4d51c 1px,transparent 1px),
+    linear-gradient(90deg,#c2f4d51c 1px,transparent 1px),
+    linear-gradient(#c2f4d50a 1px,transparent 1px),
+    linear-gradient(90deg,#c2f4d50a 1px,transparent 1px);
+  background-size:100% 100%,56px 56px,56px 56px,14px 14px,14px 14px;
+  background-position:center,center,center,center,center;
+  color:#f6fff7;padding:clamp(30px,4.5vw,54px) clamp(22px,3.1vw,42px);
+  border-color:#4b775c;
+}
+#about-details small{color:#c1e9cd;letter-spacing:.15em}
+#about-details .about-portrait{width:86px;height:86px;margin:20px auto 16px;border:2px solid #e5ffea99;box-shadow:0 10px 25px #00291d66}
+#about-details h2{margin:12px auto 16px;max-width:440px}
+#about-details p{color:#e0f0df;max-width:440px;margin:0 auto 23px;line-height:1.65}
+.about-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+#about-details .pill{border-color:#b4dfb785;color:#f4fff5;background:#0c382b66;padding:10px 18px}
+#about-details .about-hello{background:#d8f4ca;border-color:#d8f4ca;color:#173b23;font-weight:700}
+#about-details .pill:hover,#about-details .pill:focus-visible{background:#f3ffed;border-color:#f3ffed;color:#153623}
+@media(max-width:550px){#about-details{padding:34px 22px}#about-details .about-portrait{width:82px;height:82px}}
+@media(prefers-reduced-motion:reduce){.portfolio-pointer{display:none!important}.preview::after{transition:none}}
