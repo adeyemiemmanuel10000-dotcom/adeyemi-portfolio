@@ -123,3 +123,15 @@ body.light header { background-color:rgba(248,247,244,.84); }
 @media (prefers-reduced-motion:reduce) {
   .portfolio-starting .portfolio-splash { display:none; }
 }
+
+/* Work has priority in the document; keep the original desktop split. */
+.layout {
+  grid-template-areas:"profile work";
+}
+.layout > #works { grid-area:work; }
+.layout > aside { grid-area:profile; }
+.workintro h1 { font-size:clamp(23px,2.25vw,36px); }
+@media (max-width:900px) {
+  .layout { grid-template-areas:"work" "profile"; }
+  .layout > aside { border-top:1px solid var(--line); }
+}
