@@ -1,5 +1,111 @@
-const projects=[['Woojer','E-commerce website redesign','Web · E-commerce','255052859/Woojer-Ecomerce-Website-Redesign','shine'],['HarvestIQ','AI-powered agricultural platform','Mobile · AgriTech','252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform','shine'],['ALIX','Service booking and verification platform','Mobile · Marketplace','251908617/Service-Booking-Platform-%28Alix%29','shine'],['Microtube','Watch, share and connect','Mobile · Entertainment','249938885/Microtube-Mobile-App','ring'],['PurplePay','Escrow and transaction dashboard','Dashboard · Fintech','252237395/Purplepay-Dashboard','shine'],['Paytech','Trading and digital asset experience','Mobile · Fintech','255196725/Paytech-Fintech-and-Crypto-app-ui','tap'],['On Time Logistics','Streamlined shipping experience','Web · Logistics','254789249/On-Time-Logistics','dot'],['Timskill Agency','Visual case study for a marketing agency','Case study design','255424015/Case-Study-Design-For-Timskill-Agency','shine']];
-const $=id=>document.getElementById(id);const categories=['All works','UI/UX Design','Development','Graphic Design'];let active=categories[0];function render(){const selected=projects.map((p,i)=>({p,i})).filter(({i})=>active===categories[0]||(active===categories[1]&&i!==7)||(active===categories[3]&&i===7));$('count').textContent=String(selected.length).padStart(2,'0');$('projects').innerHTML=selected.map(({p,i})=>`<article class="project"><a class="projecthead" href="https://www.behance.net/gallery/${p[3]}" target="_blank" rel="noopener"><span>${String(i+1).padStart(2,'0')}</span><div><b>${p[0]}</b><p>${p[1]}</p></div><span>${p[2]}</span><span>↗</span></a><a class="preview project-motion-${i+1}" href="https://www.behance.net/gallery/${p[3]}" target="_blank" rel="noopener" aria-label="View ${p[0]} on Behance"><img src="assets/project-${i+1}.webp" alt="${p[0]} project preview" loading="${i===0?'eager':'lazy'}"><span class="overlay ${p[4]}"></span><span class="motion-accent" aria-hidden="true"></span>${i===3?`<span class="micro-scene" aria-hidden="true"><svg class="micro-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4599e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 16"/><circle cx="50" cy="50" r="34" fill="#536f84"/><path d="M39 30 Q35 28 36 34 L36 66 Q36 72 42 68 L69 54 Q75 50 69 46 Z" fill="#4599e6" stroke="#091620" stroke-width="5"/></svg><span class="micro-foreground"></span></span>`:""}</a></article>`).join('')||'<section>Development projects coming soon.</section>';document.querySelectorAll('#filters button[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===active);b.setAttribute('aria-pressed',String(b.dataset.filter===active))});document.querySelectorAll('.project').forEach(e=>{observer.observe(e);motionObserver.observe(e)});}
-const motionObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in-view',e.isIntersecting)),{rootMargin:'80px'});const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}),{threshold:.08});categories.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.dataset.filter=c;b.onclick=()=>{active=c;render()};$('filters').append(b)});const theme=document.createElement('button');function syncTheme(light){document.body.classList.toggle('light',light);theme.textContent=light?'☾ Dark':'☀ Light';theme.setAttribute('aria-pressed',String(light))}let savedTheme=false;try{savedTheme=localStorage.getItem('portfolio-theme')==='light'}catch{}syncTheme(savedTheme);theme.onclick=()=>{const light=!document.body.classList.contains('light');syncTheme(light);try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}};$('filters').append(theme);render();const steps=[['Discover','Understand the audience and problem.'],['Define','Set goals and map the experience.'],['Design','Create and test clear interfaces.'],['Build','Bring approved designs to life.'],['Refine','Test, improve and polish.']];$('steps').innerHTML=steps.map((s,i)=>`<div class="step"><small>0${i+1}</small><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');const tools=['Figma','Framer','WordPress','FigJam','Photoshop','Canva','Claude Code','Notion'];function showTools(){const q=$('search').value.toLowerCase();$('tools').replaceChildren(...tools.filter(t=>t.toLowerCase().includes(q)).map(t=>{const s=document.createElement('span');s.textContent=t;return s}))}$('search').oninput=showTools;showTools();
+const projects = [
+  {name:'Woojer', description:'E-commerce website redesign', type:'Web · E-commerce', link:'255052859/Woojer-Ecomerce-Website-Redesign', width:1080, height:1350, matte:'linear-gradient(145deg,#493823,#191411 75%)', parts:['fire']},
+  {name:'HarvestIQ', description:'AI-powered agricultural platform', type:'Mobile · AgriTech', link:'252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform', width:1920, height:2017, matte:'#aff2d0', parts:['harvest-mask','harvest-phone','harvest-icon-mask','harvest-icon']},
+  {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:2048, height:1349, matte:'#d9d9d9', parts:['alix-mask','alix-screen alix-one','alix-screen alix-two','alix-screen alix-three','alix-screen alix-four']},
+  {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:2048, height:1049, matte:'#06111d', parts:[], micro:true},
+  {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:['purple-modal']},
+  {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
+  {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
+  {name:'Timskill Agency', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1449, height:790, matte:'#ffffff', parts:['agency-google-mask','agency-upwork-mask','agency-meta-mask','agency-google','agency-upwork','agency-meta']}
+];
+const $ = id => document.getElementById(id);
+const categories = ['All works','UI/UX Design','Development','Graphic Design'];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let active = categories[0];
 
-const heroAvatar=document.querySelector('.avatar');if(heroAvatar&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){heroAvatar.addEventListener('pointermove',e=>{const b=heroAvatar.getBoundingClientRect();heroAvatar.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*12+'deg');heroAvatar.style.setProperty('--rx',(-((e.clientY-b.top)/b.height-.5)*12)+'deg')});heroAvatar.addEventListener('pointerleave',()=>{heroAvatar.style.setProperty('--rx','0deg');heroAvatar.style.setProperty('--ry','0deg')})}
+const motionObserver = new IntersectionObserver(entries => entries.forEach(e => {
+  e.target.classList.toggle('in-view', e.isIntersecting);
+}), {rootMargin:'40px 0px'});
+const revealObserver = new IntersectionObserver(entries => entries.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('reveal'); revealObserver.unobserve(e.target); }
+}), {threshold:.07});
+const introObserver = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('intro-in-view'); introObserver.unobserve(e.target); }
+}), {threshold:.15});
+
+function scene(p,i) {
+  const src = 'assets/project-'+(i+1)+'.webp';
+  const width = p.micro ? 100 : Math.min(100, p.width/p.height*56.25);
+  const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
+  const micro = p.micro ? '<span class="micro-scene"><svg class="micro-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4599e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 16"/><circle cx="50" cy="50" r="34" fill="#536f84"/><path d="M39 30 Q35 28 36 34 L36 66 Q36 72 42 68 L69 54 Q75 50 69 46 Z" fill="#4599e6" stroke="#06111d" stroke-width="5"/></svg><span class="micro-logo"></span><span class="micro-copy"></span><span class="micro-badge micro-badge-1"></span><span class="micro-badge micro-badge-2"></span><span class="micro-phone"></span></span>' : '';
+  return '<a class="preview project-motion-'+(i+1)+'" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener" aria-label="View '+p.name+' on Behance" style="--matte:'+p.matte+'"><span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img src="'+src+'" alt="'+p.name+' project preview" loading="'+(i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+'</span></span></a>';
+}
+function render() {
+  document.querySelectorAll('.project').forEach(e=>{motionObserver.unobserve(e);revealObserver.unobserve(e)});
+  const selected=projects.map((p,i)=>({p,i})).filter(({i})=>active===categories[0]||(active===categories[1]&&i!==7)||(active===categories[3]&&i===7));
+  $('count').textContent=String(selected.length).padStart(2,'0');
+  $('projects').innerHTML=selected.map(({p,i})=>
+    '<article class="project"><a class="projecthead" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
+  ).join('')||'<section>Development projects coming soon.</section>';
+  document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
+  document.querySelectorAll('.project').forEach(e=>{revealObserver.observe(e);motionObserver.observe(e)});
+}
+categories.forEach(c=>{
+  const button=document.createElement('button');
+  button.type='button';button.textContent=c;button.dataset.filter=c;
+  button.onclick=()=>{active=c;render()};
+  $('filters').append(button);
+});
+const themeButtons = ['Dark','Light'].map((name,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=(i===0?'☾ ':'☀ ')+name;
+  b.setAttribute('aria-label',name+' theme');
+  b.onclick=()=>{syncTheme(i===1);try{localStorage.setItem('portfolio-theme',i===1?'light':'dark')}catch{}};
+  $('theme-switch').append(b);return b;
+});
+function syncTheme(light){
+  document.body.classList.toggle('light',light);
+  themeButtons.forEach((b,i)=>{const selected=(i===1)===light;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});
+}
+let savedTheme=false;try{savedTheme=localStorage.getItem('portfolio-theme')==='light'}catch{}
+syncTheme(savedTheme);
+render();
+
+const steps=[['Discover','Understand the audience and problem.'],['Define','Set goals and map the experience.'],['Design','Create and test clear interfaces.'],['Build','Bring approved designs to life.'],['Refine','Test, improve and polish.']];
+$('steps').innerHTML=steps.map((s,i)=>'<div class="step" style="--delay:'+i*65+'ms"><small>0'+(i+1)+'</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
+const tools=[
+ ['Figma','Interface design, design systems and interactive prototypes.'],
+ ['Framer','Responsive websites and interactive experiences.'],
+ ['WordPress','Content-driven websites and site management.'],
+ ['FigJam','Brainstorming, user journeys and collaborative planning.'],
+ ['Photoshop','Image editing, creative composition and visual assets.'],
+ ['Canva','Graphic layouts and social content.'],
+ ['Claude Code','Code assistance, implementation and debugging.'],
+ ['Notion','Project organization, documentation and notes.']
+];
+let selectedTool='Figma';
+function showTools(){
+ const q=$('search').value.trim().toLowerCase(),list=tools.filter(([name])=>name.toLowerCase().includes(q));
+ if(!list.some(([name])=>name===selectedTool)) selectedTool=list[0]?.[0]||'';
+ $('tools').replaceChildren(...list.map(([name])=>{
+   const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(name===selectedTool));
+   b.onclick=()=>{selectedTool=name;updateToolDetail()};return b;
+ }));
+ updateToolDetail();
+}
+function updateToolDetail(){
+ $('tools').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===selectedTool)));
+ const selected=tools.find(([name])=>name===selectedTool);const d=$('tool-detail');
+ d.replaceChildren();
+ if(!selected){d.textContent='No matching tools.';return}
+ const title=document.createElement('b');title.textContent=selected[0];
+ const desc=document.createElement('p');desc.textContent=selected[1];
+ d.append(title,desc);
+ d.classList.remove('tool-reveal');void d.offsetWidth;d.classList.add('tool-reveal');
+}
+$('search').oninput=showTools;showTools();
+
+document.querySelectorAll('.wide,.step,.service,.workintro,#about-details').forEach(e=>{e.classList.add('section-motion');revealObserver.observe(e)});
+const hero=document.querySelector('.hero');
+introObserver.observe(hero);
+const heroAvatar=document.querySelector('.avatar');
+if(heroAvatar&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+ heroAvatar.addEventListener('pointermove',e=>{const b=heroAvatar.getBoundingClientRect();heroAvatar.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*12+'deg');heroAvatar.style.setProperty('--rx',(-((e.clientY-b.top)/b.height-.5)*12)+'deg')});
+ heroAvatar.addEventListener('pointerleave',()=>{heroAvatar.style.setProperty('--rx','0deg');heroAvatar.style.setProperty('--ry','0deg')});
+}
+const header=document.querySelector('header'),strip=document.querySelector('.strip');
+function measurePanels(){document.documentElement.style.setProperty('--nav-height',header.getBoundingClientRect().height+'px');document.documentElement.style.setProperty('--strip-height',strip.getBoundingClientRect().height+'px')}
+measurePanels();if('ResizeObserver' in window){const sizeObserver=new ResizeObserver(measurePanels);sizeObserver.observe(header);sizeObserver.observe(strip)}
+function setCurrentNav(){const hash=location.hash||'#works';document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')===hash||hash==='#about-details'&&a.getAttribute('href')==='#about')a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',setCurrentNav);setCurrentNav();
+const desktop=matchMedia('(min-width: 901px)');
+document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(desktop.matches)$('works').scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'})});
