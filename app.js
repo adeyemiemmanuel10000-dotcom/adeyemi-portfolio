@@ -60,8 +60,16 @@ let savedTheme=false;try{savedTheme=localStorage.getItem('portfolio-theme')==='l
 syncTheme(savedTheme);
 render();
 
-const steps=[['Discover','Understand the audience and problem.'],['Define','Set goals and map the experience.'],['Design','Create and test clear interfaces.'],['Build','Bring approved designs to life.'],['Refine','Test, improve and polish.']];
-$('steps').innerHTML=steps.map((s,i)=>'<div class="step" style="--delay:'+i*65+'ms"><small>0'+(i+1)+'</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
+const steps=[
+ ['Discover','Listen, research and understand what people need.','discover'],
+ ['Explore','Map ideas and compare possible ways to solve the problem.','explore'],
+ ['Define','Turn the best direction into a clear plan and user journey.','define'],
+ ['Design','Bring the idea to life with thoughtful interfaces and prototypes.','design'],
+ ['Refine','Test the experience, iterate and polish the finishing details.','refine']
+];
+$('steps').innerHTML=steps.map((s,i)=>'<article class="step" style="--delay:'+i*85+'ms;--step-index:'+i+'"><img class="step-art" src="assets/process-'+s[2]+'.webp" alt="" loading="lazy"><small>0'+(i+1)+'</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');
+motionObserver.observe(document.querySelector('.process-art'));
+document.querySelectorAll('.step').forEach(e=>motionObserver.observe(e));
 const tools=[
  ['Figma','Interface design, design systems and interactive prototypes.'],
  ['Framer','Responsive websites and interactive experiences.'],
@@ -72,29 +80,37 @@ const tools=[
  ['Claude Code','Code assistance, implementation and debugging.'],
  ['Notion','Project organization, documentation and notes.']
 ];
+const toolArtwork={
+ 'Figma':'figma','Framer':'framer','WordPress':'wordpress','FigJam':'figjam',
+ 'Photoshop':'photoshop','Canva':'canva','Claude Code':'claude','Notion':'notion'
+};
+function toolImage(name){
+ const img=document.createElement('img');img.src='assets/tool-'+toolArtwork[name]+'.webp';
+ img.alt='';img.width=58;img.height=58;img.loading='lazy';img.className='tool-logo';return img;
+}
 let selectedTool='Figma';
 function showTools(){
  const q=$('search').value.trim().toLowerCase(),list=tools.filter(([name])=>name.toLowerCase().includes(q));
  if(!list.some(([name])=>name===selectedTool)) selectedTool=list[0]?.[0]||'';
  $('tools').replaceChildren(...list.map(([name])=>{
-   const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(name===selectedTool));
+   const b=document.createElement('button');b.type='button';b.dataset.tool=name;const label=document.createElement('span');label.textContent=name;b.append(label,toolImage(name));b.setAttribute('aria-pressed',String(name===selectedTool));
    b.onclick=()=>{selectedTool=name;updateToolDetail()};return b;
  }));
  updateToolDetail();
 }
 function updateToolDetail(){
- $('tools').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===selectedTool)));
+ $('tools').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===selectedTool)));
  const selected=tools.find(([name])=>name===selectedTool);const d=$('tool-detail');
  d.replaceChildren();
  if(!selected){d.textContent='No matching tools.';return}
  const title=document.createElement('b');title.textContent=selected[0];
  const desc=document.createElement('p');desc.textContent=selected[1];
- d.append(title,desc);
+ const info=document.createElement('div');info.append(title,desc);d.append(toolImage(selectedTool),info);
  d.classList.remove('tool-reveal');void d.offsetWidth;d.classList.add('tool-reveal');
 }
 $('search').oninput=showTools;showTools();
 
-document.querySelectorAll('.wide,.step,.service,.workintro,#about-details').forEach(e=>{e.classList.add('section-motion');revealObserver.observe(e)});
+document.querySelectorAll('.wide,.step,.pricing-card,.service,.workintro,#about-details').forEach(e=>{e.classList.add('section-motion');revealObserver.observe(e)});
 const hero=document.querySelector('.hero');
 introObserver.observe(hero);
 const heroAvatar=document.querySelector('.avatar');
@@ -163,3 +179,4 @@ document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(
   document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Escape')hide()});
   media.addEventListener('change',hide);
 })();
+
