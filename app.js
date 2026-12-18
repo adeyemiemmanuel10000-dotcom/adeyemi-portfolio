@@ -209,11 +209,11 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 /* Scroll-linked upward curtain on project artwork, independent of artwork motion. */
 (() => {
  const style=document.createElement('style');
- style.textContent='#projects .project{position:relative;top:auto;animation:none;opacity:1;transform:none}.preview .work-curtain{position:absolute;inset:0;background:#0e0f10;z-index:8;pointer-events:none;transform:translate3d(0,var(--curtain-y,0%),0);will-change:transform}.preview:focus-visible .work-curtain{transform:translateY(-101%)}@media(prefers-reduced-motion:reduce){.work-curtain{display:none}}';
+ style.textContent='#projects .project{position:relative;top:auto;animation:none;opacity:1;transform:none}.preview .work-curtain{position:absolute;inset:-2px;background:var(--bg);z-index:9;pointer-events:none;transform:translate3d(0,var(--curtain-y,0%),0);will-change:transform;transition:transform .48s cubic-bezier(.22,.61,.36,1)}.preview:focus-visible .work-curtain{transform:translateY(-101%)}@media(prefers-reduced-motion:reduce){.work-curtain{display:none}}';
  document.head.append(style);
  const works=$('works'), list=$('projects');let frame=0;
  function draw(){frame=0;const bottom=desktop.matches?Math.min(innerHeight,works.getBoundingClientRect().bottom):innerHeight;const top=desktop.matches?Math.max(0,works.getBoundingClientRect().top):header.getBoundingClientRect().bottom;
- list.querySelectorAll('.preview').forEach(preview=>{let cover=preview.querySelector('.work-curtain');if(!cover){cover=document.createElement('span');cover.className='work-curtain';cover.setAttribute('aria-hidden','true');preview.append(cover)}const b=preview.getBoundingClientRect();const distance=Math.max(1,Math.min(b.height,(bottom-top)*.7));const progress=Math.max(0,Math.min(1,(bottom-b.top)/distance));cover.style.setProperty('--curtain-y',(-101*progress)+'%')});}
+ list.querySelectorAll('.preview').forEach(preview=>{let cover=preview.querySelector('.work-curtain');if(!cover){cover=document.createElement('span');cover.className='work-curtain';cover.setAttribute('aria-hidden','true');preview.append(cover)}const b=preview.getBoundingClientRect();const distance=Math.max(1,Math.max(b.height,(bottom-top)*.95));const progress=Math.max(0,Math.min(1,(bottom-b.top-12)/distance));cover.style.setProperty('--curtain-y',(-103*progress)+'%')});}
  function queue(){if(!frame)frame=requestAnimationFrame(draw)}
  window.addEventListener('scroll',queue,{capture:true,passive:true});window.addEventListener('resize',queue,{passive:true});new MutationObserver(queue).observe(list,{childList:true});draw();
 })();
