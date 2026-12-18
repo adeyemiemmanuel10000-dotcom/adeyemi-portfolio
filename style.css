@@ -617,3 +617,22 @@ body.preview-open{overflow:hidden}
 /* Subtle dotted drafting grid behind the selected-work introduction. */
 #works .workintro{background-color:#0e0f10;background-image:radial-gradient(circle,rgba(255,255,255,.065) 1.5px,transparent 1.9px);background-size:16px 16px;background-position:8px 8px}
 body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gradient(circle,rgba(0,0,0,.075) 1.5px,transparent 1.9px)}
+
+/* Portfolio refinement: accessible filters, editorial service labels and contact. */
+.tool-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tool-filters button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:5px;padding:10px 14px;font:inherit;font-size:13px;min-height:44px;transition:background .2s,color .2s}
+.tool-filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.tool-filters button:focus-visible,.process-cta:focus-visible{outline:2px solid #2496f4;outline-offset:3px}
+.pricing-number{display:block;color:var(--muted);font:11px monospace;letter-spacing:.09em;margin-bottom:14px}
+.pricing-heading{min-height:190px}
+.process-cta{position:relative;overflow:hidden}
+.process-cta span{display:inline-block;transition:transform .3s}
+.process-cta:hover span{transform:translate(3px,3px)}
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#ffffff25 1px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(110deg,transparent 25%,black)}
+.contact h2{text-wrap:balance;letter-spacing:-.06em}
+.contact .pill{transition:transform .25s,box-shadow .25s}
+.contact .pill:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0003}
+@media(max-width:900px){.pricing-heading{min-height:0}}
+@media(max-width:550px){.tool-filters{gap:6px}.tool-filters button{padding:9px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.contact .pill,.process-cta span,.tool-filters button{transition:none}}
