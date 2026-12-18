@@ -636,3 +636,22 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 @media(max-width:900px){.pricing-heading{min-height:0}}
 @media(max-width:550px){.tool-filters{gap:6px}.tool-filters button{padding:9px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.contact .pill,.process-cta span,.tool-filters button{transition:none}}
+
+/* Work-in-progress reference card */
+.wip-card{color:#fafafa;background:#101112;border:1px solid #303133;overflow:hidden;container-type:inline-size}
+.wip-head{display:grid;grid-template-columns:12% 1fr 12%;align-items:stretch;border-bottom:1px solid #303133;background:#0e0f10}
+.wip-head>span{display:grid;place-items:center;color:#929294;font-size:clamp(14px,3.2cqw,25px)}
+.wip-head>div{border-inline:1px solid #303133;padding:4% 6%;min-width:0}
+.wip-head b{font-size:clamp(18px,4.5cqw,38px);letter-spacing:-.045em}
+.wip-head p{color:#99999b;margin:6px 0 0;font-size:clamp(13px,3.4cqw,28px)}
+.wip-art,.wip-footer{background-color:#141516;background-image:radial-gradient(circle,#363739 1.5px,transparent 2px);background-size:4cqw 4cqw}
+.wip-art{position:relative;aspect-ratio:4/3;overflow:hidden;text-align:center;padding:10% 3% 0}
+.wip-art h3{margin:0;color:#fff;font-size:clamp(20px,4.8cqw,42px);letter-spacing:-.045em;line-height:1.15}
+.wip-art p{margin:2.5% 0;color:#99999b;font-size:clamp(14px,3.8cqw,30px)}
+.wip-tape{position:absolute;left:-15%;width:130%;top:43%;transform:rotate(-8deg);overflow:hidden}
+.wip-track{display:flex;width:max-content;gap:1.2cqw;animation:wip-slide 12s linear infinite}
+.wip-track span{display:grid;place-items:center;flex:none;width:52cqw;height:15cqw;background:#ffda18;color:#151515;font-size:3.5cqw;font-weight:800;letter-spacing:.12em;clip-path:polygon(0 25%,7% 0,20% 0,15% 25%,29% 25%,36% 0,49% 0,44% 25%,58% 25%,65% 0,78% 0,73% 25%,87% 25%,94% 0,100% 0,100% 75%,93% 100%,80% 100%,85% 75%,71% 75%,64% 100%,51% 100%,56% 75%,42% 75%,35% 100%,22% 100%,27% 75%,13% 75%,6% 100%,0 100%)}
+@keyframes wip-slide{to{transform:translateX(-53.2cqw)}}
+.wip-footer{display:flex;align-items:center;justify-content:center;gap:4cqw;min-height:39cqw;border-top:1px solid #303133;color:#929294;font-size:3.7cqw;letter-spacing:.09em;background-color:#101112}
+.wip-footer span{display:grid;place-items:center;border:1px solid #303133;width:13cqw;height:13cqw;color:white;font-size:5cqw;font-weight:600}
+@media(prefers-reduced-motion:reduce){.wip-track{animation:none}}
