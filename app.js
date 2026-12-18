@@ -89,8 +89,12 @@ function toolImage(name){
  img.alt='';img.width=58;img.height=58;img.loading='lazy';img.className='tool-logo';return img;
 }
 let selectedTool='Figma';
+let toolCategory='All';
+const toolGroups={Figma:'Design',Framer:'Development',WordPress:'Development',FigJam:'Design',Photoshop:'Graphics',Canva:'Graphics','Claude Code':'Development',Notion:'Productivity'};
+const groupBar=document.createElement('div');groupBar.className='tool-filters';groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Tool categories');
+['All','Design','Development','Graphics','Productivity'].forEach(group=>{const b=document.createElement('button');b.type='button';b.textContent=group;b.setAttribute('aria-pressed',String(group===toolCategory));b.onclick=()=>{toolCategory=group;groupBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showTools()};groupBar.append(b)});$('search').after(groupBar);
 function showTools(){
- const q=$('search').value.trim().toLowerCase(),list=tools.filter(([name])=>name.toLowerCase().includes(q));
+ const q=$('search').value.trim().toLowerCase(),list=tools.filter(([name])=>name.toLowerCase().includes(q)&&(toolCategory==='All'||toolGroups[name]===toolCategory));
  if(!list.some(([name])=>name===selectedTool)) selectedTool=list[0]?.[0]||'';
  $('tools').replaceChildren(...list.map(([name])=>{
    const b=document.createElement('button');b.type='button';b.dataset.tool=name;const label=document.createElement('span');label.textContent=name;b.append(label,toolImage(name));b.setAttribute('aria-pressed',String(name===selectedTool));
@@ -111,6 +115,7 @@ function updateToolDetail(){
 $('search').oninput=showTools;showTools();
 
 document.querySelectorAll('.wide,.step,.pricing-card,.service,.workintro,#about-details').forEach(e=>{e.classList.add('section-motion');revealObserver.observe(e)});
+document.querySelectorAll('.pricing-card').forEach((card,i)=>{card.style.setProperty('--delay',i*90+'ms');const n=document.createElement('small');n.className='pricing-number';n.textContent='0'+(i+1)+' / SERVICE';card.querySelector('.pricing-heading').prepend(n)});
 const hero=document.querySelector('.hero');
 introObserver.observe(hero);
 const heroAvatar=document.querySelector('.avatar');
