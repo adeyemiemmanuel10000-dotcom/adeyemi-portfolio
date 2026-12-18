@@ -561,4 +561,5 @@ nav{gap:clamp(10px,3vw,42px)}
   .work-controls .filters button:nth-child(4),.work-controls .theme-switch button{border-bottom:0}
 }
 
-.workintro h1 em{background-size:100% 100%;animation:none;-webkit-text-fill-color:transparent;}
+.workintro h1 em{background-size:145% 100%;animation:amber-flow 6s ease-in-out infinite;-webkit-text-fill-color:transparent;}
+@media(prefers-reduced-motion:reduce){.workintro h1 em{animation:none;background-size:100% 100%;}}
