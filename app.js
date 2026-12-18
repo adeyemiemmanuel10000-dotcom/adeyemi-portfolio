@@ -35,7 +35,7 @@ function render() {
   const selected=projects.map((p,i)=>({p,i})).filter(({i})=>active===categories[0]||(active===categories[1]&&i!==7)||(active===categories[3]&&i===7));
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i})=>
-    '<article class="project"><a class="projecthead" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
+    '<article class="project" data-project="'+i+'"><a class="projecthead" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
   ).join('')||'<section>Development projects coming soon.</section>';
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project').forEach(e=>{revealObserver.observe(e);motionObserver.observe(e)});
@@ -180,3 +180,28 @@ document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(
   media.addEventListener('change',hide);
 })();
 
+
+/* Project preview: native modal with a bottom-up entrance. */
+const projectDialog=document.createElement('dialog');
+projectDialog.className='project-dialog';
+projectDialog.setAttribute('aria-labelledby','project-dialog-title');
+projectDialog.innerHTML='<div class="project-sheet"><div class="sheet-bar"><span>PROJECT PREVIEW</span><button type="button" class="sheet-close" aria-label="Close preview">✕</button></div><div class="sheet-content"></div></div>';
+document.body.append(projectDialog);
+let previousProjectFocus;
+function closeProject(){
+ if(!projectDialog.open||projectDialog.classList.contains('closing'))return;
+ projectDialog.classList.add('closing');
+ setTimeout(()=>{projectDialog.close();projectDialog.classList.remove('closing');document.body.classList.remove('preview-open');previousProjectFocus?.focus({preventScroll:true})},reducedMotion.matches?0:280);
+}
+$('projects').addEventListener('click',e=>{
+ const link=e.target.closest('a'),card=link?.closest('[data-project]');
+ if(!card||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ const i=Number(card.dataset.project),p=projects[i];
+ previousProjectFocus=link;
+ projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener">View case study ↗</a></div><img class="sheet-image" src="assets/project-'+(i+1)+'.webp" alt="'+p.name+' project preview">';
+ projectDialog.showModal();document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
+});
+projectDialog.querySelector('.sheet-close').addEventListener('click',closeProject);
+projectDialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});
+projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProject()});
