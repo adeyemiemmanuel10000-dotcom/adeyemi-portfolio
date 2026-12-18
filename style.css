@@ -587,3 +587,20 @@ body.preview-open{overflow:hidden}
 @keyframes sheet-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:550px){.sheet-heading{align-items:flex-start;flex-direction:column}.sheet-content{padding:16px}}
 @media(prefers-reduced-motion:reduce){#projects .project{position:relative;top:auto}.project-dialog[open],.project-dialog.closing,.project-dialog::backdrop{animation:none}}
+
+
+/* Larger editorial headline and glass project preview */
+.workintro h1{font-size:clamp(36px,4.1vw,72px);line-height:1.02;letter-spacing:-.065em;font-weight:800;text-wrap:balance}
+@media(max-width:900px){.workintro h1{font-size:clamp(40px,8.5vw,68px);text-wrap:initial}}
+@media(max-width:550px){.workintro h1{font-size:clamp(36px,10.4vw,56px);line-height:1.02}.workintro{padding:28px 18px}}
+.project-dialog{background:color-mix(in srgb,var(--panel) 83%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-color:#ffffff30;box-shadow:0 -12px 60px #0005}
+.project-dialog::backdrop{background:#0005;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.sheet-bar{background:transparent}.sheet-image{background:transparent;border-radius:12px}
+.project-dialog.closing::backdrop{animation:sheet-fade .28s reverse both}
+@media(max-width:550px){.project-dialog{width:calc(100% - 16px);max-height:94dvh;border-radius:24px 24px 0 0}.sheet-content{padding:18px 14px max(24px,env(safe-area-inset-bottom))}.sheet-heading h2{font-size:36px}.sheet-link{width:100%;text-align:center}.sheet-image{max-height:none}}
+.portfolio-starting .portfolio-splash{background:#101112;color:#fff;border:0;overflow:hidden}
+.portfolio-splash::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff15 1px,transparent 1px),linear-gradient(90deg,#ffffff15 1px,transparent 1px);background-size:clamp(34px,8vw,80px) clamp(34px,8vw,80px);animation:grid-in .6s both}
+.splash-content{position:relative;z-index:1}.splash-logo{font-size:clamp(110px,27vw,210px);line-height:1;animation:logo-form 1.05s steps(12,end) both}.splash-name,.splash-role,.splash-line{display:none}
+.splash-percent{position:absolute;right:6vw;bottom:6vh;font:700 clamp(40px,10vw,110px)/1 monospace;letter-spacing:-.08em;color:#fff}
+@keyframes grid-in{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+@keyframes logo-form{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0);opacity:1}}
