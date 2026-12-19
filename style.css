@@ -732,3 +732,5 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 .portfolio-pointer.is-preview .pointer-arrow{filter:hue-rotate(145deg) saturate(1.5)}
 }
 @keyframes desktop-preview-in{from{opacity:0;scale:.96}to{opacity:1;scale:1}}@keyframes desktop-preview-out{to{opacity:0;scale:.96}}
+
+@media(min-width:901px) and (hover:hover) and (pointer:fine){#projects .preview::after,.project-sheet::after{inset:12px;pointer-events:none}}
