@@ -741,3 +741,6 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 @media(min-width:901px){#works .workintro{padding:10px 3%}#works .workintro h1{font-size:clamp(12px,3.55cqw,30px);white-space:nowrap;letter-spacing:-.045em;line-height:1.15;margin:5px 0 2px}#works .work-controls button{padding-block:7px}#works .tablehead span{padding-block:5px}#works .projecthead>span,#works .projecthead>div{padding-block:5px}}
 
 @media(max-width:900px){#projects .project .preview{aspect-ratio:5/4;height:auto;max-height:none}}
+
+/* Ink dark theme */
+body:not(.light){--bg:#121826;--panel:#171e2d;--line:#30394a}
