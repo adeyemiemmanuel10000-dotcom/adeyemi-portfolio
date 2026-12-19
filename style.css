@@ -744,3 +744,7 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 
 /* Ink dark theme */
 body:not(.light){--bg:#121826;--panel:#171e2d;--line:#30394a}
+
+body:not(.light) #works .workintro,body:not(.light) .wip-card,body:not(.light) .wip-head,body:not(.light) .wip-art,body:not(.light) .wip-footer{background-color:#121826;border-color:var(--line)}
+body:not(.light) .wip-head>div,body:not(.light) .wip-footer span{border-color:var(--line)}
+body:not(.light) .wip-art,body:not(.light) .wip-footer{background-image:radial-gradient(circle,#30394a 1.5px,transparent 2px)}
