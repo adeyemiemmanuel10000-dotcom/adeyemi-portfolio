@@ -698,3 +698,5 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 }
 
 @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.portfolio-pointer .pointer-arrow{width:22px;height:22px}.portfolio-pointer .pointer-label{left:18px;top:17px;padding:7px 10px}.portfolio-pointer.flip-x .pointer-label{left:auto;right:15px}.portfolio-pointer.flip-y .pointer-label{top:auto;bottom:20px}}
+
+@media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.portfolio-pointer .pointer-arrow{width:19px;height:19px}.portfolio-pointer .pointer-label{left:13px;top:13px}.portfolio-pointer.is-project .pointer-label{transform:none}.portfolio-pointer.flip-x .pointer-label{left:auto;right:11px}.portfolio-pointer.flip-y .pointer-label{top:auto;bottom:16px}}
