@@ -682,3 +682,11 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 .portfolio-pointer.is-pressed .pointer-arrow{scale:.85}
 .portfolio-pointer.is-pressed .pointer-label{transform:scale(.92)}
 }
+
+@media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.portfolio-pointer .pointer-arrow{width:26px;height:26px;clip-path:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2316a9f5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230861f5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M3%207%20Q1%201%208%203%20L31%2010%20Q37%2012%2031%2016%20L20%2022%20L14%2033%20Q10%2038%208%2031%20Z%22%20fill%3D%22url(%23b)%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px #0005)}
+.portfolio-pointer::before{display:none}
+.portfolio-pointer .pointer-label{left:22px;top:21px}
+.portfolio-pointer.flip-x .pointer-label{left:auto;right:15px}
+.portfolio-pointer.flip-y .pointer-label{top:auto;bottom:20px}
+}
