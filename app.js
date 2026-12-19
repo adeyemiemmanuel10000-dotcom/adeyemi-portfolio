@@ -243,11 +243,11 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
  const list=$('projects');
  const style=document.createElement('style');
  style.textContent=`@media(prefers-reduced-motion:no-preference){
- .projecthead.text-reveal-ready b,.projecthead.text-reveal-ready p,.projecthead.text-reveal-ready>span{opacity:0;translate:0 12px;transition:opacity .65s ease,translate .65s cubic-bezier(.2,.75,.25,1)}
- .projecthead.text-reveal-ready b{display:inline-block;transition-delay:70ms}
- .projecthead.text-reveal-ready p{transition-delay:150ms}
- .projecthead.text-reveal-ready>span:nth-child(3){transition-delay:190ms}
- .projecthead.text-reveal-ready>span:last-child{transition-delay:230ms}
+ .projecthead.text-reveal-ready b,.projecthead.text-reveal-ready p,.projecthead.text-reveal-ready>span{opacity:0;translate:0 12px;transition:opacity 1.05s ease,translate 1.05s cubic-bezier(.2,.75,.25,1)}
+ .projecthead.text-reveal-ready b{display:inline-block;transition-delay:120ms}
+ .projecthead.text-reveal-ready p{transition-delay:240ms}
+ .projecthead.text-reveal-ready>span:nth-child(3){transition-delay:300ms}
+ .projecthead.text-reveal-ready>span:last-child{transition-delay:360ms}
  .projecthead.text-reveal-ready.text-visible b,.projecthead.text-reveal-ready.text-visible p,.projecthead.text-reveal-ready.text-visible>span,.projecthead.text-reveal-ready:focus-visible b,.projecthead.text-reveal-ready:focus-visible p,.projecthead.text-reveal-ready:focus-visible>span{opacity:1;translate:0 0}
  }`;
  document.head.append(style);
