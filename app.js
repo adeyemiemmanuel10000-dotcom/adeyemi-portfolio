@@ -162,7 +162,10 @@ document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(
     if(!active || !media.matches)return;
     const target=hit(lastX,lastY);
     if(!target || lastX<0 || lastY<0 || lastX>=document.documentElement.clientWidth || lastY>=innerHeight){hide();return}
-    const project=target.closest('.project');
+    const modal=document.querySelector('.project-dialog[open]');
+    if(modal && cursor.parentNode!==modal)modal.append(cursor);else if(!modal && cursor.parentNode!==document.body)document.body.append(cursor);
+    const project=target.closest('.project,.sheet-image');
+    cursor.classList.toggle('is-preview',!!modal);
     const nextText=project?'See work':'You';
     if(nextText!==labelText){label.textContent=nextText;labelText=nextText}
     cursor.classList.toggle('is-project',!!project);
@@ -199,7 +202,7 @@ let previousProjectFocus;
 function closeProject(){
  if(!projectDialog.open||projectDialog.classList.contains('closing'))return;
  projectDialog.classList.add('closing');
- setTimeout(()=>{projectDialog.close();projectDialog.classList.remove('closing');document.body.classList.remove('preview-open');previousProjectFocus?.focus({preventScroll:true})},reducedMotion.matches?0:280);
+ setTimeout(()=>{projectDialog.close();const pointer=document.querySelector('.portfolio-pointer');if(pointer){document.body.append(pointer);pointer.classList.remove('is-preview')}projectDialog.classList.remove('closing');document.body.classList.remove('preview-open');previousProjectFocus?.focus({preventScroll:true})},reducedMotion.matches?0:280);
 }
 $('projects').addEventListener('click',e=>{
  const link=e.target.closest('a'),card=link?.closest('[data-project]');
@@ -208,7 +211,7 @@ $('projects').addEventListener('click',e=>{
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener">See the full work ↗</a></div><img class="sheet-image" src="assets/project-'+(i+1)+'.webp" alt="'+p.name+' project preview">';
- projectDialog.showModal();projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
+ projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
 });
 projectDialog.querySelector('.sheet-close').addEventListener('click',closeProject);
 projectDialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});
