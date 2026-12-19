@@ -246,6 +246,7 @@ body.light .filters button.active,body.light .filters button.active:hover{backgr
 
 /* ALIX: scroll each original screen body independently. Device shells,
    status bars, app headers and tab bars remain on the untouched base artwork. */
+.project-motion-3 .artboard img{animation:none!important;transform:none!important;transition:none!important}
 .alix-scroll-frame{
   position:absolute;display:block;overflow:hidden;isolation:isolate;
   left:calc(var(--x) / 2048 * 100%);top:calc(var(--y) / 1349 * 100%);
