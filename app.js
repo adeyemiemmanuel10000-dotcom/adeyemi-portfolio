@@ -260,3 +260,5 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
  new MutationObserver(records=>{for(const record of records)for(const node of record.removedNodes)if(node.nodeType===1)node.querySelectorAll('.projecthead').forEach(head=>observer.unobserve(head));prepare()}).observe(list,{childList:true});
  prepare();
 })();
+
+;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
