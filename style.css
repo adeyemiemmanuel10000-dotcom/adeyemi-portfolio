@@ -663,23 +663,26 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 @media(max-width:550px){.tool-filters{gap:6px}.tool-filters button{padding:9px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.contact .pill,.process-cta span,.tool-filters button{transition:none}}
 
-/* Work-in-progress reference card */
-.wip-card{color:#fafafa;background:#101112;border:1px solid #303133;overflow:hidden;container-type:inline-size}
-.wip-head{display:grid;grid-template-columns:12% 1fr 12%;align-items:stretch;border-bottom:1px solid #303133;background:#0e0f10}
-.wip-head>span{display:grid;place-items:center;color:#929294;font-size:clamp(14px,3.2cqw,25px)}
-.wip-head>div{border-inline:1px solid #303133;padding:4% 6%;min-width:0}
-.wip-head b{font-size:clamp(18px,4.5cqw,38px);letter-spacing:-.045em}
-.wip-head p{color:#99999b;margin:6px 0 0;font-size:clamp(13px,3.4cqw,28px)}
+/* Match the WIP card to the regular work header and preview dimensions.
+   The moving tape and footer now share one preview instead of adding extra height. */
+.wip-card{color:var(--fg);background:var(--bg);border:0;overflow:hidden}
+.wip-head{grid-template-columns:55px minmax(0,1fr) 45px;align-items:center;background:var(--bg)}
+.wip-head>span{display:grid;place-items:center}
+.wip-head>span:last-child{font-size:16px;transform:none}
+@media(max-width:550px){.wip-head{grid-template-columns:38px minmax(0,1fr) 35px}.wip-head>span:last-child{display:grid}}
+.wip-preview{display:flex;flex-direction:column;position:relative;overflow:hidden;aspect-ratio:3/2;container:wip-preview/size}
 .wip-art,.wip-footer{background-color:#141516;background-image:radial-gradient(circle,#363739 1.5px,transparent 2px);background-size:4cqw 4cqw}
-.wip-art{position:relative;aspect-ratio:4/3;overflow:hidden;text-align:center;padding:10% 3% 0}
-.wip-art h3{margin:0;color:#fff;font-size:clamp(20px,4.8cqw,42px);letter-spacing:-.045em;line-height:1.15}
-.wip-art p{margin:2.5% 0;color:#99999b;font-size:clamp(14px,3.8cqw,30px)}
-.wip-tape{position:absolute;left:-15%;width:130%;top:43%;transform:rotate(-8deg);overflow:hidden}
+.wip-art{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;text-align:center;padding:clamp(12px,6cqh,36px) 3% 0}
+.wip-art h3{margin:0;color:var(--fg);font-size:clamp(18px,min(4.8cqw,8cqh),42px);letter-spacing:-.045em;line-height:1.15}
+.wip-art p{margin:2% 0;color:var(--muted);font-size:clamp(13px,min(3.8cqw,5cqh),26px)}
+.wip-tape{position:absolute;left:-15%;width:130%;top:63%;transform:translateY(-50%) rotate(-8deg);overflow:hidden}
 .wip-track{display:flex;width:max-content;gap:1.2cqw;animation:wip-slide 12s linear infinite}
-.wip-track span{display:grid;place-items:center;flex:none;width:52cqw;height:15cqw;background:#ffda18;color:#151515;font-size:3.5cqw;font-weight:800;letter-spacing:.12em;clip-path:polygon(0 25%,7% 0,20% 0,15% 25%,29% 25%,36% 0,49% 0,44% 25%,58% 25%,65% 0,78% 0,73% 25%,87% 25%,94% 0,100% 0,100% 75%,93% 100%,80% 100%,85% 75%,71% 75%,64% 100%,51% 100%,56% 75%,42% 75%,35% 100%,22% 100%,27% 75%,13% 75%,6% 100%,0 100%)}
+.wip-track span{display:grid;place-items:center;flex:none;width:52cqw;height:min(15cqw,23cqh);background:#ffda18;color:#151515;font-size:clamp(10px,min(3.5cqw,6cqh),26px);font-weight:800;letter-spacing:.12em;clip-path:polygon(0 25%,7% 0,20% 0,15% 25%,29% 25%,36% 0,49% 0,44% 25%,58% 25%,65% 0,78% 0,73% 25%,87% 25%,94% 0,100% 0,100% 75%,93% 100%,80% 100%,85% 75%,71% 75%,64% 100%,51% 100%,56% 75%,42% 75%,35% 100%,22% 100%,27% 75%,13% 75%,6% 100%,0 100%)}
 @keyframes wip-slide{to{transform:translateX(-53.2cqw)}}
-.wip-footer{display:flex;align-items:center;justify-content:center;gap:4cqw;min-height:39cqw;border-top:1px solid #303133;color:#929294;font-size:3.7cqw;letter-spacing:.09em;background-color:#101112}
-.wip-footer span{display:grid;place-items:center;border:1px solid #303133;width:13cqw;height:13cqw;color:white;font-size:5cqw;font-weight:600}
+.wip-footer{display:flex;align-items:center;justify-content:center;gap:2.5cqw;flex:0 0 clamp(40px,18cqh,92px);min-height:0;border-top:1px solid var(--line);color:var(--muted);font-size:clamp(10px,min(2.8cqw,5cqh),17px);letter-spacing:.09em;background-color:var(--bg)}
+.wip-footer span{display:grid;place-items:center;border:1px solid var(--line);width:min(8cqw,10cqh);aspect-ratio:1;color:var(--fg);font-size:clamp(14px,min(4cqw,6cqh),27px);font-weight:600}
+@container wip-preview (max-height:300px){.wip-tape{top:68%;transform:translateY(-50%) rotate(-3deg)}}
+@container wip-preview (max-height:180px){.wip-art p,.wip-footer{display:none}.wip-art{padding-top:5cqh}.wip-art h3{font-size:clamp(14px,8cqh,20px)}.wip-tape{top:70%;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){.wip-track{animation:none}}
 
 /* Desktop: keep the complete opening project inside the first viewport. */
@@ -732,7 +735,7 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 .layout{min-height:0}
 #works .workintro{padding:12px 5%}
 #works .workintro h1{font-size:clamp(24px,2.35vw,36px);margin:6px 0 2px;line-height:1.08}
-#projects .project .preview,#projects .project:first-child .preview{height:var(--work-preview-height,240px);max-height:none;aspect-ratio:auto}
+#projects .project .preview,#projects .project:first-child .preview,#projects .wip-preview{height:var(--work-preview-height,240px);max-height:none;aspect-ratio:auto}
 #projects .project .preview .artboard,#projects .project:first-child .preview .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
 }
 
@@ -766,7 +769,7 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 
 @media(min-width:901px){#works .workintro{padding:10px 3%}#works .workintro h1{font-size:clamp(12px,3.55cqw,30px);white-space:nowrap;letter-spacing:-.045em;line-height:1.15;margin:5px 0 2px}#works .work-controls button{padding-block:7px}#works .tablehead span{padding-block:5px}#works .projecthead>span,#works .projecthead>div{padding-block:5px}}
 
-@media(max-width:900px){#projects .project .preview{aspect-ratio:5/4;height:auto;max-height:none}}
+@media(max-width:900px){#projects .project .preview,#projects .wip-preview{aspect-ratio:5/4;height:auto;max-height:none}}
 
 /* Ink dark theme */
 body:not(.light){--bg:#121826;--panel:#171e2d;--line:#30394a}
