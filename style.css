@@ -709,3 +709,26 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 #projects .project .preview,#projects .project:first-child .preview{height:var(--work-preview-height,240px);max-height:none;aspect-ratio:auto}
 #projects .project .preview .artboard,#projects .project:first-child .preview .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
 }
+
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+#projects .preview::after{content:''!important;inset:0;opacity:0;color:#2a9bff;background:linear-gradient(currentColor,currentColor) top left/18px 2px no-repeat,linear-gradient(currentColor,currentColor) top left/2px 18px no-repeat,linear-gradient(currentColor,currentColor) top right/18px 2px no-repeat,linear-gradient(currentColor,currentColor) top right/2px 18px no-repeat,linear-gradient(currentColor,currentColor) bottom left/18px 2px no-repeat,linear-gradient(currentColor,currentColor) bottom left/2px 18px no-repeat,linear-gradient(currentColor,currentColor) bottom right/18px 2px no-repeat,linear-gradient(currentColor,currentColor) bottom right/2px 18px no-repeat!important;z-index:12;transition:opacity .18s,color .12s}
+#projects .project:hover .preview::after,#projects .project:focus-within .preview::after{opacity:1}
+#projects .project:active .preview::after,body.preview-open #projects .project:focus-within .preview::after{color:#ff343d}
+.project-dialog{inset:0;margin:auto;width:min(76vw,1100px);max-height:92dvh;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;overflow:visible}
+.project-dialog[open]{animation:desktop-preview-in .25s ease-out both;animation-fill-mode:none}
+.project-dialog.closing{animation:desktop-preview-out .25s ease-in both}
+.project-dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}
+.project-sheet{display:flex;flex-direction:column;max-height:92dvh;position:relative;background:var(--panel)}
+.sheet-bar{position:relative;order:0;padding:5px 12px;border:0;background:var(--panel)}
+.sheet-close{width:32px;height:32px;border-radius:0}
+.sheet-close:hover{background:#168aff;color:white}
+.sheet-content{display:flex;flex-direction:column;padding:0;min-height:0}
+.sheet-heading{order:2;margin:0;padding:0 0 0 12px;min-height:44px;gap:10px}
+.sheet-heading h2{font-size:14px;margin:0}.sheet-heading small{display:none}.sheet-heading p{font-size:11px}
+.sheet-link{border-radius:0;align-self:stretch;display:flex;align-items:center;font-size:12px;padding:10px 16px}
+.sheet-image{order:1;width:100%;max-height:76dvh;object-fit:contain;border-radius:0;background:var(--bg)}
+.project-sheet::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;color:#ff343d;background:linear-gradient(currentColor,currentColor) top left/18px 2px no-repeat,linear-gradient(currentColor,currentColor) top left/2px 18px no-repeat,linear-gradient(currentColor,currentColor) top right/18px 2px no-repeat,linear-gradient(currentColor,currentColor) top right/2px 18px no-repeat,linear-gradient(currentColor,currentColor) bottom left/18px 2px no-repeat,linear-gradient(currentColor,currentColor) bottom left/2px 18px no-repeat,linear-gradient(currentColor,currentColor) bottom right/18px 2px no-repeat,linear-gradient(currentColor,currentColor) bottom right/2px 18px no-repeat}
+.portfolio-pointer.is-preview .pointer-label{background:#e52e38;border-color:white}
+.portfolio-pointer.is-preview .pointer-arrow{filter:hue-rotate(145deg) saturate(1.5)}
+}
+@keyframes desktop-preview-in{from{opacity:0;scale:.96}to{opacity:1;scale:1}}@keyframes desktop-preview-out{to{opacity:0;scale:.96}}
