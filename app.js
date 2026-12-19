@@ -105,7 +105,7 @@ const toolGroups={Figma:'Design',Framer:'Development',WordPress:'Development',Fi
 const groupBar=document.createElement('div');groupBar.className='tool-filters';groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Tool categories');
 ['All','Design','Development','Graphics','Productivity'].forEach(group=>{const b=document.createElement('button');b.type='button';b.textContent=group;b.setAttribute('aria-pressed',String(group===toolCategory));b.onclick=()=>{toolCategory=group;groupBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showTools()};groupBar.append(b)});$('search').after(groupBar);
 function showTools(){
- const q=$('search').value.trim().toLowerCase(),list=tools.filter(([name])=>name.toLowerCase().includes(q)&&(toolCategory==='All'||toolGroups[name]===toolCategory));
+ const list=tools.filter(([name])=>toolCategory==='All'||toolGroups[name]===toolCategory);
  if(!list.some(([name])=>name===selectedTool)) selectedTool=list[0]?.[0]||'';
  $('tools').replaceChildren(...list.map(([name])=>{
    const b=document.createElement('button');b.type='button';b.dataset.tool=name;const label=document.createElement('span');label.textContent=name;b.append(label,toolImage(name));b.setAttribute('aria-pressed',String(name===selectedTool));
@@ -123,7 +123,15 @@ function updateToolDetail(){
  const info=document.createElement('div');info.append(title,desc);d.append(toolImage(selectedTool),info);
  d.classList.remove('tool-reveal');void d.offsetWidth;d.classList.add('tool-reveal');
 }
-$('search').oninput=showTools;showTools();
+const search=$('search');
+const visual=document.createElement('div');visual.id='search';visual.className='tool-typewriter';visual.setAttribute('aria-label','Tools I work with');
+visual.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span aria-hidden="true"></span><i aria-hidden="true"></i>';
+search.replaceWith(visual);
+const phrase='Tools I work with', typed=visual.querySelector('span');
+let timer;
+function typeTools(){clearTimeout(timer);typed.textContent='';let n=0;function step(){typed.textContent=phrase.slice(0,++n);if(n<phrase.length)timer=setTimeout(step,85)}step()}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){typed.textContent=phrase}else{new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting)typeTools();else{clearTimeout(timer);typed.textContent=''}}},{threshold:.5}).observe(visual)}
+showTools();
 
 document.querySelectorAll('.wide,.step,.pricing-card,.service,.workintro,#about-details').forEach(e=>{e.classList.add('section-motion');revealObserver.observe(e)});
 document.querySelectorAll('.pricing-card').forEach((card,i)=>{card.style.setProperty('--delay',i*90+'ms');const n=document.createElement('small');n.className='pricing-number';n.textContent='0'+(i+1)+' / SERVICE';card.querySelector('.pricing-heading').prepend(n)});
