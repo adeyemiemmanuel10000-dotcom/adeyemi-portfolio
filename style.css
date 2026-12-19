@@ -867,3 +867,16 @@ body.preview-open .project .motion-layers *,body.preview-open .project .artboard
 .project-dialog .sheet-heading p{padding:19px 17px;font-size:17px;line-height:1.4;color:var(--fg)}
 .project-dialog .sheet-link{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;border-radius:0;padding:23px 25px max(23px,env(safe-area-inset-bottom));font-size:17px;background:#101010;color:#fff;text-align:left}
 }
+
+/* Larger native-ratio preview artwork and compact branded action. */
+.project-dialog .sheet-link{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;gap:10px;width:auto;max-width:100%;padding:11px 17px;border-radius:7px;background:#1D5FE0;color:#fff;font-size:14px;font-weight:600;line-height:1.4;text-align:center;transition:background .2s}
+.project-dialog .sheet-link:hover{background:#174bb5}
+@media(max-width:900px){
+.project-dialog .sheet-art{height:auto;aspect-ratio:auto;padding:12px 0;overflow:hidden}
+.project-dialog .sheet-art .artboard{width:100%;height:auto;aspect-ratio:var(--sheet-ratio);max-width:none}
+.project-dialog .sheet-heading{padding:0 16px max(16px,env(safe-area-inset-bottom));gap:12px}
+.project-dialog .sheet-heading p{padding:14px 0 0}
+.project-dialog .sheet-link{margin:0;min-height:44px}
+.project-dialog .sheet-corners{inset:8px;z-index:6}
+}
+@media(min-width:901px){.project-dialog .sheet-heading{padding:10px 16px;align-items:center}.project-dialog .sheet-link{align-self:center}}
