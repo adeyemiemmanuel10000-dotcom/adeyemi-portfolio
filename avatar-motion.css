@@ -1,0 +1,76 @@
+/* Layered portrait scene; no colored rim light on the character itself. */
+.avatar.avatar-motion{
+  position:relative;
+  width:min(96%,390px);
+  aspect-ratio:1.025;
+  margin:24px auto 4px;
+  animation:none!important;
+  perspective:900px;
+  container-type:inline-size;
+  isolation:isolate;
+}
+.avatar-motion-scene{position:absolute;inset:0;isolation:isolate;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s cubic-bezier(.2,.75,.2,1)}
+.avatar.avatar-motion img{position:absolute;display:block;max-width:none;height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;transform:none;scale:none;animation:none;transition:none;pointer-events:none;user-select:none}
+.avatar.avatar-motion .avatar-character{z-index:2;left:5%;width:95%;bottom:0;transform-origin:50% 95%;animation:avatar-idle 5.8s ease-in-out infinite;}
+@property --avatar-orbit-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.avatar-orbit{
+  position:absolute;z-index:1;left:9%;top:42%;width:82%;height:47%;border-radius:50%;padding:5.4%;
+  background:conic-gradient(from var(--avatar-orbit-angle),#1d5fe0,#6bdcff,#2675ff,#8e63fa,#1d5fe0);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  transform:rotate(-29deg);animation:avatar-orbit-roll 5.2s linear infinite,avatar-orbit-sway 7.5s ease-in-out infinite;
+}
+.avatar.avatar-motion .avatar-figma{z-index:4;left:9%;top:17%;width:20%;animation:avatar-figma-float 4.6s ease-in-out infinite}
+.avatar.avatar-motion .avatar-framer{z-index:4;right:2%;top:53%;width:21%;animation:avatar-framer-float 5.1s ease-in-out -.9s infinite}
+.avatar-note{position:absolute;z-index:5;top:4%;left:5%;font-size:clamp(11px,4.2cqw,18px);font-style:italic;font-weight:850;color:#4185ff;letter-spacing:-.06em;white-space:nowrap;transform:rotate(-12deg);animation:avatar-note-wave 5.6s ease-in-out infinite}
+body.light .avatar-note{color:#1d5fe0}
+.avatar-note span{font-size:1.7em;line-height:.8;display:inline-block;transform:rotate(-10deg) translateY(.2em)}
+.avatar-role{
+  position:absolute;z-index:5;
+  display:flex;align-items:center;gap:.46em;padding:.60em .73em;white-space:nowrap;border-radius:999px;
+  font-size:clamp(8px,3.05cqw,13px);font-weight:650;line-height:1.15;letter-spacing:-.035em;color:#fff;
+  background:linear-gradient(145deg,#202f4b 0%,#10172b 66%,#242049);
+  border:1px solid #547bff;
+  box-shadow:inset 0 1px 2px #a9c7ff52,0 3px 5px #06102035;
+  animation:avatar-role-drift 4.9s ease-in-out infinite;
+}
+.avatar-role i{width:.64em;height:.64em;flex:none;background:#52ceff;border-radius:50%;box-shadow:0 0 .6em #31b8ff75}
+.avatar-role-product{top:24.5%;right:0%;--role-dx:-4px;--role-dy:-7px;animation-delay:-.7s}
+.avatar-role-ui{top:42%;left:0%;--role-dx:4px;--role-dy:5px;animation-delay:-1.9s}
+.avatar-role-graphic{top:73%;left:0%;--role-dx:4px;--role-dy:-6px;animation-delay:-3.2s}
+.avatar-role-graphic i{background:#aa8cff;box-shadow:0 0 .6em #aa8cff75}
+.avatar-rays{position:absolute;z-index:4;left:65%;top:17%;width:10%;height:12%;transform:rotate(-11deg)}
+.avatar-rays i{position:absolute;left:0;bottom:12%;width:48%;height:9%;min-height:2px;border-radius:10px;background:#35a2ff;transform-origin:0 50%;--ray-rot:-65deg;animation:avatar-ray-pop 2.8s cubic-bezier(.2,.8,.2,1) infinite}
+.avatar-rays i:nth-child(2){--ray-rot:-32deg;width:60%;animation-delay:.19s}
+.avatar-rays i:nth-child(3){--ray-rot:2deg;width:47%;animation-delay:.38s}
+.avatar-cursor{position:absolute;z-index:6;right:10%;top:41%;width:14%;aspect-ratio:1;animation:avatar-cursor-tap 4.9s cubic-bezier(.4,0,.28,1) infinite}
+.avatar.avatar-motion .avatar-cursor img{width:100%;inset:0;z-index:2}
+.avatar-cursor>i{position:absolute;top:15%;left:13%;width:17%;aspect-ratio:1;border-radius:50%;border:2px solid #69dbff;animation:avatar-tap-wave 4.9s ease-out infinite;pointer-events:none}
+@keyframes avatar-idle{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes avatar-orbit-roll{to{--avatar-orbit-angle:360deg}}
+@keyframes avatar-orbit-sway{0%,100%{transform:rotate(-29deg) scale(1)}50%{transform:rotate(-37deg) scale(1.045,.96)}}
+@keyframes avatar-figma-float{0%,100%{transform:translate(0,0) rotate(-6deg)}45%{transform:translate(3px,-9px) rotate(7deg)}75%{transform:translate(-2px,-4px) rotate(-2deg)}}
+@keyframes avatar-framer-float{0%,100%{transform:translate(0,0) rotate(12deg)}50%{transform:translate(-4px,-10px) rotate(-3deg)}}
+@keyframes avatar-role-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--role-dx),var(--role-dy))}}
+@keyframes avatar-note-wave{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-4px)}}
+@keyframes avatar-ray-pop{0%,8%,95%,100%{opacity:0;transform:rotate(var(--ray-rot)) scaleX(0)}17%,68%{opacity:1;transform:rotate(var(--ray-rot)) scaleX(1)}78%{opacity:.15;transform:rotate(var(--ray-rot)) scaleX(.7)}}
+@keyframes avatar-cursor-tap{0%,100%{transform:translate(0,0) rotate(5deg)}25%,40%{transform:translate(-20%,-56%) rotate(-9deg)}33%{transform:translate(-20%,-56%) rotate(-9deg) scale(.87)}60%{transform:translate(9%,8%) rotate(8deg)}}
+@keyframes avatar-tap-wave{0%,29%{opacity:0;transform:scale(.4)}31%{opacity:1;transform:scale(.7)}46%,100%{opacity:0;transform:scale(4.2)}}
+@keyframes avatar-character-wiggle{0%,100%{rotate:0deg}20%{rotate:-2.5deg}47%{rotate:2deg}72%{rotate:-1deg}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .avatar.avatar-motion:hover .avatar-character{animation:avatar-idle 5.8s ease-in-out infinite,avatar-character-wiggle .64s cubic-bezier(.2,.75,.25,1) 2}
+  .avatar.avatar-motion:hover .avatar-figma{animation-duration:2.8s}
+  .avatar.avatar-motion:hover .avatar-framer{animation-duration:3.1s}
+}
+.avatar-motion:not(.is-avatar-visible) .avatar-motion-scene *,
+.portfolio-starting:not(.portfolio-exiting) .avatar-motion .avatar-motion-scene *{animation-play-state:paused!important}
+@media(max-width:550px){.avatar.avatar-motion{width:min(96%,355px);margin-top:18px}}
+@media(prefers-reduced-motion:reduce){
+  .avatar.avatar-motion,.avatar-motion-scene,.avatar-motion-scene *{animation:none!important;transition:none!important;transform:none}
+  .avatar-orbit{transform:rotate(-29deg)}
+  .avatar-note{transform:rotate(-12deg)}
+  .avatar-rays i{opacity:1;transform:rotate(var(--ray-rot))}
+  .avatar-cursor>i{display:none}
+}
