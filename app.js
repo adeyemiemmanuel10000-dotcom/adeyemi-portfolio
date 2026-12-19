@@ -222,6 +222,8 @@ $('projects').addEventListener('click',e=>{
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
   projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+ projectDialog.querySelector('.sheet-bar>span').textContent=String(i+1).padStart(2,'0');
+ projectDialog.querySelector('.sheet-bar').dataset.title=p.name;
  projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
 });
 projectDialog.querySelector('.sheet-close').addEventListener('click',closeProject);
