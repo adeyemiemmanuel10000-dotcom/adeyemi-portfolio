@@ -880,3 +880,7 @@ body.preview-open .project .motion-layers *,body.preview-open .project .artboard
 .project-dialog .sheet-corners{inset:8px;z-index:6}
 }
 @media(min-width:901px){.project-dialog .sheet-heading{padding:10px 16px;align-items:center}.project-dialog .sheet-link{align-self:center}}
+
+/* Decorative toolkit typewriter, not an editable search field. */
+.toolkit-content #search.tool-typewriter{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 15px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:default;user-select:none}
+.tool-typewriter svg{flex:none;color:var(--muted)}.tool-typewriter i{width:1px;height:1.1em;background:currentColor;margin-left:-8px;animation:tool-caret .85s step-end infinite}@keyframes tool-caret{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.tool-typewriter i{animation:none}}
