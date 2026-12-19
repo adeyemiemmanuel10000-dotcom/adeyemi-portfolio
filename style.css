@@ -655,3 +655,15 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 .wip-footer{display:flex;align-items:center;justify-content:center;gap:4cqw;min-height:39cqw;border-top:1px solid #303133;color:#929294;font-size:3.7cqw;letter-spacing:.09em;background-color:#101112}
 .wip-footer span{display:grid;place-items:center;border:1px solid #303133;width:13cqw;height:13cqw;color:white;font-size:5cqw;font-weight:600}
 @media(prefers-reduced-motion:reduce){.wip-track{animation:none}}
+
+/* Desktop: keep the complete opening project inside the first viewport. */
+@media(min-width:901px){
+ #works{container-type:size}
+ #works .workintro{padding:clamp(10px,2cqh,20px) 5%}
+ #works .workintro h1{font-size:clamp(25px,min(2.65vw,5.5cqh),42px);line-height:1.08;margin:8px 0 4px}
+ #works .work-controls button{padding-block:9px}
+ #works .tablehead span{padding-block:7px}
+ #works .projecthead>span,#works .projecthead>div{padding-block:7px}
+ #projects .project:first-child .preview{aspect-ratio:auto;height:clamp(120px,calc(100cqh - 225px),520px);max-height:calc(100cqh - 225px)}
+ #projects .project:first-child .preview .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
+}
