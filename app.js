@@ -107,8 +107,8 @@ const groupBar=document.createElement('div');groupBar.className='tool-filters';g
 function showTools(){
  const list=tools.filter(([name])=>toolCategory==='All'||toolGroups[name]===toolCategory);
  if(!list.some(([name])=>name===selectedTool)) selectedTool=list[0]?.[0]||'';
- $('tools').replaceChildren(...list.map(([name])=>{
-   const b=document.createElement('button');b.type='button';b.dataset.tool=name;const label=document.createElement('span');label.textContent=name;b.append(label,toolImage(name));b.setAttribute('aria-pressed',String(name===selectedTool));
+ $('tools').replaceChildren(...list.map(([name],index)=>{
+   const b=document.createElement('button');b.type='button';b.dataset.tool=name;b.style.setProperty('--tool-index',index);const label=document.createElement('span');label.textContent=name;b.append(label,toolImage(name));b.setAttribute('aria-pressed',String(name===selectedTool));
    b.onclick=()=>{selectedTool=name;updateToolDetail()};return b;
  }));
  updateToolDetail();
@@ -132,7 +132,10 @@ let timer;
 function typeTools(){clearTimeout(timer);typed.textContent='';let n=0;function step(){typed.textContent=phrase.slice(0,++n);if(n<phrase.length)timer=setTimeout(step,85)}step()}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){typed.textContent=phrase}else{new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting)typeTools();else{clearTimeout(timer);typed.textContent=''}}},{threshold:.5}).observe(visual)}
 showTools();
-
+if(!reducedMotion.matches && 'IntersectionObserver' in window){
+ const grid=$('tools');grid.classList.add('motion-ready');
+ new IntersectionObserver(entries=>entries.forEach(e=>grid.classList.toggle('cards-visible',e.isIntersecting)),{threshold:0,rootMargin:'0px 0px -25px 0px'}).observe(grid);
+}
 document.querySelectorAll('.wide,.step,.pricing-card,.service,.workintro,#about-details').forEach(e=>{e.classList.add('section-motion');revealObserver.observe(e)});
 document.querySelectorAll('.pricing-card').forEach((card,i)=>{card.style.setProperty('--delay',i*90+'ms');const n=document.createElement('small');n.className='pricing-number';n.textContent='0'+(i+1)+' / SERVICE';card.querySelector('.pricing-heading').prepend(n)});
 const hero=document.querySelector('.hero');
