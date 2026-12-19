@@ -667,3 +667,18 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
  #projects .project:first-child .preview{aspect-ratio:auto;height:clamp(120px,calc(100cqh - 225px),520px);max-height:calc(100cqh - 225px)}
  #projects .project:first-child .preview .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
 }
+
+/* Desktop pointer: compact luminous blue arrow and contextual glass pill. */
+@media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.portfolio-pointer{filter:none;z-index:9999}
+.portfolio-pointer .pointer-arrow{width:16px;height:21px;background:linear-gradient(145deg,#e1f5ff 0%,#64c5ff 28%,#247bff 75%);clip-path:polygon(0 0,100% 62%,61% 66%,76% 94%,54% 100%,39% 72%,9% 94%);transition:scale .2s,rotate .25s;transform-origin:0 0}
+.portfolio-pointer::before{content:'';position:absolute;left:-9px;top:-9px;width:18px;height:18px;border:1px solid #6bcaff99;border-radius:50%;box-shadow:0 0 14px #279dff70;transition:scale .25s,opacity .25s;opacity:.65}
+.portfolio-pointer .pointer-label{padding:8px 12px;gap:7px;background:linear-gradient(135deg,#176cdbed,#1643a9ed);border:1px solid #9bd7ff88;box-shadow:0 5px 18px #001d6660,inset 0 1px 0 #ffffff40;backdrop-filter:blur(12px);font-size:11px;letter-spacing:.02em;transition:background .25s,transform .25s,box-shadow .25s}
+.portfolio-pointer .pointer-label::before{width:5px;height:5px;background:#b9eaff;box-shadow:0 0 8px #b9eaff}
+.portfolio-pointer.is-project .pointer-label{background:linear-gradient(120deg,#0879e9,#5639dc);box-shadow:0 5px 24px #326dff70;transform:translate(2px,2px)}
+.portfolio-pointer.is-project .pointer-label::after{content:'↗';font-size:13px;margin-left:2px}
+.portfolio-pointer.is-project::before{scale:1.65;opacity:.9}
+.portfolio-pointer.is-pressed::before{scale:.55;opacity:1}
+.portfolio-pointer.is-pressed .pointer-arrow{scale:.85}
+.portfolio-pointer.is-pressed .pointer-label{transform:scale(.92)}
+}
