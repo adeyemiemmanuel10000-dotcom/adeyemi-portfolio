@@ -700,3 +700,12 @@ body.light #works .workintro{background-color:#f8f7f4;background-image:radial-gr
 @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.portfolio-pointer .pointer-arrow{width:22px;height:22px}.portfolio-pointer .pointer-label{left:18px;top:17px;padding:7px 10px}.portfolio-pointer.flip-x .pointer-label{left:auto;right:15px}.portfolio-pointer.flip-y .pointer-label{top:auto;bottom:20px}}
 
 @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.portfolio-pointer .pointer-arrow{width:19px;height:19px}.portfolio-pointer .pointer-label{left:13px;top:13px}.portfolio-pointer.is-project .pointer-label{transform:none}.portfolio-pointer.flip-x .pointer-label{left:auto;right:11px}.portfolio-pointer.flip-y .pointer-label{top:auto;bottom:16px}}
+
+/* Desktop hero: measured remaining space, shared by every work preview. */
+@media(min-width:901px){
+.layout{min-height:0}
+#works .workintro{padding:12px 5%}
+#works .workintro h1{font-size:clamp(24px,2.35vw,36px);margin:6px 0 2px;line-height:1.08}
+#projects .project .preview,#projects .project:first-child .preview{height:var(--work-preview-height,240px);max-height:none;aspect-ratio:auto}
+#projects .project .preview .artboard,#projects .project:first-child .preview .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
+}
