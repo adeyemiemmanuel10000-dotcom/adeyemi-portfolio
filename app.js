@@ -6,7 +6,8 @@ const projects = [
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:['purple-modal']},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
-  {name:'Timskill Agency', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1449, height:790, matte:'#ffffff', parts:['agency-google-mask','agency-upwork-mask','agency-meta-mask','agency-google','agency-upwork','agency-meta']}
+  {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1449, height:790, matte:'#ffffff', parts:['agency-google-mask','agency-upwork-mask','agency-meta-mask','agency-google','agency-upwork','agency-meta']},
+  {name:'VIBE AFRICA', category:'Graphic Design', description:'Editorial magazine cover · The New Sound of Africa', type:'Graphic · Editorial', width:1448, height:2048, matte:'#11132c', parts:['magazine-clean','magazine-type magazine-masthead','magazine-type magazine-left-top','magazine-type magazine-left-bottom','magazine-type magazine-right-top','magazine-type magazine-right-bottom','magazine-type magazine-footer','magazine-type magazine-meta']}
 ];
 const $ = id => document.getElementById(id);
 const categories = ['All works','UI/UX Design','Development','Graphic Design'];
@@ -14,7 +15,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let active = categories[0];
 
 const motionObserver = new IntersectionObserver(entries => entries.forEach(e => {
-  e.target.classList.toggle('in-view', e.isIntersecting);
+  const target=e.target.closest('.project')||e.target;
+  target.classList.toggle('in-view', e.isIntersecting);
 }), {rootMargin:'40px 0px'});
 const revealObserver = new IntersectionObserver(entries => entries.forEach(e => {
   if(e.isIntersecting){ e.target.classList.add('reveal'); revealObserver.unobserve(e.target); }
@@ -23,25 +25,28 @@ const introObserver = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('intro-in-view'); introObserver.unobserve(e.target); }
 }), {threshold:.15});
 
-function scene(p,i) {
-  const src = 'assets/project-'+(i+1)+'.webp';
+function projectImage(p,i){return p.image||'assets/project-'+(i+1)+'.webp'}
+function projectHref(p,i){return p.link?'https://www.behance.net/gallery/'+p.link:projectImage(p,i)}
+function projectArt(p,i,modal=false) {
+  const src = projectImage(p,i);
   const width = p.micro ? 100 : Math.min(100, p.width/p.height*56.25);
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
   const micro = p.micro ? '<span class="micro-scene"><svg class="micro-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4599e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 16"/><circle cx="50" cy="50" r="34" fill="#536f84"/><path d="M39 30 Q35 28 36 34 L36 66 Q36 72 42 68 L69 54 Q75 50 69 46 Z" fill="#4599e6" stroke="#06111d" stroke-width="5"/></svg><span class="micro-logo"></span><span class="micro-copy"></span><span class="micro-badge micro-badge-1"></span><span class="micro-badge micro-badge-2"></span><span class="micro-phone"></span></span>' : '';
-  return '<a class="preview project-motion-'+(i+1)+'" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener" aria-label="View '+p.name+' on Behance" style="--matte:'+p.matte+'"><span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img src="'+src+'" alt="'+p.name+' project preview" loading="'+(i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+'</span></span></a>';
+  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+'</span></span>';
 }
+function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
 function progressCard(){
  return '<article class="wip-card" aria-label="Work in progress"><div class="wip-head"><span>'+String(projects.length+1).padStart(2,'0')+'</span><div><b>Work in progress</b><p>More case studies coming soon</p></div><span aria-hidden="true">•••</span></div><div class="wip-art"><h3>More projects coming soon</h3><p>New work is in the making.</p><div class="wip-tape" aria-hidden="true"><div class="wip-track">'+Array.from({length:8},()=>'<span>WORK IN PROGRESS</span>').join('')+'</div></div></div><div class="wip-footer"><span aria-hidden="true">+</span> MORE WORK COMING SOON</div></article>';
 }
 function render() {
-  document.querySelectorAll('.project').forEach(e=>{motionObserver.unobserve(e);revealObserver.unobserve(e)});
-  const selected=projects.map((p,i)=>({p,i})).filter(({i})=>active===categories[0]||(active===categories[1]&&i!==7)||(active===categories[3]&&i===7));
+  document.querySelectorAll('.project').forEach(e=>{const preview=e.querySelector('.preview');if(preview)motionObserver.unobserve(preview);revealObserver.unobserve(e)});
+  const selected=projects.map((p,i)=>({p,i})).filter(({p,i})=>active===categories[0]||active===(p.category||'UI/UX Design'));
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i})=>
-    '<article class="project" data-project="'+i+'"><a class="projecthead" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
+    '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
   ).join('')+((active===categories[0]||active===categories[2])?progressCard():'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
-  document.querySelectorAll('.project').forEach(e=>{motionObserver.observe(e)});
+  document.querySelectorAll('.project .preview').forEach(e=>{motionObserver.observe(e)});
 }
 categories.forEach(c=>{
   const button=document.createElement('button');
@@ -205,7 +210,7 @@ let previousProjectFocus;
 function closeProject(){
  if(!projectDialog.open||projectDialog.classList.contains('closing'))return;
  projectDialog.classList.add('closing');
- setTimeout(()=>{projectDialog.close();const pointer=document.querySelector('.portfolio-pointer');if(pointer){document.body.append(pointer);pointer.classList.remove('is-preview')}projectDialog.classList.remove('closing');document.body.classList.remove('preview-open');previousProjectFocus?.focus({preventScroll:true})},reducedMotion.matches?0:280);
+ setTimeout(()=>{projectDialog.close();const pointer=document.querySelector('.portfolio-pointer');if(pointer){document.body.append(pointer);pointer.classList.remove('is-preview')}projectDialog.classList.remove('closing');document.body.classList.remove('preview-open');projectDialog.querySelector('.sheet-content').replaceChildren();previousProjectFocus?.focus({preventScroll:true})},reducedMotion.matches?0:280);
 }
 $('projects').addEventListener('click',e=>{
  const link=e.target.closest('a'),card=link?.closest('[data-project]');
@@ -213,7 +218,7 @@ $('projects').addEventListener('click',e=>{
  e.preventDefault();
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
- projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="https://www.behance.net/gallery/'+p.link+'" target="_blank" rel="noopener">See the full work ↗</a></div><div class="sheet-art"><img class="sheet-image" src="assets/project-'+(i+1)+'.webp" alt="'+p.name+' project preview"><span class="sheet-corners" aria-hidden="true"></span></div>';
+  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+'<span class="sheet-corners" aria-hidden="true"></span></div>';
  projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
 });
 projectDialog.querySelector('.sheet-close').addEventListener('click',closeProject);
@@ -268,4 +273,5 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 })();
 
 ;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
+
 

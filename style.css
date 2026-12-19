@@ -787,3 +787,34 @@ body{font-family:'Satoshi',Arial,sans-serif}
 @keyframes splash-grid-flow{0%{opacity:.5;background-position:0 0,0 0}35%{opacity:1}100%{opacity:.85;background-position:0 var(--splash-grid-cell),calc(-1 * var(--splash-grid-cell)) 0}}
 @keyframes splash-grid-cross{0%{background-position:0 -2px,100% 0;opacity:0}16%{opacity:1}80%{opacity:.85}100%{background-position:0 calc(100% + 2px),-2px 0;opacity:0}}
 @media(prefers-reduced-motion:reduce){.portfolio-splash::before,.portfolio-splash::after{animation:none!important}}
+
+
+
+/* Play the same layered motion in the enlarged project dialog, not a static screenshot. */
+.project-dialog .sheet-art{position:relative;width:min(100%,calc(66dvh * var(--sheet-ratio)));aspect-ratio:var(--sheet-ratio);align-self:center;justify-self:center;margin-inline:auto;overflow:hidden;background:var(--matte)}
+.project-dialog .sheet-art .artboard{position:relative;display:block;width:100%;height:100%;max-width:none;aspect-ratio:var(--sheet-ratio);isolation:isolate}
+.project-dialog .sheet-art img.sheet-image{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border-radius:0;background:transparent}
+.project-dialog .sheet-art .motion-layers{position:absolute;inset:0;display:block}
+@media(min-width:901px){.project-dialog .sheet-art{width:min(100%,calc(76dvh * var(--sheet-ratio)))}}
+body.preview-open .project .motion-layers *,body.preview-open .project .artboard{animation-play-state:paused}
+
+/* VIBE AFRICA: exact original artwork revealed over an edited clean portrait plate. */
+.project-motion-9 .artboard{animation:magazine-cover-float 9s ease-in-out infinite}
+.magazine-clean{background-image:url('assets/project-9-clean.webp');animation:magazine-clean-reveal 9s ease-in-out infinite}
+.magazine-type{--t:0%;--r:0%;--b:0%;--l:0%;clip-path:inset(var(--t) var(--r) var(--b) var(--l));opacity:0;animation:magazine-title-wipe 9s ease-in-out infinite}
+.magazine-masthead{--t:4.3%;--r:12.8%;--b:87.5%;--l:3.8%}
+.magazine-left-top{--t:22.3%;--r:67.5%;--b:69.9%;--l:3.9%;animation-name:magazine-support-wipe}
+.magazine-left-bottom{--t:32.5%;--r:66.7%;--b:61.2%;--l:3.9%;animation-name:magazine-detail-wipe}
+.magazine-right-top{--t:28.1%;--r:5%;--b:64.5%;--l:68.8%;animation-name:magazine-support-wipe-right}
+.magazine-right-bottom{--t:37.7%;--r:4.8%;--b:55.8%;--l:68.8%;animation-name:magazine-detail-wipe-right}
+.magazine-footer{--t:69.9%;--r:22.5%;--b:11.7%;--l:3.8%;animation-name:magazine-footer-wipe}
+.magazine-meta{--t:1.7%;--r:4%;--b:95.2%;--l:3.8%;animation-name:magazine-support-wipe}
+@keyframes magazine-cover-float{0%,100%{transform:scale(.987) translateY(0)}50%{transform:scale(1) translateY(-.3%)}}
+@keyframes magazine-clean-reveal{0%,4%{opacity:1}48%{opacity:1}56%,88%{opacity:0}100%{opacity:1}}
+@keyframes magazine-title-wipe{0%,5%{opacity:0;clip-path:inset(var(--t) calc(100% - var(--l)) var(--b) var(--l))}7%{opacity:1}19%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
+@keyframes magazine-support-wipe{0%,14%{opacity:0;clip-path:inset(var(--t) calc(100% - var(--l)) var(--b) var(--l))}16%{opacity:1}26%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
+@keyframes magazine-detail-wipe{0%,23%{opacity:0;clip-path:inset(var(--t) calc(100% - var(--l)) var(--b) var(--l))}25%{opacity:1}34%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
+@keyframes magazine-support-wipe-right{0%,17%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) calc(100% - var(--r)))}19%{opacity:1}29%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
+@keyframes magazine-detail-wipe-right{0%,26%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) calc(100% - var(--r)))}28%{opacity:1}37%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
+@keyframes magazine-footer-wipe{0%,32%{opacity:0;clip-path:inset(calc(100% - var(--b)) var(--r) var(--b) var(--l))}34%{opacity:1}45%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
+@media(prefers-reduced-motion:reduce){.project-dialog .sheet-art .motion-layers{display:none!important}.project-motion-9 .artboard{animation:none!important;transform:none!important}}
