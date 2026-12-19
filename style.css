@@ -846,3 +846,24 @@ body.preview-open .project .motion-layers *,body.preview-open .project .artboard
 @keyframes magazine-detail-wipe-right{0%,26%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) calc(100% - var(--r)))}28%{opacity:1}37%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
 @keyframes magazine-footer-wipe{0%,32%{opacity:0;clip-path:inset(calc(100% - var(--b)) var(--r) var(--b) var(--l))}34%{opacity:1}45%,49%{opacity:1;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}56%,100%{opacity:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}}
 @media(prefers-reduced-motion:reduce){.project-dialog .sheet-art .motion-layers{display:none!important}.project-motion-9 .artboard{animation:none!important;transform:none!important}}
+
+/* Mobile preview: edge-to-edge editorial bottom sheet. */
+@media(max-width:900px){
+.project-dialog{width:100%;max-width:100%;max-height:96dvh;inset:auto 0 0;margin:0;border:0;border-radius:0;background:var(--panel);box-shadow:none;backdrop-filter:none}
+.project-dialog::backdrop{background:color-mix(in srgb,var(--bg) 35%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.project-dialog .project-sheet{background:var(--panel)}
+.project-dialog .sheet-bar{display:grid;grid-template-columns:12% 1fr 14%;padding:0;min-height:62px;background:var(--panel);border-bottom:1px solid var(--line);font-family:inherit}
+.project-dialog .sheet-bar>span{display:grid;place-items:center;align-self:stretch;border-right:1px solid var(--line);font-size:14px;order:0}
+.project-dialog .sheet-bar::before{content:attr(data-title);order:1;font-size:21px;font-weight:750;padding:16px;min-width:0}
+.project-dialog .sheet-close{order:2;width:100%;height:100%;min-height:62px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;font-size:22px}
+.project-dialog .sheet-content{display:flex;flex-direction:column;padding:0;gap:0}
+.project-dialog .sheet-art{order:0;width:100%;aspect-ratio:auto;height:clamp(220px,75vw,44dvh);padding:36px 0;background:color-mix(in srgb,var(--panel) 90%,var(--fg));box-sizing:border-box}
+.project-dialog .sheet-art .artboard{width:100%;height:100%;aspect-ratio:auto;background:var(--matte);overflow:hidden}
+.project-dialog .sheet-art .artboard{width:min(100%,calc((clamp(220px,75vw,44dvh) - 72px) * var(--sheet-ratio)));height:auto;aspect-ratio:var(--sheet-ratio)}
+.project-dialog .sheet-corners{display:block;position:absolute;inset:13px;pointer-events:none;color:#d36c35;background:linear-gradient(currentColor,currentColor) top left/11px 1px no-repeat,linear-gradient(currentColor,currentColor) top left/1px 11px no-repeat,linear-gradient(currentColor,currentColor) top right/11px 1px no-repeat,linear-gradient(currentColor,currentColor) top right/1px 11px no-repeat,linear-gradient(currentColor,currentColor) bottom left/11px 1px no-repeat,linear-gradient(currentColor,currentColor) bottom left/1px 11px no-repeat,linear-gradient(currentColor,currentColor) bottom right/11px 1px no-repeat,linear-gradient(currentColor,currentColor) bottom right/1px 11px no-repeat}
+.project-dialog .sheet-heading{order:1;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;border-top:1px solid var(--line)}
+.project-dialog .sheet-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.project-dialog .sheet-heading small{display:none}
+.project-dialog .sheet-heading p{padding:19px 17px;font-size:17px;line-height:1.4;color:var(--fg)}
+.project-dialog .sheet-link{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;border-radius:0;padding:23px 25px max(23px,env(safe-area-inset-bottom));font-size:17px;background:#101010;color:#fff;text-align:left}
+}
