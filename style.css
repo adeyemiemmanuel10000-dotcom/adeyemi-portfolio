@@ -753,3 +753,8 @@ body:not(.light) header{background-color:rgba(18,24,38,.78);-webkit-backdrop-fil
 
 body .contact{color:#fff}body .contact p,body .contact small{color:#e1ebff}body .contact .pill{border-color:#e1ebff;color:#fff}
 .workintro h1 em,.process-story h3 em{background-image:linear-gradient(100deg,#8AB4FF 5%,#1D5FE0 38%,#5089F5 62%,#b995ff 82%,#5ab7ff)}
+
+header{border-bottom:0}
+.workintro h1 em,.process-story h3 em,#about-details h2 em{background-image:linear-gradient(105deg,#55DFFF 0%,#659BFF 20%,#B69AFF 40%,#F28CD8 60%,#82E8D0 80%,#55DFFF 100%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:amber-flow 7s ease-in-out infinite}
+body.light .workintro h1 em,body.light .process-story h3 em{background-image:linear-gradient(105deg,#007B9D,#1D5FE0,#7844C9,#B52B83,#007E70,#007B9D)}
+@media(prefers-reduced-motion:reduce){.workintro h1 em,.process-story h3 em,#about-details h2 em{animation:none}}
