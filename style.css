@@ -773,3 +773,6 @@ body.light .wip-art h3,body.light .wip-footer span{color:var(--fg)}
 body.light .wip-head>span,body.light .wip-head p,body.light .wip-art p,body.light .wip-footer{color:var(--muted)}
 
 body{font-family:'Satoshi',Arial,sans-serif}
+
+@keyframes portrait-wiggle{0%,100%{rotate:0deg}25%{rotate:-2deg}75%{rotate:2deg}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.avatar:hover img{animation:portrait-wiggle .65s ease-in-out 2;scale:1.025}.avatar img{transition:transform .25s ease-out,scale .25s ease-out}}
