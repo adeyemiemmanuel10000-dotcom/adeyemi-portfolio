@@ -764,3 +764,9 @@ nav a::after{display:none}
 nav a{transition:color .25s ease}
 nav a:hover,nav a[aria-current]{color:#1D5FE0}
 nav a:active{color:#174BB5}
+
+body.light .wip-card,body.light .wip-head,body.light .wip-art,body.light .wip-footer{background-color:var(--bg);color:var(--fg);border-color:var(--line)}
+body.light .wip-head>div,body.light .wip-footer span{border-color:var(--line)}
+body.light .wip-art,body.light .wip-footer{background-image:radial-gradient(circle,#d6d4d0 1.5px,transparent 2px)}
+body.light .wip-art h3,body.light .wip-footer span{color:var(--fg)}
+body.light .wip-head>span,body.light .wip-head p,body.light .wip-art p,body.light .wip-footer{color:var(--muted)}
