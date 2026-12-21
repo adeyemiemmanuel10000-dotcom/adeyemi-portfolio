@@ -894,7 +894,7 @@ body.woojer-assets-ready .woo-scene{opacity:1}
 @keyframes woo-mark-roll{from{transform:rotate(90deg)}to{transform:rotate(450deg)}}
 .woo-mock{position:absolute;display:block;width:18.333333%;height:53.145383%;animation:woo-device-drift 10s ease-in-out infinite;transform-origin:center;z-index:1}
 .woo-left{left:11.71875%;top:21.25%;--screen-image:url(assets/woojer-screen-left.webp);--track-height:148.178%;--drift:1.2%;animation-delay:.25s}
-.woo-center{left:40.651042%;top:8.819444%;--screen-image:url(assets/woojer-screen-center.webp);--track-height:100.0923%;--back:11.8%;--drift:-1.65%;animation:woo-device-drift 10s ease-in-out 1s infinite,woo-center-fade 1.25s ease-out .15s both;animation-play-state:paused}
+.woo-center{left:40.651042%;top:8.819444%;--screen-image:url(assets/woojer-screen-center.webp);--track-height:100.0923%;--back:11.8%;--drift:-1.65%;animation:woo-device-drift 10s ease-in-out 1s infinite;animation-play-state:paused}
 @keyframes woo-center-fade{from{opacity:0}to{opacity:1}}
 .woo-bottom{left:41.067708%;top:68.402778%;--screen-image:url(assets/woojer-screen-bottom.webp);--track-height:59.4543%;--back:20%;--drift:1.1%;animation-delay:.5s}
 .woo-right{left:69.739583%;top:31.180556%;--screen-image:url(assets/woojer-screen-right.webp);--track-height:127.3667%;--drift:-1.3%;animation-delay:1.8s}
@@ -904,7 +904,7 @@ body.woojer-assets-ready .woo-scene{opacity:1}
 .woo-bottom .woo-screen{background:#231e1c}
 .woo-track{position:absolute;left:0;top:0;width:100%;height:var(--track-height);background:var(--screen-image) center top/100% 100% no-repeat;animation:woo-screen-scroll 10s cubic-bezier(.4,0,.2,1) infinite}
 .woo-left .woo-track{animation:woo-reviews-scroll 3s cubic-bezier(.3,0,.2,1) infinite;animation-play-state:paused}
-.woo-center .woo-track{animation-delay:1.4s;animation-play-state:paused}
+.woo-center .woo-track{animation:woo-screen-scroll 10s cubic-bezier(.4,0,.2,1) 1.4s infinite,woo-center-fade 1.25s ease-out .15s both;animation-play-state:paused}
 /* Wait until the artwork is actually uncovered, so the first fade is visible. */
 html:not(.portfolio-starting) body.woojer-assets-ready .project-motion-1:not(:has(.work-curtain)) :is(.woo-center,.woo-center .woo-track,.woo-left .woo-track,.woo-left .woo-tail,.woo-right .woo-track){animation-play-state:running}
 .woo-bottom .woo-track{animation-delay:1.2s;animation-duration:9s}
