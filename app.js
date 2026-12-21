@@ -47,7 +47,7 @@ function render() {
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i})=>
     '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
-  ).join('')+((active===categories[0]||active===categories[2])?progressCard():'');
+  ).join('')+((active===categories[0]||active===categories[2]||active===categories[3])?progressCard():'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project .preview').forEach(e=>{motionObserver.observe(e)});
 }
