@@ -1,7 +1,7 @@
 const projects = [
   {name:'Woojer', description:'E-commerce website redesign', type:'Web · E-commerce', link:'255052859/Woojer-Ecomerce-Website-Redesign', width:1920, height:1440, matte:'linear-gradient(to bottom,#010101 57.83%,#f5f5f5 79.2%)', image:'assets/woojer-poster.webp', parts:[], woojer:true},
   {name:'HarvestIQ', description:'AI-powered agricultural platform', type:'Mobile · AgriTech', link:'252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform', width:1920, height:1440, matte:'#AEF1D0', image:'assets/harvest-poster.webp', parts:[], harvest:true},
-  {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v2-poster.webp', parts:[], alix:true},
+  {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v3-poster.webp', parts:[], alix:true},
   {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:2048, height:1049, matte:'#06111d', parts:[], micro:true},
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:['purple-modal']},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
@@ -76,7 +76,7 @@ function loadAlixMotionAssets(){
   if(alixMotionLoading||reducedMotion.matches)return;
   alixMotionLoading=true;
   Promise.all(alixMotionAssets.map(name=>new Promise((resolve,reject)=>{
-    const image=new Image();image.onload=resolve;image.onerror=reject;image.src='assets/alix-v2-'+name+'.webp';
+    const image=new Image();image.onload=resolve;image.onerror=reject;image.src='assets/alix-v'+(['poster','right-body','center-body','center-cta'].includes(name)?'3':'2')+'-'+name+'.webp';
   }))).then(()=>document.body.classList.add('alix-v2-ready')).catch(()=>{alixMotionLoading=false});
 }
 loadAlixMotionAssets();

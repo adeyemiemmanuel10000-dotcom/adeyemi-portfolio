@@ -978,12 +978,12 @@ body:not(.harvest-assets-ready) .harvest-scene *, .project:not(.in-view) .harves
 .alix-v2-scene{position:absolute;inset:0;display:block;overflow:hidden;opacity:0;isolation:isolate}
 body.alix-v2-ready .alix-v2-scene{opacity:1}
 .alix-v2-stage,.alix-v2-bezels{position:absolute;inset:0;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
-.alix-v2-stage{background-image:url(assets/alix-v2-poster.webp)}
+.alix-v2-stage{background-image:url(assets/alix-v3-poster.webp)}
 .alix-v2-bezels{z-index:3;background-image:url(assets/alix-v2-bezels.webp)}
 .alix-v2-body{position:absolute;z-index:1;top:23.5833333%;width:25.125%;height:56.1666667%;background:#fafafa;overflow:hidden}
 .alix-v2-left{left:6.0625%;--scroll-source:url(assets/alix-v2-left-body.webp);--track-height:114.46587537%;--scroll-end:-12.63771873%;--stats-source:url(assets/alix-v2-left-stats.webp);--stats-y:25.14581983%;--stats-h:13.02657161%;--stat-width:131.6062176%;--pan-end:-27.16535433%;--vertical-duration:15s;--vertical-delay:0s;--horizontal-duration:8s;--horizontal-delay:.65s}
-.alix-v2-right{left:68.8125%;--scroll-source:url(assets/alix-v2-right-body.webp);--track-height:116.98813056%;--scroll-end:-14.52124287%;--stats-source:url(assets/alix-v2-right-stats.webp);--stats-y:24.66603255%;--stats-h:12.80913126%;--stat-width:130.4404145%;--pan-end:-26.51439921%;--vertical-duration:16s;--vertical-delay:1.4s;--horizontal-duration:9s;--horizontal-delay:2.2s}
-.alix-v2-center{left:37.4375521%;height:62.8333333%;background:#fff;border-radius:0 0 7.96% 7.96% / 0 0 4.24% 4.24%;--scroll-source:url(assets/alix-v2-center-body.webp);--track-height:123.806366%;--scroll-end:-19.22870916%;--vertical-duration:14s;--vertical-delay:0s}
+.alix-v2-right{left:68.8125%;--scroll-source:url(assets/alix-v3-right-body.webp);--track-height:116.98813056%;--scroll-end:-14.52124287%;--stats-source:url(assets/alix-v2-right-stats.webp);--stats-y:24.66603255%;--stats-h:12.80913126%;--stat-width:130.4404145%;--pan-end:-26.51439921%;--vertical-duration:16s;--vertical-delay:1.4s;--horizontal-duration:9s;--horizontal-delay:2.2s}
+.alix-v2-center{left:37.4375521%;height:62.8333333%;background:#fff;border-radius:0 0 7.96% 7.96% / 0 0 4.24% 4.24%;--scroll-source:url(assets/alix-v3-center-body.webp);--track-height:123.806366%;--scroll-end:-19.22870916%;--vertical-duration:14s;--vertical-delay:0s}
 .alix-v2-track{position:absolute;top:0;left:0;width:100%;height:var(--track-height);background:var(--scroll-source) center/100% 100% no-repeat;animation:alix-v2-scroll var(--vertical-duration) cubic-bezier(.45,0,.2,1) var(--vertical-delay) infinite both}
 @keyframes alix-v2-scroll{0%,22%,100%{transform:translateY(0)}50%,68%{transform:translateY(var(--scroll-end))}90%{transform:translateY(0)}}
 .alix-v2-center .alix-v2-track{animation-name:alix-v2-landing-scroll}
@@ -995,10 +995,10 @@ body.alix-v2-ready .alix-v2-scene{opacity:1}
 .alix-v2-badge{top:2.26745224%;height:3.74933048%;background-image:url(assets/alix-v2-center-badge.webp);animation-delay:0s}
 .alix-v2-headline{top:6.55240136%;height:14.37243349%;background-image:url(assets/alix-v2-center-headline.webp);animation-delay:.15s}
 .alix-v2-copy{top:21.193%;height:10.53383324%;background-image:url(assets/alix-v2-center-copy.webp);animation-delay:.3s}
-.alix-v2-cta{top:34.49384%;height:14.0153544%;background-image:url(assets/alix-v2-center-cta.webp);animation-delay:.45s}
+.alix-v2-cta{top:34.49384%;height:14.0153544%;background-image:url(assets/alix-v3-center-cta.webp);animation-delay:.45s}
 @keyframes alix-v2-hero-in{0%,100%{opacity:1;transform:translateY(0)}2%{opacity:0;transform:translateY(6%)}9%,99%{opacity:1;transform:translateY(0)}}
 .alix-v2-rail-window{position:absolute;left:3.98%;width:92.0398%;top:50.91948%;height:2.85663274%;overflow:hidden}
-.alix-v2-rail{position:absolute;top:0;bottom:0;left:1.25585586%;width:132.4324324%;background:url(assets/alix-v2-center-rail.webp) center/100% 100% no-repeat;animation:alix-v2-tags 6s ease-in-out infinite}
+.alix-v2-rail{position:absolute;top:0;bottom:0;left:1.25585586%;width:132.4324324%;background:url(assets/alix-v2-center-rail.webp) center/100% 100% no-repeat;animation:none;transform:none}
 @keyframes alix-v2-tags{0%,12%,100%{transform:translateX(0)}46%,65%{transform:translateX(-25.4380952%)}}
 .alix-v2-home-indicator{position:absolute;z-index:2;left:32.048%;bottom:1.0676%;width:35.8209%;height:.66313%;background:#000;border-radius:999px}
 body:not(.alix-v2-ready) .alix-v2-scene *, .project:not(.in-view) .alix-v2-scene *,html.portfolio-starting:not(.portfolio-exiting) .alix-v2-scene *{animation-play-state:paused}
