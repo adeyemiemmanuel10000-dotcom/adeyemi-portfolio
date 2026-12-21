@@ -28,7 +28,7 @@ const introObserver = new IntersectionObserver(entries => entries.forEach(e => {
 function projectImage(p,i){return p.image||'assets/project-'+(i+1)+'.webp'}
 function projectHref(p,i){return p.link?'https://www.behance.net/gallery/'+p.link:projectImage(p,i)}
 // The exact Woojer Figma art is composed from its exported screen, bezel and vector assets.
-const woojerAssets=['woojer-mark.svg','woojer-header.png','woojer-bezel.webp','woojer-screen-left.webp','woojer-screen-center.webp','woojer-screen-right.webp','woojer-screen-bottom.webp'];
+const woojerAssets=['woojer-mark.svg','woojer-header.png','woojer-bezel.webp','woojer-screen-left.webp','woojer-screen-center.webp','woojer-screen-right.webp','woojer-screen-bottom.webp','woojer-man-source.png'];
 let woojerLoading=false;
 function loadWoojerAssets(){
   if(woojerLoading||reducedMotion.matches)return;

@@ -897,7 +897,7 @@ body.woojer-assets-ready .woo-scene{opacity:1}
 .woo-center{left:40.651042%;top:8.819444%;--screen-image:url(assets/woojer-screen-center.webp);--track-height:100.0923%;--back:11.8%;--drift:-1.65%;animation:woo-device-drift 10s ease-in-out 1s infinite,woo-center-fade 1.25s ease-out .15s both;animation-play-state:paused}
 @keyframes woo-center-fade{from{opacity:0}to{opacity:1}}
 .woo-bottom{left:41.067708%;top:68.402778%;--screen-image:url(assets/woojer-screen-bottom.webp);--track-height:59.4543%;--back:20%;--drift:1.1%;animation-delay:.5s}
-.woo-right{left:69.739583%;top:31.180556%;--screen-image:url(assets/woojer-screen-right.webp);--track-height:100.0923%;--back:11.8%;--drift:-1.3%;animation-delay:1.8s}
+.woo-right{left:69.739583%;top:31.180556%;--screen-image:url(assets/woojer-screen-right.webp);--track-height:127.3667%;--drift:-1.3%;animation-delay:1.8s}
 @keyframes woo-device-drift{0%,100%{transform:translateY(0)}48%{transform:translateY(var(--drift))}75%{transform:translateY(calc(var(--drift) * -.4))}}
 .woo-tail{position:absolute;left:0;top:100%;width:100%;height:48.178%;background:var(--screen-image) center bottom/100% auto no-repeat;animation:woo-reviews-tail 3s cubic-bezier(.3,0,.2,1) infinite;animation-play-state:paused}
 .woo-screen{position:absolute;inset:0;overflow:hidden;border-radius:10%/4.7%;background:#f4f4f4}
@@ -906,9 +906,13 @@ body.woojer-assets-ready .woo-scene{opacity:1}
 .woo-left .woo-track{animation:woo-reviews-scroll 3s cubic-bezier(.3,0,.2,1) infinite;animation-play-state:paused}
 .woo-center .woo-track{animation-delay:1.4s;animation-play-state:paused}
 /* Wait until the artwork is actually uncovered, so the first fade is visible. */
-html:not(.portfolio-starting) body.woojer-assets-ready .project-motion-1:not(:has(.work-curtain)) :is(.woo-center,.woo-center .woo-track,.woo-left .woo-track,.woo-left .woo-tail){animation-play-state:running}
+html:not(.portfolio-starting) body.woojer-assets-ready .project-motion-1:not(:has(.work-curtain)) :is(.woo-center,.woo-center .woo-track,.woo-left .woo-track,.woo-left .woo-tail,.woo-right .woo-track){animation-play-state:running}
 .woo-bottom .woo-track{animation-delay:1.2s;animation-duration:9s}
-.woo-right .woo-track{animation-delay:1.5s;animation-duration:11s}
+.woo-right .woo-track{background:#f4f4f4;animation:woo-right-scroll 12s cubic-bezier(.4,0,.2,1) infinite;animation-play-state:paused}
+/* Original review header plus the uncropped Figma image, at its source position. */
+.woo-right .woo-track::before{content:'';position:absolute;left:0;top:0;width:100%;height:23.83678%;background:var(--screen-image) center top/100% auto no-repeat}
+.woo-right .woo-track::after{content:'';position:absolute;left:3.980114%;top:23.83678%;width:92.03977%;height:76.16322%;background:url(assets/woojer-man-source.png) center/100% 100% no-repeat}
+@keyframes woo-right-scroll{0%,10%,95%,100%{transform:translateY(0)}47%,57%{transform:translateY(-21.4865%)}}
 @keyframes woo-screen-scroll{0%,13%,100%{transform:translateY(0)}40%,56%{transform:translateY(var(--back))}84%,94%{transform:translateY(0)}}
 /* Roll the entire white review strip, including its visible continuation below the phone. */
 @keyframes woo-reviews-scroll{0%,5%,72%,100%{transform:translateY(0)}30%,47%{transform:translateY(-32.5%)}}
