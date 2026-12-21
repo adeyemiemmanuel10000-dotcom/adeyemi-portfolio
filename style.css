@@ -890,8 +890,8 @@ body.preview-open .project .motion-layers *,body.preview-open .project .artboard
 .project-motion-1 .artboard{animation:none!important;transform:none!important;overflow:hidden}
 .woo-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;container-type:inline-size;opacity:0;background:linear-gradient(180deg,#010101 57.831%,#f5f5f5 79.2%);pointer-events:none}
 body.woojer-assets-ready .woo-scene{opacity:1}
-.woo-mark{position:absolute;left:3.125%;top:-12.5%;width:93.75%;height:125%;background:url(assets/woojer-mark.svg) center/100% 100% no-repeat;transform:rotate(90deg);animation:woo-mark-roll 14s ease-in-out infinite;transform-origin:center}
-@keyframes woo-mark-roll{0%,100%{transform:rotate(90deg)}30%{transform:rotate(103deg)}70%{transform:rotate(77deg)}}
+.woo-mark{position:absolute;left:3.125%;top:-12.5%;width:93.75%;height:125%;background:url(assets/woojer-mark.svg) center/100% 100% no-repeat;transform:rotate(90deg);animation:woo-mark-roll 14s linear infinite;transform-origin:center}
+@keyframes woo-mark-roll{from{transform:rotate(90deg)}to{transform:rotate(450deg)}}
 .woo-mock{position:absolute;display:block;width:18.333333%;height:53.145383%;animation:woo-device-drift 10s ease-in-out infinite;transform-origin:center;z-index:1}
 .woo-left{left:11.71875%;top:21.25%;--screen-image:url(assets/woojer-screen-left.webp);--track-height:148.178%;--drift:1.2%;animation-delay:.25s}
 .woo-center{left:40.651042%;top:8.819444%;--screen-image:url(assets/woojer-screen-center.webp);--track-height:100.0923%;--back:11.8%;--drift:-1.65%;animation:woo-device-drift 10s ease-in-out 1s infinite,woo-center-fade 1.25s ease-out .15s both;animation-play-state:paused}
@@ -903,14 +903,14 @@ body.woojer-assets-ready .woo-scene{opacity:1}
 .woo-screen{position:absolute;inset:0;overflow:hidden;border-radius:10%/4.7%;background:#f4f4f4}
 .woo-bottom .woo-screen{background:#231e1c}
 .woo-track{position:absolute;left:0;top:0;width:100%;height:var(--track-height);background:var(--screen-image) center top/100% 100% no-repeat;animation:woo-screen-scroll 10s cubic-bezier(.4,0,.2,1) infinite}
-.woo-left .woo-track{animation:woo-reviews-scroll 14s cubic-bezier(.4,0,.2,1) infinite;animation-play-state:paused}
+.woo-left .woo-track{animation:woo-reviews-scroll 5s cubic-bezier(.3,0,.2,1) infinite;animation-play-state:paused}
 .woo-center .woo-track{animation-delay:1.4s;animation-play-state:paused}
 /* Wait until the artwork is actually uncovered, so the first fade is visible. */
 html:not(.portfolio-starting) body.woojer-assets-ready .project-motion-1:not(:has(.work-curtain)) :is(.woo-center,.woo-center .woo-track,.woo-left .woo-track){animation-play-state:running}
 .woo-bottom .woo-track{animation-delay:1.2s;animation-duration:9s}
 .woo-right .woo-track{animation-delay:1.5s;animation-duration:11s}
 @keyframes woo-screen-scroll{0%,13%,100%{transform:translateY(0)}40%,56%{transform:translateY(var(--back))}84%,94%{transform:translateY(0)}}
-@keyframes woo-reviews-scroll{0%,8%,96%,100%{transform:translateY(0)}57%,66%{transform:translateY(-32%)}}
+@keyframes woo-reviews-scroll{0%,5%,85%,100%{transform:translateY(0)}29%,49%{transform:translateY(-32.5%)}}
 .woo-review-label{position:absolute;left:0;right:0;top:65.91%;height:1.88%;display:flex;align-items:center;padding:0 5.97%;background:#f4f5f4;color:#8a8d8c;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:.548cqw;letter-spacing:.077cqw;line-height:1;text-transform:uppercase;white-space:nowrap}
 .woo-fixed-header{position:absolute;z-index:2;left:0;top:0;width:100%;height:13.9588%;background:url(assets/woojer-header.png) center/100% 100% no-repeat}
 .woo-home-zone{position:absolute;bottom:0;left:0;right:0;height:2.4%;z-index:2;background:#f4f4f4;display:grid;place-items:center}
