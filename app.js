@@ -1,7 +1,7 @@
 const projects = [
   {name:'Woojer', description:'E-commerce website redesign', type:'Web · E-commerce', link:'255052859/Woojer-Ecomerce-Website-Redesign', width:1920, height:1440, matte:'linear-gradient(to bottom,#010101 57.83%,#f5f5f5 79.2%)', image:'assets/woojer-poster.webp', parts:[], woojer:true},
   {name:'HarvestIQ', description:'AI-powered agricultural platform', type:'Mobile · AgriTech', link:'252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform', width:1920, height:1440, matte:'#AEF1D0', image:'assets/harvest-poster.webp', parts:[], harvest:true},
-  {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:2048, height:1349, matte:'#d9d9d9', parts:[], alix:true},
+  {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v2-poster.webp', parts:[], alix:true},
   {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:2048, height:1049, matte:'#06111d', parts:[], micro:true},
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:['purple-modal']},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
@@ -69,13 +69,29 @@ function harvestScene(){
   const taps=[['scanner',29.25,92],['back',7,9.9],['market',50,92],['learn',71.8,92],['wallet',89.6,92],['home',8.4,92]].map(([name,x,y])=>'<span class="har-tap har-tap-'+name+'" style="--tap-x:'+x+'%;--tap-y:'+y+'%"></span>').join('');
   return '<span class="harvest-scene"><span class="har-stage"></span><span class="har-display"><span class="har-panel har-scanner"><span class="har-scan-window"><span class="har-scan-beam"></span></span></span>'+panelMarkup+taps+'</span><span class="har-bezel"></span><span class="har-accessory har-app-icon"></span><span class="har-accessory har-crop-chip"></span><span class="har-accessory har-learn-chip"></span><span class="har-accessory har-loan"></span></span>';
 }
+// ALIX: sourced from the designer's original three-phone Figma export.
+const alixMotionAssets=['poster','bezels','left-body','left-stats','right-body','right-stats','center-body','center-badge','center-headline','center-copy','center-cta','center-rail'];
+let alixMotionLoading=false;
+function loadAlixMotionAssets(){
+  if(alixMotionLoading||reducedMotion.matches)return;
+  alixMotionLoading=true;
+  Promise.all(alixMotionAssets.map(name=>new Promise((resolve,reject)=>{
+    const image=new Image();image.onload=resolve;image.onerror=reject;image.src='assets/alix-v2-'+name+'.webp';
+  }))).then(()=>document.body.classList.add('alix-v2-ready')).catch(()=>{alixMotionLoading=false});
+}
+loadAlixMotionAssets();
+reducedMotion.addEventListener?.('change',loadAlixMotionAssets);
+function alixScene(){
+  const dashboard=name=>'<span class="alix-v2-body alix-v2-'+name+'"><span class="alix-v2-track"><span class="alix-v2-stat-window"><span class="alix-v2-stat-track"></span></span></span></span>';
+  return '<span class="alix-v2-scene"><span class="alix-v2-stage"></span>'+dashboard('left')+
+    '<span class="alix-v2-body alix-v2-center"><span class="alix-v2-track"><span class="alix-v2-hero alix-v2-badge"></span><span class="alix-v2-hero alix-v2-headline"></span><span class="alix-v2-hero alix-v2-copy"></span><span class="alix-v2-hero alix-v2-cta"></span><span class="alix-v2-rail-window"><span class="alix-v2-rail"></span></span></span><span class="alix-v2-home-indicator"></span></span>'+
+    dashboard('right')+'<span class="alix-v2-bezels"></span></span>';
+}
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
   const width = p.micro ? 100 : Math.min(100, p.width/p.height*56.25);
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
-  const alix = p.alix ? ['one','two','three','four'].map(screen =>
-    '<span class="alix-scroll-frame alix-'+screen+'"><span class="alix-scroll-track"><span class="alix-scroll-image"></span></span></span>'
-  ).join('') : '';
+  const alix = p.alix ? alixScene() : '';
   const micro = p.micro ? '<span class="micro-scene"><svg class="micro-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4599e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 16"/><circle cx="50" cy="50" r="34" fill="#536f84"/><path d="M39 30 Q35 28 36 34 L36 66 Q36 72 42 68 L69 54 Q75 50 69 46 Z" fill="#4599e6" stroke="#06111d" stroke-width="5"/></svg><span class="micro-logo"></span><span class="micro-copy"></span><span class="micro-badge micro-badge-1"></span><span class="micro-badge micro-badge-2"></span><span class="micro-phone"></span></span>' : '';
   return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+'</span></span>';
 }
@@ -328,6 +344,7 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 })();
 
 ;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview, .wip-preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
+
 
 
 
