@@ -923,3 +923,51 @@ html:not(.portfolio-starting) body.woojer-assets-ready .project-motion-1:not(:ha
 .woo-home-zone>span{display:block;width:36%;height:24%;background:#0a0a0a;border-radius:999px}
 .woo-bezel{position:absolute;z-index:3;left:-5.96875%;top:-2.631%;width:111.94%;height:105.262%;background:url(assets/woojer-bezel.webp) center/100% 100% no-repeat;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.woo-scene{display:none!important}}
+
+
+/* HarvestIQ motion: original Figma artwork with a stationary iPhone frame. */
+.project-motion-2 .artboard,.project-motion-2 .artboard img{animation:none!important;transform:none!important;transition:none!important}
+.harvest-scene{position:absolute;inset:0;display:block;overflow:hidden;opacity:0;--har-cycle:32s}
+body.harvest-assets-ready .harvest-scene{opacity:1}
+.har-stage,.har-bezel,.har-accessory{position:absolute;inset:0;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.har-stage{background-image:url(assets/harvest-stage.webp)}
+.har-bezel{background-image:url(assets/harvest-bezel.webp);z-index:2}
+.har-display{position:absolute;left:35.36458333%;top:14.16666667%;width:25.125%;height:72.83333333%;border-radius:7.9602%/3.6613%;overflow:hidden;z-index:1;isolation:isolate}
+.har-panel{position:absolute;inset:0;overflow:hidden;opacity:0;background:#fcf9f8;animation-duration:var(--har-cycle);animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:both}
+.har-scanner{background:url(assets/harvest-screen-scanner.webp) center/100% 100% no-repeat;animation-name:har-scanner-show}
+.har-market{animation-name:har-market-show}
+.har-learn{animation-name:har-learn-show}
+.har-wallet{animation-name:har-wallet-show}
+.har-header,.har-nav{position:absolute;left:0;right:0;background-image:var(--page);background-repeat:no-repeat;background-size:100% auto;z-index:1}
+.har-header{top:0;height:12.58581236%;background-position:center top}
+.har-nav{bottom:0;height:10.29748284%;background-position:center bottom}
+.har-body{position:absolute;top:12.58581236%;bottom:10.29748284%;left:0;right:0;overflow:hidden}
+.har-track{position:absolute;left:0;width:100%;height:var(--track-height);top:var(--track-top);background:var(--page) center/100% 100% no-repeat;animation-duration:var(--har-cycle);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.2,1);animation-fill-mode:both}
+.har-market .har-track{animation-name:har-market-scroll}
+.har-learn .har-track{animation-name:har-learn-scroll}
+.har-wallet .har-track{animation-name:har-wallet-scroll}
+/* A realistic scan sweep inside the scanner's actual crop framing. */
+.har-scan-window{position:absolute;left:13%;top:33.4%;width:71.8%;height:35.1%;overflow:hidden;border-radius:8%}
+.har-scan-beam{position:absolute;top:0;left:0;right:0;height:1.2%;background:#baffd0;box-shadow:0 0 9px 2px #c2ff9d;animation:har-scan-sweep 1.9s ease-in-out infinite alternate}
+@keyframes har-scan-sweep{0%{transform:translateY(0);opacity:.3}15%,85%{opacity:1}100%{transform:translateY(8200%);opacity:.35}}
+/* Home stays below the four panels. Returning from Scanner briefly reveals Home. */
+@keyframes har-scanner-show{0%,15%,28.6%,100%{opacity:0}16.6%,27.1%{opacity:1}}
+@keyframes har-market-show{0%,32.5%,54.71%,100%{opacity:0}34%,54.7%{opacity:1}}
+@keyframes har-learn-show{0%,53.2%,77.21%,100%{opacity:0}54.7%,77.2%{opacity:1}}
+@keyframes har-wallet-show{0%,75.7%,96.5%,100%{opacity:0}77.2%,95%{opacity:1}}
+/* Longer pages move at their original scale, without moving the fixed header or nav. */
+@keyframes har-market-scroll{0%,36%,53.5%,100%{transform:translateY(0)}46%,49%{transform:translateY(var(--scroll-end))}}
+@keyframes har-learn-scroll{0%,57%,76%,100%{transform:translateY(0)}68%,71%{transform:translateY(var(--scroll-end))}}
+@keyframes har-wallet-scroll{0%,79%,95%,100%{transform:translateY(0)}88%,91%{transform:translateY(var(--scroll-end))}}
+/* Touch feedback leads each navigation change. */
+.har-tap{position:absolute;left:var(--tap-x);top:var(--tap-y);width:12%;aspect-ratio:1;border-radius:50%;border:1px solid #98eab0;background:#36c47637;z-index:4;transform:translate(-50%,-50%) scale(.4);opacity:0;animation:har-tap var(--har-cycle) linear infinite}
+.har-tap-scanner{animation-delay:4.3s}.har-tap-back{animation-delay:8.55s}.har-tap-market{animation-delay:9.9s}.har-tap-learn{animation-delay:16.55s}.har-tap-wallet{animation-delay:23.75s}.har-tap-home{animation-delay:29.8s}
+@keyframes har-tap{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}.5%{opacity:1;transform:translate(-50%,-50%) scale(.75)}1.9%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+.har-accessory{z-index:3;animation:har-accessory-float 4.8s ease-in-out infinite}
+.har-app-icon{background-image:url(assets/harvest-app-icon.webp);--har-float:-.9%;animation-duration:3.7s}
+.har-crop-chip{background-image:url(assets/harvest-crop-chip.webp);--har-float:-.65%;animation-delay:.35s}
+.har-learn-chip{background-image:url(assets/harvest-learn-chip.webp);--har-float:.7%;animation-delay:1.25s}
+.har-loan{background-image:url(assets/harvest-loan.webp);--har-float:-.55%;animation-delay:1.7s;animation-duration:5.8s}
+@keyframes har-accessory-float{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--har-float))}}
+body:not(.harvest-assets-ready) .harvest-scene *, .project:not(.in-view) .harvest-scene *,html.portfolio-starting:not(.portfolio-exiting) .harvest-scene *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.harvest-scene{display:none!important}}
