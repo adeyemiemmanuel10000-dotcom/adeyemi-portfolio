@@ -2,7 +2,7 @@ const projects = [
   {name:'Woojer', description:'E-commerce website redesign', type:'Web · E-commerce', link:'255052859/Woojer-Ecomerce-Website-Redesign', width:1920, height:1440, matte:'linear-gradient(to bottom,#010101 57.83%,#f5f5f5 79.2%)', image:'assets/woojer-poster.webp', parts:[], woojer:true},
   {name:'HarvestIQ', description:'AI-powered agricultural platform', type:'Mobile · AgriTech', link:'252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform', width:1920, height:1440, matte:'#AEF1D0', image:'assets/harvest-poster.webp', parts:[], harvest:true},
   {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v3-poster.webp', parts:[], alix:true},
-  {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:2048, height:1049, matte:'#06111d', parts:[], micro:true},
+  {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:1920, height:1440, matte:'linear-gradient(180deg,#3e68c7,#344572)', image:'assets/micro-frame-one.webp', parts:[], micro:true},
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:['purple-modal']},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
@@ -88,12 +88,43 @@ function alixScene(){
     '<span class="alix-v2-body alix-v2-center"><span class="alix-v2-track"><span class="alix-v2-hero alix-v2-badge"></span><span class="alix-v2-hero alix-v2-headline"></span><span class="alix-v2-hero alix-v2-copy"></span><span class="alix-v2-hero alix-v2-cta"></span><span class="alix-v2-rail-window"><span class="alix-v2-rail"></span></span></span><span class="alix-v2-home-indicator"></span></span>'+
     dashboard('right')+'<span class="alix-v2-bezels"></span></span>';
 }
+// Microtube: two original 1920 × 1440 Figma exports, with independent
+// content-only masks. Keep the phones and their navigation chrome fixed.
+const microtubeAssets=['frame-one','frame-two','home-feed','sub-feed','reel-photo','reel-controls','movie-cards','suggestions','poster-deck','poster-overlay','player-photo','player-controls','player-play','player-pause'];
+let microtubeLoading=false;
+function loadMicrotubeAssets(){
+  if(microtubeLoading||reducedMotion.matches)return;
+  microtubeLoading=true;
+  Promise.all(microtubeAssets.map(name=>new Promise((resolve,reject)=>{
+    const img=new Image();img.onload=resolve;img.onerror=reject;img.src='assets/micro-'+name+'.webp';
+  }))).then(()=>document.body.classList.add('microtube-ready')).catch(()=>{microtubeLoading=false});
+}
+loadMicrotubeAssets();
+reducedMotion.addEventListener?.('change',loadMicrotubeAssets);
+function microtubeScene(){
+  const pos=(x,y,w,h)=>'left:'+x/19.2+'%;top:'+y/14.4+'%;width:'+w/19.2+'%;height:'+h/14.4+'%';
+  const layer=(name,extra='')=>'<span class="mt-layer '+extra+'" style="--mt-image:url(assets/micro-'+name+'.webp)"></span>';
+  const window=(cls,x,y,w,h,contents)=>'<span class="mt-window '+cls+'" style="'+pos(x,y,w,h)+'">'+contents+'</span>';
+  const one='<span class="mt-frame mt-one">'+
+    window('mt-home',126,374,502,780,layer('home-feed','mt-feed'))+
+    window('mt-reels',709,312,501,836,layer('reel-photo','mt-reel-pan')+layer('reel-controls'))+
+    window('mt-subs',1291,438,502,716,layer('sub-feed','mt-feed'))+
+    '</span>';
+  const two='<span class="mt-frame mt-two">'+
+    window('mt-poster',417,251,502,452,layer('poster-deck','mt-deck')+layer('poster-overlay'))+
+    window('mt-movies',437,858,482,298,layer('movie-cards','mt-horizontal'))+
+    window('mt-player',1000,252,502,281,layer('player-photo','mt-player-pan')+layer('player-controls')+layer('player-play','mt-play-icon')+layer('player-pause','mt-pause-icon')+
+      '<span class="mt-seek"><span class="mt-seek-progress"><span class="mt-seek-dot"></span></span></span>')+
+    window('mt-suggestions',1019,1018,483,232,layer('suggestions','mt-horizontal'))+
+    '</span>';
+  return '<span class="mt-scene"><span class="mt-carousel">'+one+two+'</span></span>';
+}
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
-  const width = p.micro ? 100 : Math.min(100, p.width/p.height*56.25);
+  const width = Math.min(100, p.width/p.height*56.25);
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
   const alix = p.alix ? alixScene() : '';
-  const micro = p.micro ? '<span class="micro-scene"><svg class="micro-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#4599e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 16"/><circle cx="50" cy="50" r="34" fill="#536f84"/><path d="M39 30 Q35 28 36 34 L36 66 Q36 72 42 68 L69 54 Q75 50 69 46 Z" fill="#4599e6" stroke="#06111d" stroke-width="5"/></svg><span class="micro-logo"></span><span class="micro-copy"></span><span class="micro-badge micro-badge-1"></span><span class="micro-badge micro-badge-2"></span><span class="micro-phone"></span></span>' : '';
+  const micro = p.micro ? microtubeScene() : '';
   return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+'</span></span>';
 }
 function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
@@ -345,6 +376,7 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 })();
 
 ;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview, .wip-preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
+
 
 
 

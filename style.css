@@ -1022,3 +1022,42 @@ body:not(.alix-v2-ready) .alix-v2-scene *, .project:not(.in-view) .alix-v2-scene
 @keyframes alix-booking-in-progress{0%,49%{background:#d1c8df}51%,88%{background:#5b21b6}94%,100%{background:#d1c8df}}
 @keyframes alix-booking-completed{0%,74%{background:#d1c8df}76%,88%{background:#5b21b6}94%,100%{background:#d1c8df}}
 @keyframes alix-booking-reset{0%,88%{opacity:1}93%,96%{opacity:0}99%,100%{opacity:1}}
+
+
+/* Microtube: original layered artwork. The card sizing, navigation, and all
+   other projects are unchanged. Only the UI regions inside the device move. */
+.project-motion-4 .artboard,.project-motion-4 .artboard img{animation:none!important;transform:none!important;transition:none!important}
+.mt-scene{position:absolute;inset:0;display:block;overflow:hidden;opacity:0;pointer-events:none}
+body.microtube-ready .mt-scene{opacity:1}
+.mt-carousel{position:absolute;inset:0;width:200%;height:100%;display:flex;animation:mt-scenes 23s cubic-bezier(.6,0,.3,1) infinite}
+.mt-frame{position:relative;flex:0 0 50%;height:100%;overflow:hidden;background-size:100% 100%;background-repeat:no-repeat}
+.mt-one{background-image:url('assets/micro-frame-one.webp')}
+.mt-two{background-image:url('assets/micro-frame-two.webp')}
+.mt-window{position:absolute;display:block;overflow:hidden;isolation:isolate}
+.mt-layer{position:absolute;display:block;inset:0;background:var(--mt-image) center/100% 100% no-repeat}
+.mt-home .mt-feed{height:125.384615%;bottom:auto;animation:mt-home-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
+.mt-subs .mt-feed{height:142.458101%;bottom:auto;animation:mt-subs-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
+.mt-reel-pan{animation:mt-reel-pan 11.5s ease-in-out infinite;transform-origin:55% 44%}
+.mt-deck{animation:mt-deck-pan 11.5s ease-in-out infinite;transform-origin:center}
+.mt-movies .mt-horizontal{width:143.153527%;right:auto;animation:mt-list-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
+.mt-suggestions .mt-horizontal{width:142.857143%;height:106.896552%;right:auto;bottom:auto;animation:mt-suggestion-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
+.mt-player-pan{animation:mt-player-pan 11.5s ease-in-out infinite}
+.mt-seek{position:absolute;left:25.42%;top:79.98%;width:70%;height:.63%;background:#ffffff66;border-radius:10px}
+.mt-seek-progress{position:absolute;inset:0 auto 0 0;width:25%;background:#4ba0f5;border-radius:10px;animation:mt-seek 11.5s linear infinite}
+.mt-seek-dot{position:absolute;top:50%;right:0;transform:translate(50%,-50%);height:720%;aspect-ratio:1;min-width:2px;border-radius:50%;background:#4ba0f5;border:1px solid #a7ccf7}
+@keyframes mt-scenes{0%,46%{transform:translateX(0)}50%,96%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+@keyframes mt-home-scroll{0%,9%,86%,100%{transform:translateY(0)}42%,60%{transform:translateY(-19.6%)}}
+@keyframes mt-subs-scroll{0%,17%,91%,100%{transform:translateY(0)}48%,65%{transform:translateY(-28.9%)}}
+@keyframes mt-reel-pan{0%,100%{transform:scale(1)}45%,60%{transform:scale(1.09) translate(-1.8%,1.4%)}}
+@keyframes mt-deck-pan{0%,15%,86%,100%{transform:scale(1)}40%,58%{transform:scale(1.105) translateX(-3.2%)}}
+@keyframes mt-list-scroll{0%,17%,83%,100%{transform:translateX(0)}43%,59%{transform:translateX(-25.36%)}}
+@keyframes mt-suggestion-scroll{0%,25%,92%,100%{transform:translateX(0)}51%,67%{transform:translateX(-25.36%)}}
+@keyframes mt-player-pan{0%,100%{transform:scale(1)}48%,60%{transform:scale(1.06) translateX(-1%)}}
+@keyframes mt-seek{0%,5%{width:25%}83%{width:90%}90%,100%{width:25%}}
+body:not(.microtube-ready) .mt-scene *,html.portfolio-starting:not(.portfolio-exiting) .mt-scene *,.project:not(.in-view) .mt-scene *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mt-scene{display:none!important}}
+.mt-player .mt-play-icon,.mt-player .mt-pause-icon{inset:auto;left:44.82%;top:42%;width:10.36%;height:19.2%;background-size:contain}
+.mt-player .mt-play-icon{animation:mt-play 11.5s ease-in-out infinite}
+.mt-player .mt-pause-icon{animation:mt-pause 11.5s ease-in-out infinite}
+@keyframes mt-play{0%,7%,90%,100%{opacity:1;transform:scale(1)}9%{opacity:1;transform:scale(.82)}13%,85%{opacity:0;transform:scale(.97)}}
+@keyframes mt-pause{0%,9%,89%,100%{opacity:0;transform:scale(.85)}14%,85%{opacity:1;transform:scale(1)}}
