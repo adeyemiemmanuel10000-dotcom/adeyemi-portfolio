@@ -1061,3 +1061,45 @@ body:not(.microtube-ready) .mt-scene *,html.portfolio-starting:not(.portfolio-ex
 .mt-player .mt-pause-icon{animation:mt-pause 11.5s ease-in-out infinite}
 @keyframes mt-play{0%,7%,90%,100%{opacity:1;transform:scale(1)}9%{opacity:1;transform:scale(.82)}13%,85%{opacity:0;transform:scale(.97)}}
 @keyframes mt-pause{0%,9%,89%,100%{opacity:0;transform:scale(.85)}14%,85%{opacity:1;transform:scale(1)}}
+
+/* Microtube v2: user-controllable vertical scene transitions. */
+.mt-carousel{width:100%;height:200%;display:flex;flex-direction:column;animation:none;transform:translateY(0);transition:transform .92s cubic-bezier(.65,.05,.24,1)}
+.mt-carousel[data-mt-index="1"]{transform:translateY(-50%)}
+.mt-frame{width:100%;height:50%;flex:0 0 50%}
+/* The navigation is separate from the project link, so it never opens Behance. */
+.mt-nav{position:absolute;bottom:clamp(4px,1.1vw,15px);left:50%;transform:translateX(-50%);z-index:14;display:none;align-items:center;gap:7px;pointer-events:none}
+body.microtube-ready .mt-nav{display:flex}
+.mt-nav-btn{pointer-events:auto;width:clamp(30px,3.2vw,42px);height:clamp(30px,3.2vw,42px);padding:0;display:grid;place-items:center;border:1px solid #ffffff70;background:#111e3cda;color:#fff;border-radius:50%;box-shadow:0 4px 15px #10214425;transition:background .2s,transform .2s;cursor:pointer;touch-action:manipulation}
+.mt-nav-btn:hover,.mt-nav-btn:focus-visible{background:#1d5fe0;outline:2px solid #fff;outline-offset:2px}
+.mt-nav-btn:active{transform:scale(.9)}
+.mt-chevron{display:block;width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
+.mt-chevron.mt-down{transform:rotate(225deg);margin-top:-4px}
+.mt-nav-dots{display:flex;align-items:center;gap:4px;padding:0 3px}
+.mt-nav-dots i{display:block;width:5px;height:5px;background:#ffffff70;border-radius:50%;transition:width .3s,background .3s}
+.mt-nav[data-mt-index="0"] i:first-child,.mt-nav[data-mt-index="1"] i:last-child{background:#fff;width:16px;border-radius:8px}
+@media(max-width:600px){.mt-nav{bottom:3px;gap:5px}.mt-nav-btn{width:34px;height:34px}.project-dialog .mt-nav{bottom:7px}}
+/* Every original Reels control is an independent, staggered floating layer. */
+.mt-reel-icon{position:absolute;display:block;background:var(--mt-image) center/100% 100% no-repeat;animation:mt-icon-enter 11.5s cubic-bezier(.2,.75,.3,1) infinite both;animation-delay:var(--mt-delay);transform-origin:center}
+.mt-reel-rewind,.mt-reel-pause,.mt-reel-forward{animation-name:mt-transport-enter}
+.mt-reel-caption,.mt-reel-subscribe{animation-name:mt-transport-enter}
+@keyframes mt-icon-enter{0%{opacity:0;transform:translateX(34%) scale(.85)}10%,81%{opacity:1;transform:translateX(0) scale(1)}87%{opacity:1;transform:translateX(0) scale(1.04)}95%,100%{opacity:0;transform:translateX(20%) scale(.92)}}
+@keyframes mt-transport-enter{0%{opacity:0;transform:translateY(20%) scale(.86)}10%,85%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:0;transform:translateY(12%) scale(.93)}}
+/* Real film artwork, cycling through the original Hellfire, Bone Temple and Primate posters. */
+.mt-deck{animation:none}
+.mt-deck-alt{opacity:0;transform:scale(1.025);will-change:opacity,transform}
+.mt-deck-bone{animation:mt-deck-bone 11.5s ease-in-out infinite}
+.mt-deck-primate{animation:mt-deck-primate 11.5s ease-in-out infinite}
+@keyframes mt-deck-bone{0%,24%{opacity:0;transform:scale(1.035)}32%,62%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.035)}}
+@keyframes mt-deck-primate{0%,56%{opacity:0;transform:scale(1.035)}64%,91%{opacity:1;transform:scale(1)}99%,100%{opacity:0;transform:scale(1.035)}}
+/* Familiar three-dot typing bubble, within the Subscriptions screen above navigation. */
+.mt-typing{position:absolute;bottom:2.2%;left:50%;width:29%;height:7.8%;display:flex;align-items:center;justify-content:center;gap:8%;padding:4% 6%;border:1px solid #a4cfff55;border-radius:999px;background:#102941ee;box-shadow:0 2px 8px #0006;animation:mt-typing-show 11.5s cubic-bezier(.2,.7,.2,1) infinite;transform-origin:center bottom;opacity:0}
+.mt-typing>span{display:block;flex:0 0 19%;aspect-ratio:1;background:#82c6ff;border-radius:50%;animation:mt-typing-dot 1.05s ease-in-out infinite}
+.mt-typing>span:nth-child(2){animation-delay:.16s}.mt-typing>span:nth-child(3){animation-delay:.32s}
+@keyframes mt-typing-show{0%,17%,92%,100%{opacity:0;transform:translate(-50%,36%) scale(.78)}24%,82%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes mt-typing-dot{0%,65%,100%{opacity:.45;transform:translateY(0) scale(.8)}32%{opacity:1;transform:translateY(-38%) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){
+  body.microtube-ready .project-motion-4 .motion-layers,body.microtube-ready .project-motion-4 .mt-scene{display:block!important}
+  .mt-carousel{transition:none!important}
+  .mt-reel-icon{opacity:1}
+  .mt-typing,.mt-deck-alt{display:none}
+}

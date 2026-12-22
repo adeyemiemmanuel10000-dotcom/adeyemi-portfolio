@@ -90,10 +90,16 @@ function alixScene(){
 }
 // Microtube: two original 1920 × 1440 Figma exports, with independent
 // content-only masks. Keep the phones and their navigation chrome fixed.
-const microtubeAssets=['frame-one','frame-two','home-feed','sub-feed','reel-photo','reel-controls','movie-cards','suggestions','poster-deck','poster-overlay','player-photo','player-controls','player-play','player-pause'];
+const microReelIcons=[
+  ['rewind',860,627,52,45],['pause',925,609,84,78],['forward',1018,627,52,45],
+  ['like',1137,672,62,90],['comment',1137,767,62,88],['share',1137,862,62,88],
+  ['remix',1135,957,65,88],['music',1135,1052,65,88],
+  ['subscribe',975,1010,133,48],['caption',725,1049,310,68]
+];
+const microtubeAssets=['frame-one','frame-two','home-feed','sub-feed','reel-photo','movie-cards','suggestions','poster-deck','poster-bone','poster-primate','poster-overlay','player-photo','player-controls','player-play','player-pause',...microReelIcons.map(([name])=>'reel-'+name)];
 let microtubeLoading=false;
 function loadMicrotubeAssets(){
-  if(microtubeLoading||reducedMotion.matches)return;
+  if(microtubeLoading)return;
   microtubeLoading=true;
   Promise.all(microtubeAssets.map(name=>new Promise((resolve,reject)=>{
     const img=new Image();img.onload=resolve;img.onerror=reject;img.src='assets/micro-'+name+'.webp';
@@ -105,20 +111,57 @@ function microtubeScene(){
   const pos=(x,y,w,h)=>'left:'+x/19.2+'%;top:'+y/14.4+'%;width:'+w/19.2+'%;height:'+h/14.4+'%';
   const layer=(name,extra='')=>'<span class="mt-layer '+extra+'" style="--mt-image:url(assets/micro-'+name+'.webp)"></span>';
   const window=(cls,x,y,w,h,contents)=>'<span class="mt-window '+cls+'" style="'+pos(x,y,w,h)+'">'+contents+'</span>';
+  const icons=microReelIcons.map(([name,x,y,w,h],i)=>
+    '<span class="mt-reel-icon mt-reel-'+name+'" style="left:'+((x-709)/501*100)+'%;top:'+((y-312)/836*100)+'%;width:'+(w/501*100)+'%;height:'+(h/836*100)+'%;--mt-delay:'+((i*.12).toFixed(2))+'s;--mt-image:url(assets/micro-reel-'+name+'.webp)"></span>'
+  ).join('');
+  const typing='<span class="mt-typing"><span></span><span></span><span></span></span>';
   const one='<span class="mt-frame mt-one">'+
     window('mt-home',126,374,502,780,layer('home-feed','mt-feed'))+
-    window('mt-reels',709,312,501,836,layer('reel-photo','mt-reel-pan')+layer('reel-controls'))+
-    window('mt-subs',1291,438,502,716,layer('sub-feed','mt-feed'))+
+    window('mt-reels',709,312,501,836,layer('reel-photo','mt-reel-pan')+icons)+
+    window('mt-subs',1291,438,502,716,layer('sub-feed','mt-feed')+typing)+
     '</span>';
   const two='<span class="mt-frame mt-two">'+
-    window('mt-poster',417,251,502,452,layer('poster-deck','mt-deck')+layer('poster-overlay'))+
+    window('mt-poster',417,251,502,452,layer('poster-deck','mt-deck')+layer('poster-bone','mt-deck-alt mt-deck-bone')+layer('poster-primate','mt-deck-alt mt-deck-primate')+layer('poster-overlay'))+
     window('mt-movies',437,858,482,298,layer('movie-cards','mt-horizontal'))+
     window('mt-player',1000,252,502,281,layer('player-photo','mt-player-pan')+layer('player-controls')+layer('player-play','mt-play-icon')+layer('player-pause','mt-pause-icon')+
       '<span class="mt-seek"><span class="mt-seek-progress"><span class="mt-seek-dot"></span></span></span>')+
     window('mt-suggestions',1019,1018,483,232,layer('suggestions','mt-horizontal'))+
     '</span>';
-  return '<span class="mt-scene"><span class="mt-carousel">'+one+two+'</span></span>';
+  return '<span class="mt-scene"><span class="mt-carousel" data-mt-index="0">'+one+two+'</span></span>';
 }
+// Real, keyboard-accessible controls, outside the project preview link.
+function microtubeNav(){
+  return '<div class="mt-nav" data-mt-index="0" role="group" aria-label="Microtube screens"><button type="button" class="mt-nav-btn" data-mt-step="-1" aria-label="Previous Microtube view" title="Previous view"><span class="mt-chevron mt-up"></span></button><span class="mt-nav-dots" aria-hidden="true"><i></i><i></i></span><button type="button" class="mt-nav-btn" data-mt-step="1" aria-label="Next Microtube view" title="Next view"><span class="mt-chevron mt-down"></span></button></div>';
+}
+const microtubeDeadlines=new WeakMap();
+function setMicrotubeIndex(carousel,index,manual=false){
+  if(!carousel)return;
+  const next=(Number(index)+2)%2;
+  carousel.dataset.mtIndex=String(next);
+  const nav=carousel.closest('.sheet-art,.project')?.querySelector('.mt-nav');
+  if(nav){nav.dataset.mtIndex=String(next);nav.setAttribute('aria-label',next===0?'Microtube screens — browsing and Reels, view 1 of 2':'Microtube screens — movies and playback, view 2 of 2')}
+  microtubeDeadlines.set(carousel,performance.now()+(manual?16000:11500));
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('.mt-nav-btn');
+  if(!button)return;
+  e.preventDefault();e.stopPropagation();
+  const carousel=button.closest('.sheet-art,.project')?.querySelector('.mt-carousel');
+  if(carousel)setMicrotubeIndex(carousel,Number(carousel.dataset.mtIndex)+Number(button.dataset.mtStep),true);
+});
+setInterval(()=>{
+  if(reducedMotion.matches||document.hidden||!document.body.classList.contains('microtube-ready'))return;
+  const now=performance.now();
+  document.querySelectorAll('.mt-carousel').forEach(carousel=>{
+    const card=carousel.closest('.project');
+    const dialog=carousel.closest('.project-dialog');
+    const visible=card?card.classList.contains('in-view')&&!document.body.classList.contains('preview-open'):!!dialog?.open;
+    if(!visible){microtubeDeadlines.delete(carousel);return}
+    const deadline=microtubeDeadlines.get(carousel);
+    if(deadline===undefined)microtubeDeadlines.set(carousel,now+11500);
+    else if(now>=deadline)setMicrotubeIndex(carousel,1-Number(carousel.dataset.mtIndex));
+  });
+},250);
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
   const width = Math.min(100, p.width/p.height*56.25);
@@ -136,7 +179,7 @@ function render() {
   const selected=projects.map((p,i)=>({p,i})).filter(({p,i})=>active===categories[0]||active===(p.category||'UI/UX Design'));
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i})=>
-    '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+'</article>'
+    '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+(p.micro?microtubeNav():'')+'</article>'
   ).join('')+((active===categories[0]||active===categories[2]||active===categories[3])?progressCard():'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project .preview').forEach(e=>{motionObserver.observe(e)});
@@ -263,7 +306,7 @@ document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(
   }
   function hit(x,y){
     const target=document.elementFromPoint(x,y);
-    if(!target || target.closest('input,textarea,select,[contenteditable="true"],iframe,.portfolio-splash'))return null;
+    if(!target || target.closest('input,textarea,select,[contenteditable="true"],iframe,.portfolio-splash,.mt-nav'))return null;
     return target;
   }
   function draw(){
@@ -319,7 +362,8 @@ $('projects').addEventListener('click',e=>{
  e.preventDefault();
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
-  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+ if(p.micro)setMicrotubeIndex(projectDialog.querySelector('.mt-carousel'),Number(card.querySelector('.mt-carousel')?.dataset.mtIndex||0));
  projectDialog.querySelector('.sheet-bar>span').textContent=String(i+1).padStart(2,'0');
  projectDialog.querySelector('.sheet-bar').dataset.title=p.name;
  projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
