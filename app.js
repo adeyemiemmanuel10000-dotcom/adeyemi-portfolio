@@ -131,7 +131,7 @@ function microtubeScene(){
 }
 // Real, keyboard-accessible controls, outside the project preview link.
 function microtubeNav(){
-  return '<div class="mt-nav" data-mt-index="0" role="group" aria-label="Microtube screens"><button type="button" class="mt-nav-btn" data-mt-step="-1" aria-label="Previous Microtube view" title="Previous view"><span class="mt-chevron mt-up"></span></button><span class="mt-nav-dots" aria-hidden="true"><i></i><i></i></span><button type="button" class="mt-nav-btn" data-mt-step="1" aria-label="Next Microtube view" title="Next view"><span class="mt-chevron mt-down"></span></button></div>';
+  return '<div class="mt-nav" data-mt-index="0" role="group" aria-label="Microtube screens"><button type="button" class="mt-nav-btn" data-mt-step="-1" aria-label="Previous Microtube view" title="Previous view"><span class="mt-chevron mt-left"></span></button><span class="mt-nav-dots" aria-hidden="true"><i></i><i></i></span><button type="button" class="mt-nav-btn" data-mt-step="1" aria-label="Next Microtube view" title="Next view"><span class="mt-chevron mt-right"></span></button></div>';
 }
 const microtubeDeadlines=new WeakMap();
 function setMicrotubeIndex(carousel,index,manual=false){
