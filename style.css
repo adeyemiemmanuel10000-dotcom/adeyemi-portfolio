@@ -1062,7 +1062,11 @@ body.microtube-ready .mt-scene{opacity:1}
 .mt-reel-pan{animation:mt-reel-pan 11.5s ease-in-out infinite;transform-origin:55% 44%}
 .mt-deck{animation:mt-deck-pan 11.5s ease-in-out infinite;transform-origin:center}
 .mt-movies .mt-horizontal{width:143.153527%;right:auto;animation:mt-list-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
-.mt-suggestions .mt-horizontal{width:142.857143%;height:106.896552%;right:auto;bottom:auto;animation:mt-suggestion-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
+/* Match the original right-hand iPhone bezel: coordinates sampled from its
+   transparent screen opening. Continue cards beneath the fixed home indicator. */
+.mt-two .mt-suggestions{height:17.222222%!important;clip-path:polygon(0% 0%,99.707% 0%,99.707% 63.306%,99.620% 65.323%,99.534% 69.355%,99.275% 73.387%,98.930% 77.419%,98.240% 81.452%,97.205% 85.484%,95.738% 89.516%,94.790% 91.532%,93.582% 93.548%,92.029% 95.565%,89.872% 97.581%,88.665% 98.387%,86.939% 99.194%,85.904% 99.597%,83.747% 100%,12.129% 100%,9.972% 99.597%,8.937% 99.194%,7.212% 98.387%,6.004% 97.581%,3.847% 95.565%,2.295% 93.548%,1.173% 91.532%,0.138% 89.516%,0% 85.484%)}
+.mt-suggestions .mt-horizontal{width:142.857143%;height:100%;right:auto;bottom:auto;animation:mt-suggestion-scroll 11.5s cubic-bezier(.42,0,.27,1) infinite}
+.mt-two .mt-suggestions::after{content:"";position:absolute;left:29.296066%;top:93.951613%;width:37.267081%;height:2.520161%;background:#fff;border-radius:999px;pointer-events:none}
 .mt-player-pan{animation:mt-player-pan 11.5s ease-in-out infinite}
 .mt-seek{position:absolute;left:25.42%;top:79.98%;width:70%;height:.63%;background:#ffffff66;border-radius:10px}
 .mt-seek-progress{position:absolute;inset:0 auto 0 0;width:25%;background:#4ba0f5;border-radius:10px;animation:mt-seek 11.5s linear infinite}
