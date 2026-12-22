@@ -1003,3 +1003,22 @@ body.alix-v2-ready .alix-v2-scene{opacity:1}
 .alix-v2-home-indicator{position:absolute;z-index:2;left:32.048%;bottom:1.0676%;width:35.8209%;height:.66313%;background:#000;border-radius:999px}
 body:not(.alix-v2-ready) .alix-v2-scene *, .project:not(.in-view) .alix-v2-scene *,html.portfolio-starting:not(.portfolio-exiting) .alix-v2-scene *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.alix-v2-scene{display:none!important}}
+
+/* ALIX customer dashboard: moving booking tracker, aligned to original Figma stage labels. */
+.alix-booking-progress{position:absolute;left:9.4527363%;top:71.440916%;width:80.8457711%;height:4.3205876%;background:#fff;display:block;pointer-events:none}
+.alix-booking-cycle{position:absolute;inset:0}
+.alix-booking-line{position:absolute;left:5.84615385%;right:5.53820513%;top:49.9%;height:7.5%;transform:translateY(-50%);border-radius:999px;background:#d1c8df}
+.alix-booking-fill{position:absolute;inset:0;border-radius:inherit;background:#5b21b6;transform-origin:left center;animation:alix-booking-fill 15s cubic-bezier(.35,0,.2,1) infinite both,alix-booking-reset 15s linear infinite both}
+.alix-booking-node,.alix-booking-marker{position:absolute;top:50%;left:var(--stage);width:6.25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#d1c8df}
+.alix-booking-requested{--stage:0%;background:#5b21b6}
+.alix-booking-accepted{--stage:36.811%;animation:alix-booking-accepted 15s linear infinite both}
+.alix-booking-in-progress{--stage:68.404%;animation:alix-booking-in-progress 15s linear infinite both}
+.alix-booking-completed{--stage:100%;animation:alix-booking-completed 15s linear infinite both}
+.alix-booking-marker{width:8.6%;background:#fff;border:1px solid #5b21b6;box-shadow:0 0 0 1px #5b21b633;display:grid;place-items:center;animation:alix-booking-marker 15s cubic-bezier(.35,0,.2,1) infinite both,alix-booking-reset 15s linear infinite both}
+.alix-booking-marker::after{content:"";width:45%;aspect-ratio:1;border-radius:50%;background:#5b21b6}
+@keyframes alix-booking-fill{0%,12%{transform:scaleX(0)}25%,37%{transform:scaleX(.36811)}50%,62%{transform:scaleX(.68404)}75%,94%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}
+@keyframes alix-booking-marker{0%,12%{left:0%}25%,37%{left:36.811%}50%,62%{left:68.404%}75%,94%{left:100%}95%,100%{left:0%}}
+@keyframes alix-booking-accepted{0%,24%{background:#d1c8df}26%,88%{background:#5b21b6}94%,100%{background:#d1c8df}}
+@keyframes alix-booking-in-progress{0%,49%{background:#d1c8df}51%,88%{background:#5b21b6}94%,100%{background:#d1c8df}}
+@keyframes alix-booking-completed{0%,74%{background:#d1c8df}76%,88%{background:#5b21b6}94%,100%{background:#d1c8df}}
+@keyframes alix-booking-reset{0%,88%{opacity:1}93%,96%{opacity:0}99%,100%{opacity:1}}

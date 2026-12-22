@@ -82,7 +82,8 @@ function loadAlixMotionAssets(){
 loadAlixMotionAssets();
 reducedMotion.addEventListener?.('change',loadAlixMotionAssets);
 function alixScene(){
-  const dashboard=name=>'<span class="alix-v2-body alix-v2-'+name+'"><span class="alix-v2-track"><span class="alix-v2-stat-window"><span class="alix-v2-stat-track"></span></span></span></span>';
+  const progress='<span class="alix-booking-progress" aria-hidden="true"><span class="alix-booking-cycle"><span class="alix-booking-line"><span class="alix-booking-fill"></span><span class="alix-booking-node alix-booking-requested"></span><span class="alix-booking-node alix-booking-accepted"></span><span class="alix-booking-node alix-booking-in-progress"></span><span class="alix-booking-node alix-booking-completed"></span><span class="alix-booking-marker"></span></span></span></span>';
+  const dashboard=name=>'<span class="alix-v2-body alix-v2-'+name+'"><span class="alix-v2-track"><span class="alix-v2-stat-window"><span class="alix-v2-stat-track"></span></span>'+(name==='left'?progress:'')+'</span></span>';
   return '<span class="alix-v2-scene"><span class="alix-v2-stage"></span>'+dashboard('left')+
     '<span class="alix-v2-body alix-v2-center"><span class="alix-v2-track"><span class="alix-v2-hero alix-v2-badge"></span><span class="alix-v2-hero alix-v2-headline"></span><span class="alix-v2-hero alix-v2-copy"></span><span class="alix-v2-hero alix-v2-cta"></span><span class="alix-v2-rail-window"><span class="alix-v2-rail"></span></span></span><span class="alix-v2-home-indicator"></span></span>'+
     dashboard('right')+'<span class="alix-v2-bezels"></span></span>';
