@@ -1094,12 +1094,12 @@ body.microtube-ready .mt-nav{display:block}
 .mt-deck-primate{animation:mt-deck-primate 11.5s ease-in-out infinite}
 @keyframes mt-deck-bone{0%,24%{opacity:0;transform:scale(1.035)}32%,62%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.035)}}
 @keyframes mt-deck-primate{0%,56%{opacity:0;transform:scale(1.035)}64%,91%{opacity:1;transform:scale(1)}99%,100%{opacity:0;transform:scale(1.035)}}
-/* Three elongated typing dashes, within the Subscriptions screen above navigation. */
-.mt-typing{position:absolute;bottom:2.2%;left:50%;width:29%;height:7.8%;display:flex;align-items:center;justify-content:center;gap:7%;padding:4% 4%;border:1px solid #a4cfff55;border-radius:999px;background:#102941ee;box-shadow:0 2px 8px #0006;animation:mt-typing-show 11.5s cubic-bezier(.2,.7,.2,1) infinite;transform-origin:center bottom;opacity:0}
-.mt-typing>span{display:block;flex:0 0 25%;aspect-ratio:3.3/1;background:#82c6ff;border-radius:999px;animation:mt-typing-dot 1.05s ease-in-out infinite}
+/* Three vertical loading bars, within the Subscriptions screen above navigation. */
+.mt-typing{position:absolute;bottom:2.2%;left:50%;width:29%;height:7.8%;display:flex;align-items:center;justify-content:center;gap:12%;padding:1.5% 4%;border:1px solid #a4cfff55;border-radius:999px;background:#102941ee;box-shadow:0 2px 8px #0006;animation:mt-typing-show 11.5s cubic-bezier(.2,.7,.2,1) infinite;transform-origin:center bottom;opacity:0}
+.mt-typing>span{display:block;flex:0 0 10%;height:88%;background:#82c6ff;border-radius:999px;transform-origin:center;animation:mt-typing-dot 1.05s ease-in-out infinite}
 .mt-typing>span:nth-child(2){animation-delay:.16s}.mt-typing>span:nth-child(3){animation-delay:.32s}
 @keyframes mt-typing-show{0%,17%,92%,100%{opacity:0;transform:translate(-50%,36%) scale(.78)}24%,82%{opacity:1;transform:translate(-50%,0) scale(1)}}
-@keyframes mt-typing-dot{0%,65%,100%{opacity:.45;transform:translateY(0) scale(.8)}32%{opacity:1;transform:translateY(-38%) scale(1.1)}}
+@keyframes mt-typing-dot{0%,65%,100%{opacity:.55;transform:scaleY(.32)}32%{opacity:1;transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){
   body.microtube-ready .project-motion-4 .motion-layers,body.microtube-ready .project-motion-4 .mt-scene{display:block!important}
   .mt-carousel{transition:none!important}
