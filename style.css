@@ -290,9 +290,31 @@ body.light .filters button.active,body.light .filters button.active:hover{backgr
 .micro-phone{clip-path:polygon(52.2% 100%,57.7% 24%,58.4% 17%,59.6% 12.3%,61.3% 9.6%,64.5% 8%,68% 8.3%,86.7% 13.5%,90.3% 15.7%,92.1% 19%,93.25% 23%,93.5% 28%,92.95% 35%,88.1% 100%);animation:micro-phone-float 5s ease-in-out infinite}
 @keyframes micro-phone-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-.65%)}}
 
-/* PurplePay: the real tracking modal gently raises off its dashboard. */
-.purple-modal{clip-path:inset(17.75% 22.4% 39% 33.25% round 1.1%);transform-origin:55.4% 39.5%;animation:purple-pop 4.6s ease-in-out infinite}
-@keyframes purple-pop{0%,18%,78%,100%{transform:scale(1);filter:none}43%,55%{transform:scale(1.025);filter:drop-shadow(0 0 6px #6626a533) brightness(1.025)}}
+/* PurplePay: a real popup reveal, followed by the original four-stage order tracker.
+   The hidden dashboard is approximated with rows sampled from visible original artwork. */
+.purple-scene{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.purple-dashboard,.purple-modal{position:absolute;inset:0;background:var(--art-source) center/100% 100% no-repeat}
+.purple-dashboard{clip-path:inset(8.35% 11.05% 11.55% 13.9% round 1.25%);animation:pp-dashboard 11s ease-in-out infinite}
+.purple-repair{position:absolute;inset:0;clip-path:inset(17.65% 22.35% 38.9% 33.15%);background:#d9d9d9}
+.pp-slice{position:absolute;display:block;background-image:var(--art-source);background-repeat:no-repeat}
+.pp-header-mark{position:absolute;display:block;background:#a5a5a5;border-radius:2px;opacity:.7}
+.purple-modal{clip-path:inset(17.8% 22.45% 39.05% 33.25% round 1.1%);transform-origin:55.4% 39.4%;animation:purple-pop 11s cubic-bezier(.22,.73,.25,1) infinite both}
+.pp-track{position:absolute;background:#cecece;display:block;overflow:hidden}
+.pp-track i{position:absolute;inset:0;background:#720eaa;transform-origin:left center;display:block;transform:scaleX(0)}
+.pp-track-1 i{animation:pp-fill-1 11s ease-in-out infinite both}
+.pp-track-2 i{animation:pp-fill-2 11s ease-in-out infinite both}
+.pp-track-3 i{animation:pp-fill-3 11s ease-in-out infinite both}
+.pp-escrow-wait{filter:grayscale(1) brightness(1.8);animation:pp-escrow 11s ease-in-out infinite both}
+.pp-stage-3{animation:pp-stage-3 11s ease-in-out infinite both}
+.pp-stage-4{animation:pp-stage-4 11s ease-in-out infinite both}
+@keyframes pp-dashboard{0%,8%,98%,100%{filter:brightness(1.175)}18%,87%{filter:brightness(1)}}
+@keyframes purple-pop{0%,8%{opacity:0;transform:translateY(2.2%) scale(.945)}19%,86%{opacity:1;transform:translateY(0) scale(1)}97%,100%{opacity:0;transform:translateY(-1%) scale(.965)}}
+@keyframes pp-fill-1{0%,24%{transform:scaleX(0)}34%,97%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes pp-fill-2{0%,40%{transform:scaleX(0)}50%,97%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes pp-fill-3{0%,56%{transform:scaleX(0)}66%,97%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes pp-escrow{0%,34%{opacity:1}38%,97%{opacity:0}100%{opacity:1}}
+@keyframes pp-stage-3{0%,50%{opacity:0;transform:scale(.9)}54%{opacity:1;transform:scale(1.12)}58%,97%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+@keyframes pp-stage-4{0%,66%{opacity:0;transform:scale(.9)}70%{opacity:1;transform:scale(1.12)}74%,97%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
 
 /* Paytech: the real held device leans, the title is revealed by a motion
    shutter, and the original two transaction cards and wallet control react. */
