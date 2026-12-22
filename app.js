@@ -3,7 +3,7 @@ const projects = [
   {name:'HarvestIQ', description:'AI-powered agricultural platform', type:'Mobile · AgriTech', link:'252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform', width:1920, height:1440, matte:'#AEF1D0', image:'assets/harvest-poster.webp', parts:[], harvest:true},
   {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v3-poster.webp', parts:[], alix:true},
   {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:1920, height:1440, matte:'linear-gradient(180deg,#3e68c7,#344572)', image:'assets/micro-frame-one.webp', parts:[], micro:true},
-  {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:['purple-modal']},
+  {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:[], purple:true},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
   {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1449, height:790, matte:'#ffffff', parts:['agency-google-mask','agency-upwork-mask','agency-meta-mask','agency-google','agency-upwork','agency-meta']},
@@ -162,13 +162,27 @@ setInterval(()=>{
     else if(now>=deadline)setMicrotubeIndex(carousel,1-Number(carousel.dataset.mtIndex));
   });
 },250);
+/* PurplePay: keep the original art, isolate the popup and animate the four milestones. */
+let purpleSceneId=0;
+function purpleScene(){
+  const id='pp-purple-'+(++purpleSceneId);
+  const W=2048,H=1365;
+  const box=(x,y,w,h)=>'left:'+(100*x/W)+'%;top:'+(100*y/H)+'%;width:'+(100*w/W)+'%;height:'+(100*h/H)+'%';
+  const crop=(x,y,w,h,dx=x,dy=y)=>box(dx,dy,w,h)+';background-size:'+(100*W/w)+'% '+(100*H/h)+'%;background-position:'+(100*x/(W-w))+'% '+(100*y/(H-h))+'%';
+  const rows=Array.from({length:7},(_,i)=>'<span class="pp-slice" style="'+crop(679,856+(i%2)*65,911,65,679,400+i*65)+'"></span>').join('');
+  const headers=[760,996,1191,1422].map((x,i)=>'<span class="pp-header-mark" style="'+box(x,356,[72,55,88,58][i],8)+'"></span>').join('');
+  const lines=[[775,193],[1021,193],[1268,193]].map(([x,w],i)=>'<span class="pp-track pp-track-'+(i+1)+'" style="'+box(x,392,w,5)+'"><i></i></span>').join('');
+  const icons='<span class="pp-slice pp-escrow-wait" style="'+crop(975,376,38,43)+'"></span>'+
+    [[1222,375,39,43],[1470,375,38,43]].map((r,i)=>'<span class="pp-slice pp-stage pp-stage-'+(i+3)+'" style="'+crop(...r)+';filter:url(#'+id+')"></span>').join('');
+  return '<span class="purple-scene"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="'+id+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.68 0 0 0 -.68 0 2.8 0 0 -1.8 0 0 .98 0 .02 0 0 0 1 0"/></filter></defs></svg><span class="purple-dashboard"><span class="purple-repair">'+headers+rows+'</span></span><span class="purple-modal">'+lines+icons+'</span></span>';
+}
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
   const width = Math.min(100, p.width/p.height*56.25);
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
   const alix = p.alix ? alixScene() : '';
   const micro = p.micro ? microtubeScene() : '';
-  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+'</span></span>';
+  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+'</span></span>';
 }
 function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
 function progressCard(){
