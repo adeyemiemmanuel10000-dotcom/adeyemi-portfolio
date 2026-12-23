@@ -164,18 +164,76 @@ setInterval(()=>{
 },250);
 /* PurplePay: keep the original art, isolate the popup and animate the four milestones. */
 let purpleSceneId=0;
-function purpleScene(){
+function purpleTrackingScene(){
   const id='pp-purple-'+(++purpleSceneId);
   const W=2048,H=1365;
   const box=(x,y,w,h)=>'left:'+(100*x/W)+'%;top:'+(100*y/H)+'%;width:'+(100*w/W)+'%;height:'+(100*h/H)+'%';
   const crop=(x,y,w,h,dx=x,dy=y)=>box(dx,dy,w,h)+';background-size:'+(100*W/w)+'% '+(100*H/h)+'%;background-position:'+(100*x/(W-w))+'% '+(100*y/(H-h))+'%';
-  const rows=Array.from({length:7},(_,i)=>'<span class="pp-slice" style="'+crop(679,856+(i%2)*65,911,65,679,400+i*65)+'"></span>').join('');
-  const headers=[760,996,1191,1422].map((x,i)=>'<span class="pp-header-mark" style="'+box(x,356,[72,55,88,58][i],8)+'"></span>').join('');
   const lines=[[775,193],[1021,193],[1268,193]].map(([x,w],i)=>'<span class="pp-track pp-track-'+(i+1)+'" style="'+box(x,392,w,5)+'"><i></i></span>').join('');
   const icons='<span class="pp-slice pp-escrow-wait" style="'+crop(975,376,38,43)+'"></span>'+
     [[1222,375,39,43],[1470,375,38,43]].map((r,i)=>'<span class="pp-slice pp-stage pp-stage-'+(i+3)+'" style="'+crop(...r)+';filter:url(#'+id+')"></span>').join('');
-  return '<span class="purple-scene"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="'+id+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.68 0 0 0 -.68 0 2.8 0 0 -1.8 0 0 .98 0 .02 0 0 0 1 0"/></filter></defs></svg><span class="purple-dashboard"><span class="purple-repair">'+headers+rows+'</span></span><span class="purple-modal">'+lines+icons+'</span></span>';
+  return '<span class="purple-scene"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="'+id+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.68 0 0 0 -.68 0 2.8 0 0 -1.8 0 0 .98 0 .02 0 0 0 1 0"/></filter></defs></svg><span class="purple-modal">'+lines+icons+'</span></span>';
 }
+/* PurplePay: cycle original Figma dashboard exports in-place, no screen scrolling. */
+const purpleAssets=['overview','users','products','details','escrow','escrow-popup'];
+let purpleLoading=false;
+function loadPurpleAssets(){
+  if(purpleLoading||reducedMotion.matches)return;
+  purpleLoading=true;
+  Promise.all(purpleAssets.map(n=>new Promise((resolve,reject)=>{
+    const img=new Image();img.onload=resolve;img.onerror=reject;img.src='assets/pp-'+n+'.webp';
+  }))).then(()=>document.body.classList.add('purple-ready')).catch(()=>{purpleLoading=false});
+}
+loadPurpleAssets();
+reducedMotion.addEventListener?.('change',loadPurpleAssets);
+const purpleDurations=[5700,4800,4800,4700,7400,11000];
+const purpleState=new WeakMap();
+function purpleScene(){
+  const box=(x,y,w,h,H=1024)=>'left:'+(x/1440*100)+'%;top:'+(y/H*100)+'%;width:'+(w/1440*100)+'%;height:'+(h/H*100)+'%';
+  const crop=(x,y,w,h,delay=0,H=1024)=>'<span class="pp-lift" style="'+box(x,y,w,h,H)+';background-size:'+(1440/w*100)+'% '+(H/h*100)+'%;background-position:'+(x/(1440-w)*100)+'% '+(y/(H-h)*100)+'%;--pp-delay:'+delay+'s"></span>';
+  const tap=(x,y,H=1024,delay=0)=>'<span class="pp-tap" style="left:'+(100*x/1440)+'%;top:'+(100*y/H)+'%;--pp-delay:'+delay+'s"><i></i></span>';
+  const front=(name,content='')=>'<span class="pp-front" style="--pp-screen:url(assets/pp-'+name+'.webp)">'+content+'</span>';
+  const slide=(name,content,active=false)=>'<span class="pp-slide'+(active?' pp-active':'')+'" data-pp-screen="'+name+'">'+content+'</span>';
+  return '<span class="pp-sequence" data-pp-index="0">'+
+    slide('overview',front('overview',crop(307,278,342.667,161,.05)+crop(685.667,278,342.667,161,.65)+crop(1064.33,278,342.667,161,1.25)+tap(1342,246,1024,3.7)),true)+
+    slide('users',front('users',crop(1073,277.5,87,38,.25)+crop(1073,521,114,38,.85)+tap(142,383,1024,3.2)))+
+    slide('products',front('products',crop(1059,344,104,38,.2,1029)+crop(1059,584,100,38,.9,1029)+tap(1374,363,1029,2.65)))+
+    slide('details',front('details',tap(493,300,1024,.6)+tap(144,353,1024,3.0)))+
+    slide('escrow',front('escrow','<span class="pp-escrow-shade"></span><span class="pp-escrow-popup"></span>'+tap(1383,298,1024,.1)+tap(1070,128,1024,5.4)))+
+    slide('tracking',front('escrow','<span class="pp-tracking-shade"></span>')+purpleTrackingScene())+
+    '</span>';
+}
+function setPurpleIndex(seq,index){
+  index=(index+purpleDurations.length)%purpleDurations.length;
+  const old=seq.querySelector('.pp-active'),next=seq.children[index];
+  if(!old||!next||old===next)return;
+  seq.querySelectorAll('.pp-leaving').forEach(el=>el.classList.remove('pp-leaving'));
+  old.classList.add('pp-leaving');old.classList.remove('pp-active');
+  next.classList.add('pp-active');seq.dataset.ppIndex=String(index);
+  setTimeout(()=>old.classList.remove('pp-leaving'),700);
+}
+function updatePurpleMotion(){
+  if(reducedMotion.matches||!document.body.classList.contains('purple-ready'))return;
+  const now=performance.now();
+  document.querySelectorAll('.pp-sequence').forEach(seq=>{
+    const card=seq.closest('.project'),dialog=seq.closest('.project-dialog');
+    const visible=!document.hidden&&(card?card.classList.contains('in-view')&&!document.body.classList.contains('preview-open'):!!dialog?.open);
+    let state=purpleState.get(seq);
+    if(!state){state={remaining:purpleDurations[Number(seq.dataset.ppIndex)],deadline:0};purpleState.set(seq,state)}
+    if(!visible){
+      if(state.deadline){state.remaining=Math.max(0,state.deadline-now);state.deadline=0}
+      seq.classList.remove('pp-live');return;
+    }
+    seq.classList.add('pp-live');
+    if(!state.deadline)state.deadline=now+state.remaining;
+    if(now>=state.deadline){
+      setPurpleIndex(seq,Number(seq.dataset.ppIndex)+1);
+      state.remaining=purpleDurations[Number(seq.dataset.ppIndex)];state.deadline=now+state.remaining;
+    }
+  });
+}
+setInterval(updatePurpleMotion,150);
+document.addEventListener('visibilitychange',updatePurpleMotion);
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
   const width = Math.min(100, p.width/p.height*56.25);
