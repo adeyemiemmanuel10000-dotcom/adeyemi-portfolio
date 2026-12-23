@@ -1468,26 +1468,28 @@ html.pointer-active #call-dialog :is(a,button,button *) {cursor:pointer!importan
   .work-alias {padding-inline:.8em}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .workintro.reveal .work-face {animation:work-chuckle 1.1s .25s both}
-  .workintro.reveal .work-typing {animation:work-dots 1.75s .38s both}
-  .workintro.reveal .work-typing i {animation:work-type .58s .45s 3}
+  .workintro.reveal {--greeting-cycle:7.2s .38s infinite both}
+  .workintro.reveal .work-face {animation:work-chuckle var(--greeting-cycle)}
+  .workintro.reveal .work-typing {animation:work-dots var(--greeting-cycle)}
+  .workintro.reveal .work-typing i {animation:work-type .6s .45s infinite}
   .workintro.reveal .work-typing i:nth-child(2) {animation-delay:.57s}
   .workintro.reveal .work-typing i:last-child {animation-delay:.69s}
-  .workintro.reveal .work-alias {animation:work-pop .46s 2.1s both}
-  .workintro.reveal .work-heart {animation:work-pop .38s 2.46s both}
+  .workintro.reveal .work-alias {animation:work-pop var(--greeting-cycle)}
+  .workintro.reveal .work-heart {animation:work-pop var(--greeting-cycle); animation-delay:.74s}
   html.portfolio-starting .workintro.reveal :is(.work-face,.work-typing,.work-typing i,.work-alias,.work-heart) {animation-play-state:paused}
 }
 @keyframes work-chuckle {
-  0% {opacity:0; transform:translateY(4px) rotate(6deg) scale(.8)}
-  32%,68% {opacity:1; transform:translateY(-3px) rotate(-8deg)}
-  50%,85% {transform:translateY(1px) rotate(-2deg)}
-  100% {transform:rotate(-5deg)}
+  0%,15%,100% {transform:rotate(-5deg)}
+  4%,10% {transform:translateY(-3px) rotate(-8deg)}
+  7%,13% {transform:translateY(1px) rotate(-2deg)}
 }
-@keyframes work-dots {0%,100%{opacity:0} 10%,90%{opacity:1}}
+/* Type for the first quarter, then hold the message until the loop resets. */
+@keyframes work-dots {0%,24%,100%{opacity:0} 2.5%,21.5%{opacity:1}}
 @keyframes work-type {0%,65%,100%{transform:none;opacity:.65} 32%{transform:translateY(-.28em);opacity:1}}
 @keyframes work-pop {
-  0% {opacity:0; transform:scale(.3)}
-  60% {opacity:1; transform:scale(1.055)}
-  82% {transform:scale(.985)}
-  100% {opacity:1; transform:scale(1)}
+  0%,24% {opacity:0; transform:scale(.3)}
+  28% {opacity:1; transform:scale(1.055)}
+  29.5% {transform:scale(.985)}
+  31%,95% {opacity:1; transform:scale(1)}
+  99%,100% {opacity:0; transform:scale(.7)}
 }
