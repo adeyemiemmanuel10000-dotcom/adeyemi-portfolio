@@ -1156,3 +1156,40 @@ body.purple-ready .pp-sequence{opacity:1}
 
 .pp-tracking-shade{position:absolute;inset:0;display:block;background:#000;animation:pp-tracking-shade 11s ease-in-out infinite both}
 @keyframes pp-tracking-shade{0%,8%,98%,100%{opacity:0}18%,87%{opacity:.15}}
+
+
+/* Timskill: a responsive layered composition, not a drifting flattened cover. */
+.project-motion-8 .artboard img{animation:none!important;transform:none!important;transition:none!important}
+.timskill-scene{display:none;position:absolute;inset:0;background:#fff;overflow:hidden;isolation:isolate;pointer-events:none}
+body.timskill-ready .timskill-scene{display:block}
+.timskill-scene .ts-layer{position:absolute;display:block;transform-origin:center;animation:ts-appear 13s var(--ts-delay) cubic-bezier(.19,1,.3,1) infinite both}
+.timskill-scene .ts-texture{display:block;width:100%;height:100%;background-image:url('assets/timskill-elements.webp');background-repeat:no-repeat;transform-origin:center;backface-visibility:hidden}
+.timskill-scene .ts-portrait{transform-origin:center bottom;animation:ts-portrait-reveal 13s .2s cubic-bezier(.21,.72,.23,1) infinite both}
+.timskill-scene .ts-portrait .ts-texture{background-image:url('assets/timskill-portrait.webp');background-size:100% 100%;background-position:center}
+.timskill-scene .ts-logo .ts-texture{animation:ts-logo-breathe 5.5s ease-in-out infinite}
+.timskill-scene .ts-headline-one,.timskill-scene .ts-headline-two{animation-name:ts-headline-reveal}
+.timskill-scene .ts-icon{animation-name:ts-icon-pop}
+.timskill-scene .ts-icon .ts-texture{animation:ts-icon-float var(--ts-float-period) var(--ts-float-delay) ease-in-out infinite}
+.timskill-scene .ts-upwork-sticker .ts-texture{animation-name:ts-sticker-float}
+@keyframes ts-appear{0%{opacity:0;transform:translateY(18%)}7%,89%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-12%)}}
+@keyframes ts-headline-reveal{
+  0%{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(32%)}
+  9%,89%{clip-path:inset(0 0 0 0);opacity:1;transform:none}
+  98%,100%{clip-path:inset(100% 0 0 0);opacity:0;transform:translateY(-18%)}
+}
+@keyframes ts-portrait-reveal{0%{opacity:.25;transform:translateY(6%) scale(.98)}11%,91%{opacity:1;transform:none}100%{opacity:.25;transform:translateY(6%) scale(.98)}}
+@keyframes ts-logo-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes ts-icon-pop{
+  0%{opacity:0;transform:scale(.58) translateY(22%)}
+  6%{opacity:1;transform:scale(1.08) translateY(-4%)}
+  10%,91%{opacity:1;transform:none}
+  98%,100%{opacity:0;transform:scale(.82) translateY(9%)}
+}
+@keyframes ts-icon-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  28%{transform:translate3d(var(--ts-float-x),-10%,0) rotate(var(--ts-tilt)) scale(1.055)}
+  60%{transform:translate3d(0,2%,0) rotate(0) scale(1)}
+  83%{transform:translate3d(calc(-1 * var(--ts-float-x)),5%,0) rotate(calc(-1 * var(--ts-tilt))) scale(.98)}
+}
+@keyframes ts-sticker-float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3%,-8%) rotate(4deg) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){body.timskill-ready .timskill-scene{display:none!important}}

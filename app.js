@@ -6,7 +6,7 @@ const projects = [
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:[], purple:true},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
-  {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1449, height:790, matte:'#ffffff', parts:['agency-google-mask','agency-upwork-mask','agency-meta-mask','agency-google','agency-upwork','agency-meta']},
+  {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1920, height:1873, matte:'#ffffff', image:'assets/timskill-poster.webp', parts:[], timskill:true},
   {name:'VIBE AFRICA', category:'Graphic Design', description:'Editorial magazine cover · The New Sound of Africa', type:'Graphic · Editorial', width:1448, height:2048, matte:'#11132c', parts:['magazine-clean','magazine-type magazine-masthead','magazine-type magazine-left-top','magazine-type magazine-left-bottom','magazine-type magazine-right-top','magazine-type magazine-right-bottom','magazine-type magazine-footer','magazine-type magazine-meta']}
 ];
 const $ = id => document.getElementById(id);
@@ -234,13 +234,36 @@ function updatePurpleMotion(){
 }
 setInterval(updatePurpleMotion,150);
 document.addEventListener('visibilitychange',updatePurpleMotion);
+/* Timskill — exact Figma artwork separated into real independently moving layers. */
+const timskillLayers=[{"name":"portrait","box":[221,849,1502,1024],"sprite":null},{"name":"logo","box":[773,59,375,375],"sprite":[4,4]},{"name":"eyebrow","box":[589,449,742,19],"sprite":[4,774]},{"name":"headline-one","box":[463,533,989,91],"sprite":[4,536]},{"name":"headline-two","box":[332,629,1255,87],"sprite":[4,631]},{"name":"description","box":[540,758,824,48],"sprite":[4,722]},{"name":"analytics","box":[421,863,194,194],"sprite":[685,4]},{"name":"klaviyo","box":[42,964,298,298],"sprite":[383,4]},{"name":"upwork-sticker","box":[358,1118,256,189],"sprite":[1057,4]},{"name":"canva","box":[89,1253,149,149],"sprite":[1317,4]},{"name":"x","box":[278,1401,149,149],"sprite":[4,383]},{"name":"instagram","box":[117,1596,149,149],"sprite":[157,383]},{"name":"meta","box":[1316,1098,149,149],"sprite":[310,383]},{"name":"shopify","box":[1596,1082,170,192],"sprite":[883,4]},{"name":"googleads","box":[1425,1353,94,109],"sprite":[767,383]},{"name":"fiverr","box":[1650,1381,147,147],"sprite":[616,383]},{"name":"upwork","box":[1511,1617,149,149],"sprite":[463,383]}];
+let timskillLoading=false;
+function loadTimskillAssets(){
+  if(timskillLoading||reducedMotion.matches)return;
+  timskillLoading=true;
+  Promise.all(['timskill-portrait.webp','timskill-elements.webp'].map(asset=>new Promise((resolve,reject)=>{
+    const im=new Image();im.onload=()=>im.decode?im.decode().catch(()=>{}).then(resolve):resolve();im.onerror=reject;im.src='assets/'+asset;
+  }))).then(()=>document.body.classList.add('timskill-ready')).catch(()=>{timskillLoading=false});
+}
+loadTimskillAssets();
+reducedMotion.addEventListener?.('change',loadTimskillAssets);
+function timskillScene(){
+  const pct=(x,y)=>(x/y*100).toFixed(5)+'%';
+  const delays=[.2,0,.2,.45,.6,.8,.8,.95,1.1,1.25,1.4,1.55,1,1.2,1.35,1.5,1.65];
+  return '<span class="timskill-scene">'+timskillLayers.map((l,i)=>{
+    const [x,y,w,h]=l.box;
+    const icon=i>=6;
+    const pos='left:'+pct(x,1920)+';top:'+pct(y,1873)+';width:'+pct(w,1920)+';height:'+pct(h,1873)+';--ts-delay:'+delays[i]+'s;--ts-float-delay:'+(-i*.54)+'s;--ts-float-period:'+(4.0+(i%4)*.62)+'s;--ts-float-x:'+((i%2?1:-1)*(3+i%3*2))+'%;--ts-tilt:'+((i%2?1:-1)*(3+i%3))+'deg';
+    const tex=l.sprite?'background-size:'+pct(1536,w)+' '+pct(797,h)+';background-position:'+pct(l.sprite[0],1536-w)+' '+pct(l.sprite[1],797-h):'';
+    return '<span class="ts-layer ts-'+l.name+(icon?' ts-icon':'')+'" style="'+pos+'"><span class="ts-texture" style="'+tex+'"></span></span>';
+  }).join('')+'</span>';
+}
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
   const width = Math.min(100, p.width/p.height*56.25);
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
   const alix = p.alix ? alixScene() : '';
   const micro = p.micro ? microtubeScene() : '';
-  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+'</span></span>';
+  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+(p.timskill?timskillScene():'')+'</span></span>';
 }
 function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
 function progressCard(){
@@ -492,6 +515,7 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 })();
 
 ;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview, .wip-preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
+
 
 
 
