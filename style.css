@@ -1317,3 +1317,27 @@ body.paytech-ready .pt-nav{display:block}
 
 /* Unfold: retain all four original App Store shots at every viewport size. */
 #projects .preview.project-motion-10 .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
+
+
+/* Mobile project grid: keep both Paytech slides at the same 5:4 height as
+   the rest of the projects. The tall artwork pans inside the clipped card. */
+@media(max-width:900px){
+  #projects .project .preview.project-motion-6,
+  #projects .project .preview.project-motion-6:has(.pt-carousel[data-pt-index="1"]){
+    aspect-ratio:5/4;
+  }
+  #projects .project .preview.project-motion-6 .pt-carousel[data-pt-index="0"] .pt-panner{
+    animation-name:pt-pan-mobile-card;
+  }
+  #projects .project .preview.project-motion-6 .pt-legacy-art{
+    inset:50% auto auto 50%;width:auto;height:100%;aspect-ratio:2048/1707;translate:-50% -50%;
+  }
+}
+@keyframes pt-pan-mobile-card{
+  0%,10%{transform:translateY(0)}
+  45%,65%{transform:translateY(-45.68380213%)}
+  95%,100%{transform:translateY(0)}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){
+  #projects .project .preview.project-motion-6:has(.pt-carousel[data-pt-index="0"]){aspect-ratio:5/4;}
+}
