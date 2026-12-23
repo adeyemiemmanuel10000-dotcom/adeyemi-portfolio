@@ -1354,3 +1354,59 @@ body.paytech-ready .pt-nav{display:block}
 @media(max-width:900px) and (prefers-reduced-motion:reduce){
   #projects .project .preview.project-motion-6:has(.pt-carousel[data-pt-index="0"]){aspect-ratio:5/4;}
 }
+
+/* Footer booking CTA */
+.strategy-contact {
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center; padding:clamp(54px,6vw,90px) 12px;
+  background:var(--bg); color:var(--fg); border-block:1px solid var(--line);
+}
+.strategy-contact h2 {
+  margin:0 0 12px; font-size:clamp(18px,5vw,24px); font-weight:400;
+  line-height:1.3; letter-spacing:-.02em; opacity:.85;
+}
+#book-call {
+  display:inline-flex; align-items:center; min-height:48px; color:inherit;
+  font-size:clamp(25px,7.5vw,38px); line-height:1.3; font-weight:500;
+  letter-spacing:-.045em; text-decoration:underline; text-decoration-thickness:.065em;
+  text-underline-offset:.22em; text-decoration-skip-ink:none; transition:text-decoration-color .2s,transform .2s;
+}
+.contact-links {display:flex; gap:18px; margin:clamp(24px,9vw,44px) 0 4px}
+.contact-links a {display:grid; place-items:center; width:46px; height:46px; color:#ff5708; transition:transform .2s}
+.contact-links svg {width:31px; height:31px}
+.contact-email {display:inline-flex; align-items:center; min-height:44px; font-size:clamp(15px,4vw,18px); text-decoration:underline; text-underline-offset:4px}
+.strategy-contact a:focus-visible, #call-dialog :focus-visible {outline:2px solid #ff681f; outline-offset:3px}
+#book-call:is(:hover,:focus-visible) {text-decoration-color:#ff5708}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #book-call:hover,.contact-links a:hover {transform:translateY(-3px)}
+}
+
+/* The calendar has its own scrolling area, including on short phones. */
+html.booking-open,html.booking-open body {overflow:hidden; overscroll-behavior:none}
+html.booking-open .portfolio-pointer {display:none}
+html.pointer-active #call-dialog,html.pointer-active #call-dialog * {cursor:auto!important}
+html.pointer-active #call-dialog :is(a,button,button *) {cursor:pointer!important}
+#call-dialog {
+  box-sizing:border-box; width:min(1024px,94vw); height:min(810px,92vh); height:min(810px,92dvh);
+  max-width:none; max-height:none; margin:auto; padding:0; border:0;
+  background:#181818; color:#fafafa; border-radius:17px; overflow:hidden;
+  box-shadow:0 20px 70px #0006; color-scheme:light;
+}
+#call-dialog[open] {display:grid; grid-template-rows:auto minmax(0,1fr)}
+#call-dialog::backdrop {background:rgb(0 0 0 / 76%)}
+.call-bar {display:flex; align-items:center; justify-content:space-between; padding:4px 8px 4px 18px; border-bottom:1px solid #333}
+.call-bar a {display:flex; align-items:center; min-height:44px; font-size:14px; color:#e4e4e4}
+.call-bar button {display:grid; place-items:center; width:44px; height:44px; padding:0; border:none; background:none; color:inherit; border-radius:50%}
+.call-bar svg {width:24px; height:24px}
+.call-bar :is(a,button):hover {color:#ff752d}
+.call-calendar {position:relative; min-width:0; background:#181818}
+.call-calendar span {position:absolute; top:42%; left:8%; right:8%; text-align:center}
+.call-calendar iframe {display:block; position:relative; width:100%; height:100%; border:0; background:white; filter:invert(1) hue-rotate(180deg) contrast(.82)}
+.call-calendar span:not([hidden]) + iframe {opacity:0}
+@media(max-width:650px) {
+  #call-dialog {width:100%; height:93vh; height:93dvh; border-radius:14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #call-dialog[open] {animation:call-enter .35s cubic-bezier(.2,.8,.25,1)}
+  @keyframes call-enter {from{opacity:0;transform:translateY(20px)}}
+}
