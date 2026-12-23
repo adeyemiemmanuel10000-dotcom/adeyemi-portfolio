@@ -1193,3 +1193,6 @@ body.timskill-ready .timskill-scene{display:block}
 }
 @keyframes ts-sticker-float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3%,-8%) rotate(4deg) scale(1.045)}}
 @media(prefers-reduced-motion:reduce){body.timskill-ready .timskill-scene{display:none!important}}
+
+/* Preserve the taller source design inside the existing landscape card on mobile. */
+#projects .preview.project-motion-8 .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
