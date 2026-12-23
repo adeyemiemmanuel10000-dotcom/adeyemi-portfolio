@@ -4,7 +4,7 @@ const projects = [
   {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v3-poster.webp', parts:[], alix:true},
   {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:1920, height:1440, matte:'linear-gradient(180deg,#3e68c7,#344572)', image:'assets/micro-frame-one.webp', parts:[], micro:true},
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:[], purple:true},
-  {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press']},
+  {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2048, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press'], paytech:true},
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
   {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1920, height:1873, matte:'#ffffff', image:'assets/timskill-poster.webp', parts:[], timskill:true},
   {name:'VIBE AFRICA', category:'Graphic Design', description:'Editorial magazine cover · The New Sound of Africa', type:'Graphic · Editorial', width:1448, height:2048, matte:'#11132c', parts:['magazine-clean','magazine-type magazine-masthead','magazine-type magazine-left-top','magazine-type magazine-left-bottom','magazine-type magazine-right-top','magazine-type magazine-right-bottom','magazine-type magazine-footer','magazine-type magazine-meta']}
@@ -257,13 +257,72 @@ function timskillScene(){
     return '<span class="ts-layer ts-'+l.name+(icon?' ts-icon':'')+'" style="'+pos+'"><span class="ts-texture" style="'+tex+'"></span></span>';
   }).join('')+'</span>';
 }
+/* Paytech: two horizontal artwork slides; the tall second design pans as a single
+   composition. Only exact artwork crops animate inside the individual phones. */
+const paytechLayers={"atlas":[1024,632],"phones":{"history":[140,519,299,642],"deposit":[541,380,306,642],"swap":[943,165,303,642],"send":[140,1260,299,648],"risk":[541,1122,306,648],"wallet":[943,908,303,649],"title":[0,0,1400,2062]},"layers":[{"screen":"title","name":"headline","box":[69,163,545,134],"phase":0,"motion":"headline","sprite":[3,204]},{"screen":"history","name":"btc-receive","box":[20,165,128,117],"phase":0,"motion":"card","sprite":[551,204]},{"screen":"history","name":"sol-send","box":[150,165,128,173],"phase":0.13,"motion":"card","sprite":[427,3]},{"screen":"history","name":"eth-reward","box":[20,282,128,174],"phase":0.26,"motion":"card","sprite":[296,3]},{"screen":"history","name":"usdt-send","box":[150,339,128,117],"phase":0.39,"motion":"card","sprite":[682,204]},{"screen":"history","name":"matic-receive","box":[20,457,128,117],"phase":0.52,"motion":"card","sprite":[813,204]},{"screen":"history","name":"btc-receive-bottom","box":[150,457,128,117],"phase":0.65,"motion":"card","sprite":[3,341]},{"screen":"history","name":"history-nav","box":[69,576,162,47],"phase":0.8,"motion":"button","sprite":[579,461]},{"screen":"deposit","name":"qr","box":[70,176,164,164],"phase":0.1,"motion":"qr","sprite":[558,3]},{"screen":"deposit","name":"deposit-caption","box":[70,346,165,37],"phase":0.2,"motion":"card","sprite":[578,562]},{"screen":"deposit","name":"copy-invoice","box":[20,582,220,44],"phase":0.65,"motion":"button","sprite":[662,512]},{"screen":"swap","name":"swap-pay","box":[19,234,126,45],"phase":0,"motion":"number","sprite":[533,512]},{"screen":"swap","name":"swap-receive","box":[20,367,135,48],"phase":0.25,"motion":"number","sprite":[3,461]},{"screen":"swap","name":"swap-control","box":[133,283,40,40],"phase":0.5,"motion":"button","sprite":[535,562]},{"screen":"swap","name":"buy-btc","box":[21,439,263,44],"phase":0.8,"motion":"button","sprite":[3,562]},{"screen":"send","name":"send-amount","box":[18,188,199,52],"phase":0,"motion":"number","sprite":[706,341]},{"screen":"send","name":"send-eth","box":[19,245,128,34],"phase":0.2,"motion":"number","sprite":[746,562]},{"screen":"send","name":"key-1","box":[19,372,86,46],"phase":0.13,"motion":"key","sprite":[444,512]},{"screen":"send","name":"key-5","box":[107,422,85,47],"phase":0.32,"motion":"key","sprite":[744,461]},{"screen":"send","name":"key-8","box":[107,473,85,47],"phase":0.51,"motion":"key","sprite":[832,461]},{"screen":"send","name":"send-button","box":[18,581,263,44],"phase":0.75,"motion":"button","sprite":[269,562]},{"screen":"risk","name":"risk-bar","box":[22,161,148,20],"phase":0,"motion":"bar","sprite":[3,609]},{"screen":"risk","name":"high-number","box":[18,278,110,48],"phase":0.05,"motion":"number","sprite":[141,461]},{"screen":"risk","name":"high-gauge","box":[183,276,101,55],"phase":0.1,"motion":"gauge","sprite":[498,341]},{"screen":"risk","name":"low-number","box":[18,408,110,48],"phase":0.28,"motion":"number","sprite":[254,461]},{"screen":"risk","name":"low-gauge","box":[183,405,101,57],"phase":0.33,"motion":"gauge","sprite":[394,341]},{"screen":"risk","name":"medium-number","box":[18,536,109,47],"phase":0.51,"motion":"number","sprite":[3,512]},{"screen":"risk","name":"medium-gauge","box":[183,535,101,54],"phase":0.56,"motion":"gauge","sprite":[602,341]},{"screen":"risk","name":"risk-nav","box":[70,581,163,47],"phase":0.8,"motion":"button","sprite":[115,512]},{"screen":"wallet","name":"wallet-value","box":[21,109,209,48],"phase":0,"motion":"number","sprite":[367,461]},{"screen":"wallet","name":"wallet-chart","box":[8,197,290,198],"phase":0.1,"motion":"chart","sprite":[3,3]},{"screen":"wallet","name":"realized-pl","box":[22,406,122,72],"phase":0.53,"motion":"card","sprite":[134,341]},{"screen":"wallet","name":"unrealized-pl","box":[151,406,132,72],"phase":0.67,"motion":"card","sprite":[259,341]},{"screen":"wallet","name":"wallet-nav","box":[72,580,160,47],"phase":0.83,"motion":"button","sprite":[281,512]}]};
+let paytechLoading=false;
+function loadPaytechAssets(){
+  if(paytechLoading)return;
+  paytechLoading=true;
+  Promise.all(['paytech-two-base.webp','paytech-two-elements.webp','paytech-two-poster.webp'].map(name=>new Promise((resolve,reject)=>{
+    const im=new Image();im.onload=()=>im.decode?im.decode().catch(()=>{}).then(resolve):resolve();im.onerror=reject;im.src='assets/'+name;
+  }))).then(()=>document.body.classList.add('paytech-ready')).catch(()=>{paytechLoading=false});
+}
+loadPaytechAssets();
+const paytechDeadlines=new WeakMap();
+function paytechScene(legacyLayers){
+  const data=paytechLayers,[aw,ah]=data.atlas;
+  const pct=(v,n)=>(v/n*100).toFixed(5)+'%';
+  const box=(x,y,w,h,W,H)=>'left:'+pct(x,W)+';top:'+pct(y,H)+';width:'+pct(w,W)+';height:'+pct(h,H);
+  function piece(l,W,H){
+    const [x,y,w,h]=l.box,[sx,sy]=l.sprite;
+    const phase=l.phase,style=box(x,y,w,h,W,H)+';background-size:'+pct(aw,w)+' '+pct(ah,h)+';background-position:'+pct(sx,aw-w)+' '+pct(sy,ah-h)+';--pt-delay:'+(phase*3.5).toFixed(2)+'s;--pt-active-delay:'+(phase*5.5).toFixed(2)+'s';
+    return '<span class="pt-piece pt-'+l.motion+' pt-'+l.name+'" style="'+style+'">'+(l.motion==='qr'?'<span class="pt-scan"></span>':'')+'</span>';
+  }
+  let content='';
+  for(const [name,screen] of Object.entries(data.phones)){
+    const [x,y,w,h]=screen;
+    const children=data.layers.filter(l=>l.screen===name).map(l=>piece(l,w,h)).join('');
+    content+='<span class="pt-window pt-'+name+'" style="'+box(x,y,w,h,1400,2062)+'">'+children+'</span>';
+  }
+  return '<span class="pt-scene"><span class="pt-carousel" data-pt-index="0"><span class="pt-slide pt-first"><span class="pt-legacy-art">'+legacyLayers+'</span></span><span class="pt-slide pt-second"><span class="pt-panner">'+content+'</span></span></span></span>';
+}
+function paytechNav(){
+  return '<div class="pt-nav" data-pt-index="0" role="group" aria-label="Paytech artwork slides"><button type="button" class="pt-nav-btn" data-pt-step="-1" aria-label="Previous Paytech view" title="Previous view"><span class="mt-chevron mt-left"></span></button><span class="pt-nav-dots" aria-hidden="true"><i></i><i></i></span><button type="button" class="pt-nav-btn" data-pt-step="1" aria-label="Next Paytech view" title="Next view"><span class="mt-chevron mt-right"></span></button></div>';
+}
+function setPaytechIndex(carousel,index){
+  if(!carousel)return;
+  const n=(Number(index)+2)%2;carousel.dataset.ptIndex=String(n);
+  const nav=carousel.closest('.sheet-art,.project')?.querySelector('.pt-nav');
+  if(nav){nav.dataset.ptIndex=String(n);nav.setAttribute('aria-label',n===0?'Paytech artwork — original artwork, view 1 of 2':'Paytech artwork — six-screen design, view 2 of 2')}
+  paytechDeadlines.set(carousel,performance.now()+(n===1?30000:11500));
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.pt-nav-btn');
+  if(!btn)return;
+  e.preventDefault();e.stopPropagation();
+  const c=btn.closest('.sheet-art,.project')?.querySelector('.pt-carousel');
+  if(c)setPaytechIndex(c,Number(c.dataset.ptIndex)+Number(btn.dataset.ptStep));
+});
+setInterval(()=>{
+  if(reducedMotion.matches||document.hidden||!document.body.classList.contains('paytech-ready'))return;
+  const now=performance.now();
+  document.querySelectorAll('.pt-carousel').forEach(c=>{
+    const card=c.closest('.project'),dlg=c.closest('.project-dialog');
+    const visible=card?card.classList.contains('in-view')&&!document.body.classList.contains('preview-open'):!!dlg?.open;
+    if(!visible){paytechDeadlines.delete(c);return}
+    const deadline=paytechDeadlines.get(c);
+    if(deadline===undefined)paytechDeadlines.set(c,now+(c.dataset.ptIndex==='1'?30000:11500));
+    else if(now>=deadline)setPaytechIndex(c,1-Number(c.dataset.ptIndex));
+  });
+},250);
 function projectArt(p,i,modal=false) {
   const src = projectImage(p,i);
   const width = Math.min(100, p.width/p.height*56.25);
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
   const alix = p.alix ? alixScene() : '';
   const micro = p.micro ? microtubeScene() : '';
-  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+layerMarkup+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+(p.timskill?timskillScene():'')+'</span></span>';
+  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+src+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+(p.paytech?paytechScene(layerMarkup):layerMarkup)+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+(p.timskill?timskillScene():'')+'</span></span>';
 }
 function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
 function progressCard(){
@@ -274,7 +333,7 @@ function render() {
   const selected=projects.map((p,i)=>({p,i})).filter(({p,i})=>active===categories[0]||active===(p.category||'UI/UX Design'));
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i})=>
-    '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+(p.micro?microtubeNav():'')+'</article>'
+    '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'</article>'
   ).join('')+((active===categories[0]||active===categories[2]||active===categories[3])?progressCard():'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project .preview').forEach(e=>{motionObserver.observe(e)});
@@ -401,7 +460,7 @@ document.querySelector('nav a[href="#works"]').addEventListener('click',()=>{if(
   }
   function hit(x,y){
     const target=document.elementFromPoint(x,y);
-    if(!target || target.closest('input,textarea,select,[contenteditable="true"],iframe,.portfolio-splash,.mt-nav'))return null;
+    if(!target || target.closest('input,textarea,select,[contenteditable="true"],iframe,.portfolio-splash,.mt-nav,.pt-nav'))return null;
     return target;
   }
   function draw(){
@@ -457,8 +516,9 @@ $('projects').addEventListener('click',e=>{
  e.preventDefault();
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
-  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
  if(p.micro)setMicrotubeIndex(projectDialog.querySelector('.mt-carousel'),Number(card.querySelector('.mt-carousel')?.dataset.mtIndex||0));
+ if(p.paytech)setPaytechIndex(projectDialog.querySelector('.pt-carousel'),Number(card.querySelector('.pt-carousel')?.dataset.ptIndex||0));
  projectDialog.querySelector('.sheet-bar>span').textContent=String(i+1).padStart(2,'0');
  projectDialog.querySelector('.sheet-bar').dataset.title=p.name;
  projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
@@ -515,6 +575,7 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 })();
 
 ;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview, .wip-preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
+
 
 
 

@@ -1196,3 +1196,66 @@ body.timskill-ready .timskill-scene{display:block}
 
 /* Preserve the taller source design inside the existing landscape card on mobile. */
 #projects .preview.project-motion-8 .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
+
+
+/* Paytech: keep the original first image and present the new tall artwork as
+   the second horizontal slide. All the inner screens stay fixed in their bezels. */
+.project-motion-6 .artboard{animation:none!important;transform:none!important;overflow:hidden}
+.project-motion-6 .artboard img{animation:none!important;transform:none!important;transition:none!important}
+#projects .preview.project-motion-6 .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
+.pt-scene{position:absolute;inset:0;display:none;overflow:hidden;pointer-events:none}
+body.paytech-ready .pt-scene{display:block}
+.pt-carousel{position:absolute;inset:0;width:200%;height:100%;display:flex;transform:translateX(0);transition:transform .93s cubic-bezier(.65,.05,.24,1)}
+.pt-carousel[data-pt-index="1"]{transform:translateX(-50%)}
+.pt-slide{position:relative;display:block;flex:0 0 50%;width:50%;height:100%;overflow:hidden;isolation:isolate}
+.pt-legacy-art{position:absolute;inset:0;background:var(--art-source) center/100% 100% no-repeat;animation:pay-lean 6s ease-in-out infinite}
+.pt-carousel[data-pt-index="1"] .pt-legacy-art,.pt-carousel[data-pt-index="1"] .pt-first .art-piece{animation-play-state:paused}
+.pt-second{background:#201416}
+.pt-panner{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:1400/2062;background:url('assets/paytech-two-base.webp') center/100% 100% no-repeat;transform:translateY(0);will-change:transform}
+.pt-carousel[data-pt-index="1"] .pt-panner{animation:pt-pan 26s cubic-bezier(.42,0,.28,1) infinite both}
+@keyframes pt-pan{0%,10%{transform:translateY(0)}45%,65%{transform:translateY(-43.40975%)}95%,100%{transform:translateY(0)}}
+.pt-window{position:absolute;display:block;overflow:hidden;isolation:isolate;border-radius:9% / 4.5%;pointer-events:none}
+.pt-window.pt-title{border-radius:0;overflow:visible;z-index:1}
+.pt-window:not(.pt-title){z-index:2}
+.pt-piece{position:absolute;display:block;background-image:url('assets/paytech-two-elements.webp');background-repeat:no-repeat;transform-origin:center;backface-visibility:hidden}
+.pt-carousel[data-pt-index="1"] .pt-headline{animation:pt-headline-reveal 10s ease-in-out infinite both}
+.pt-carousel[data-pt-index="1"] .pt-number{animation:pt-number-pop 7.6s var(--pt-delay) cubic-bezier(.19,1,.3,1) infinite both}
+.pt-carousel[data-pt-index="1"] .pt-bar{animation:pt-bar-fill 7.6s var(--pt-delay) cubic-bezier(.38,0,.18,1) infinite both}
+.pt-carousel[data-pt-index="1"] .pt-gauge{animation:pt-gauge-reveal 7.6s var(--pt-delay) cubic-bezier(.32,.7,.2,1) infinite both}
+.pt-carousel[data-pt-index="1"] .pt-chart{animation:pt-chart-draw 9.6s var(--pt-delay) cubic-bezier(.35,0,.3,1) infinite both}
+.pt-carousel[data-pt-index="1"] .pt-card{animation:pt-card-pop 8s var(--pt-active-delay) ease-in-out infinite both}
+.pt-carousel[data-pt-index="1"] .pt-button{animation:pt-button-press 8s var(--pt-active-delay) ease-in-out infinite both}
+.pt-carousel[data-pt-index="1"] .pt-key{animation:pt-key-press 7.6s var(--pt-active-delay) ease-in-out infinite both}
+.pt-qr{overflow:hidden}
+.pt-scan{position:absolute;left:1%;right:1%;top:0;height:2.2%;border-radius:999px;background:#f9e8db;box-shadow:0 0 7px #fff8;opacity:0;pointer-events:none}
+.pt-carousel[data-pt-index="1"] .pt-scan{animation:pt-scan 8s .6s ease-in-out infinite both}
+@keyframes pt-headline-reveal{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(8%)}10%,89%{opacity:1;clip-path:inset(0);transform:none}97%,100%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(8%)}}
+@keyframes pt-number-pop{0%{opacity:.15;transform:scale(.88) translateY(6%)}11%{opacity:1;transform:scale(1.045)}16%,91%{opacity:1;transform:none}100%{opacity:.15;transform:scale(.88) translateY(6%)}}
+@keyframes pt-bar-fill{0%,3%{clip-path:inset(0 100% 0 0)}17%,90%{clip-path:inset(0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes pt-gauge-reveal{0%,3%{clip-path:inset(0 100% 0 0);opacity:.5}18%,91%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 100% 0 0);opacity:.5}}
+@keyframes pt-chart-draw{0%,3%{clip-path:inset(0 100% 0 0)}22%,91%{clip-path:inset(0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes pt-card-pop{0%,8%,100%{transform:none;filter:none}14%{transform:scale(1.038);filter:brightness(1.15)}22%,98%{transform:none;filter:none}}
+@keyframes pt-button-press{0%,10%,100%{transform:none;filter:none}14%{transform:scale(1.045);filter:brightness(1.18)}18%,96%{transform:none;filter:none}}
+@keyframes pt-key-press{0%,13%,100%{filter:none;transform:none}17%{filter:brightness(1.65);transform:scale(1.035)}22%,96%{filter:none;transform:none}}
+@keyframes pt-scan{0%,6%,100%{opacity:0;top:1%}12%{opacity:.85;top:1%}36%{opacity:.85;top:97%}39%,98%{opacity:0;top:97%}}
+/* Two working, keyboard accessible controls matching the Microtube behavior. */
+.pt-nav{position:absolute;inset:0;z-index:14;display:none;pointer-events:none}
+body.paytech-ready .pt-nav{display:block}
+.pt-nav-btn{position:absolute;top:calc(50% + 22px);translate:0 -50%;pointer-events:auto;width:clamp(30px,3.2vw,42px);height:clamp(30px,3.2vw,42px);padding:0;display:grid;place-items:center;border:1px solid #ffffff70;background:#201416e6;color:#fff;border-radius:50%;box-shadow:0 4px 15px #0005;transition:background .2s,transform .2s;cursor:pointer;touch-action:manipulation}
+.pt-nav-btn[data-pt-step="-1"]{left:clamp(4px,1vw,12px)}
+.pt-nav-btn[data-pt-step="1"]{right:clamp(4px,1vw,12px)}
+.project-dialog .pt-nav-btn{top:50%}
+.pt-nav-btn:hover,.pt-nav-btn:focus-visible{background:#1D5FE0;outline:2px solid #fff;outline-offset:2px}
+.pt-nav-btn:active{transform:scale(.9)}
+.pt-nav-dots{position:absolute;bottom:clamp(4px,1.1vw,15px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:3px 5px;background:#2014168c;border-radius:99px}
+.pt-nav-dots i{display:block;width:5px;height:5px;background:#ffffff70;border-radius:50%;transition:width .3s,background .3s}
+.pt-nav[data-pt-index="0"] i:first-child,.pt-nav[data-pt-index="1"] i:last-child{background:#fff;width:16px;border-radius:8px}
+@media(max-width:600px){.pt-nav-btn{width:32px;height:32px}.pt-nav-btn[data-pt-step="-1"]{left:3px}.pt-nav-btn[data-pt-step="1"]{right:3px}.pt-nav-dots{bottom:4px}.project-dialog .pt-nav-dots{bottom:7px}}
+@media(prefers-reduced-motion:reduce){
+ body.paytech-ready .project-motion-6 .motion-layers{display:block!important}
+ body.paytech-ready .pt-carousel{transition:none}
+ .pt-scene *, .pt-scene .pt-panner{animation:none!important}
+ .pt-first .art-piece{display:none!important}
+ .pt-panner{width:100%;height:100%;aspect-ratio:auto;background-image:url('assets/paytech-two-poster.webp');background-size:contain;transform:none}
+ .pt-window{display:none!important}
+}
