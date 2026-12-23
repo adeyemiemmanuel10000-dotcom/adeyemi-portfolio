@@ -1313,3 +1313,7 @@ body.paytech-ready .pt-nav{display:block}
   .project-motion-6 .artboard img,
   .project-dialog .sheet-art.project-motion-6 img.sheet-image{object-fit:contain!important;}
 }
+
+
+/* Unfold: retain all four original App Store shots at every viewport size. */
+#projects .preview.project-motion-10 .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}

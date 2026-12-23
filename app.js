@@ -7,7 +7,8 @@ const projects = [
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2304, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', image:'assets/paytech-two-poster.webp', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press'], paytech:true},
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
   {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1920, height:1873, matte:'#ffffff', image:'assets/timskill-poster.webp', parts:[], timskill:true},
-  {name:'VIBE AFRICA', category:'Graphic Design', description:'Editorial magazine cover · The New Sound of Africa', type:'Graphic · Editorial', width:1448, height:2048, matte:'#11132c', parts:['magazine-clean','magazine-type magazine-masthead','magazine-type magazine-left-top','magazine-type magazine-left-bottom','magazine-type magazine-right-top','magazine-type magazine-right-bottom','magazine-type magazine-footer','magazine-type magazine-meta']}
+  {name:'VIBE AFRICA', category:'Graphic Design', description:'Editorial magazine cover · The New Sound of Africa', type:'Graphic · Editorial', width:1448, height:2048, matte:'#11132c', parts:['magazine-clean','magazine-type magazine-masthead','magazine-type magazine-left-top','magazine-type magazine-left-bottom','magazine-type magazine-right-top','magazine-type magazine-right-bottom','magazine-type magazine-footer','magazine-type magazine-meta']},
+  {name:'Unfold', category:'Graphic Design', description:'App Store screenshots · Collaborative design', type:'Graphic · App Store', width:1444, height:815, matte:'#f3f3f3', image:'assets/unfold-app-store.webp', parts:[], featuredGraphic:true}
 ];
 const $ = id => document.getElementById(id);
 const categories = ['All works','UI/UX Design','Development','Graphic Design'];
@@ -326,16 +327,21 @@ function projectArt(p,i,modal=false) {
   return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+artSource+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+(p.paytech?paytechScene(layerMarkup):layerMarkup)+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+(p.timskill?timskillScene():'')+'</span></span>';
 }
 function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
-function progressCard(){
- return '<article class="wip-card" aria-label="Work in progress"><div class="projecthead wip-head"><span>'+String(projects.length+1).padStart(2,'0')+'</span><div><b>Work in progress</b><p>More case studies coming soon</p></div><span aria-hidden="true">•••</span></div><div class="wip-preview"><div class="wip-art"><h3>More projects coming soon</h3><p>New work is in the making.</p><div class="wip-tape" aria-hidden="true"><div class="wip-track">'+Array.from({length:8},()=>'<span>WORK IN PROGRESS</span>').join('')+'</div></div></div><div class="wip-footer"><span aria-hidden="true">+</span> MORE WORK COMING SOON</div></div></article>';
+function progressCard(number){
+ return '<article class="wip-card" aria-label="Work in progress"><div class="projecthead wip-head"><span>'+String(number).padStart(2,'0')+'</span><div><b>Work in progress</b><p>More case studies coming soon</p></div><span aria-hidden="true">•••</span></div><div class="wip-preview"><div class="wip-art"><h3>More projects coming soon</h3><p>New work is in the making.</p><div class="wip-tape" aria-hidden="true"><div class="wip-track">'+Array.from({length:8},()=>'<span>WORK IN PROGRESS</span>').join('')+'</div></div></div><div class="wip-footer"><span aria-hidden="true">+</span> MORE WORK COMING SOON</div></div></article>';
+}
+function visibleProjects(category){
+  const selected=projects.map((p,i)=>({p,i})).filter(({p})=>category===categories[0]||category===(p.category||'UI/UX Design'));
+  if(category===categories[3])selected.sort((a,b)=>Number(!!b.p.featuredGraphic)-Number(!!a.p.featuredGraphic));
+  return selected;
 }
 function render() {
   document.querySelectorAll('.project').forEach(e=>{const preview=e.querySelector('.preview');if(preview)motionObserver.unobserve(preview);revealObserver.unobserve(e)});
-  const selected=projects.map((p,i)=>({p,i})).filter(({p,i})=>active===categories[0]||active===(p.category||'UI/UX Design'));
+  const selected=visibleProjects(active);
   $('count').textContent=String(selected.length).padStart(2,'0');
-  $('projects').innerHTML=selected.map(({p,i})=>
-    '<article class="project" data-project="'+i+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'</article>'
-  ).join('')+((active===categories[0]||active===categories[2]||active===categories[3])?progressCard():'');
+  $('projects').innerHTML=selected.map(({p,i},position)=>
+    '<article class="project" data-project="'+i+'" data-display-number="'+(position+1)+'"><a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(position+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>'+scene(p,i)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'</article>'
+  ).join('')+((active===categories[0]||active===categories[2]||active===categories[3])?progressCard(selected.length+1):'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project .preview').forEach(e=>{motionObserver.observe(e)});
 }
@@ -520,7 +526,7 @@ $('projects').addEventListener('click',e=>{
   projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
  if(p.micro)setMicrotubeIndex(projectDialog.querySelector('.mt-carousel'),Number(card.querySelector('.mt-carousel')?.dataset.mtIndex||0));
  if(p.paytech)setPaytechIndex(projectDialog.querySelector('.pt-carousel'),0);
- projectDialog.querySelector('.sheet-bar>span').textContent=String(i+1).padStart(2,'0');
+ projectDialog.querySelector('.sheet-bar>span').textContent=String(card.dataset.displayNumber||i+1).padStart(2,'0');
  projectDialog.querySelector('.sheet-bar').dataset.title=p.name;
  projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();
 });
