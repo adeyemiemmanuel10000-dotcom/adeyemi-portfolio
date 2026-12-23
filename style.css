@@ -903,6 +903,19 @@ body.preview-open .project .motion-layers *,body.preview-open .project .artboard
 }
 @media(min-width:901px){.project-dialog .sheet-heading{padding:10px 16px;align-items:center}.project-dialog .sheet-link{align-self:center}}
 
+/* Paired preview links for projects with a live website. */
+.sheet-actions{display:flex;gap:10px;flex-shrink:0}
+.project-dialog .sheet-actions .sheet-link{min-height:44px}
+.project-dialog .sheet-website{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px #5089f5}
+.project-dialog .sheet-website:hover{background:#174bb5;color:#fff}
+@media(max-width:900px){
+  .sheet-content:has(.sheet-actions) .sheet-art{max-width:max(120px,calc((96dvh - 220px - env(safe-area-inset-bottom)) * var(--sheet-ratio)))}
+}
+@media(max-width:550px){
+  .sheet-actions{gap:8px}
+  .project-dialog .sheet-actions .sheet-link{flex:1 1 0;min-width:0;padding:10px 4px;font-size:clamp(12px,3.7vw,14px);white-space:normal}
+}
+
 /* Decorative toolkit typewriter, not an editable search field. */
 .toolkit-content #search.tool-typewriter{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 15px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:default;user-select:none}
 .tool-typewriter svg{flex:none;color:var(--muted)}.tool-typewriter i{width:1px;height:1.1em;background:currentColor;margin-left:-8px;animation:tool-caret .85s step-end infinite}@keyframes tool-caret{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.tool-typewriter i{animation:none}}

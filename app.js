@@ -1,7 +1,7 @@
 const projects = [
   {name:'Woojer', description:'E-commerce website redesign', type:'Web · E-commerce', link:'255052859/Woojer-Ecomerce-Website-Redesign', width:1920, height:1440, matte:'linear-gradient(to bottom,#010101 57.83%,#f5f5f5 79.2%)', image:'assets/woojer-poster.webp', parts:[], woojer:true},
   {name:'HarvestIQ', description:'AI-powered agricultural platform', type:'Mobile · AgriTech', link:'252132657/Harvest-IQ-Mobile-App-AI-powered-agritech-platform', width:1920, height:1440, matte:'#AEF1D0', image:'assets/harvest-poster.webp', parts:[], harvest:true},
-  {name:'ALIX', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v3-poster.webp', parts:[], alix:true},
+  {name:'ALIX', website:'https://alix.com.ng/', description:'Service booking and verification platform', type:'Mobile · Marketplace', link:'251908617/Service-Booking-Platform-%28Alix%29', width:1920, height:1440, matte:'#F5F5F5', image:'assets/alix-v3-poster.webp', parts:[], alix:true},
   {name:'Microtube', description:'Watch, share and connect', type:'Mobile · Entertainment', link:'249938885/Microtube-Mobile-App', width:1920, height:1440, matte:'linear-gradient(180deg,#3e68c7,#344572)', image:'assets/micro-frame-one.webp', parts:[], micro:true},
   {name:'PurplePay', description:'Escrow and transaction dashboard', type:'Dashboard · Fintech', link:'252237395/Purplepay-Dashboard', width:2048, height:1365, matte:'linear-gradient(#fdfafe,#6c0ba9)', parts:[], purple:true},
   {name:'Paytech', description:'Trading and digital asset experience', type:'Mobile · Fintech', link:'255196725/Paytech-Fintech-and-Crypto-app-ui', width:2304, height:1707, matte:'linear-gradient(125deg,#7c1f21,#160707 75%)', image:'assets/paytech-two-poster.webp', parts:['pay-shutter','pay-title pay-title-one','pay-title pay-title-two','pay-title pay-title-three','pay-title pay-title-four','pay-card pay-white','pay-card pay-red','pay-press'], paytech:true},
@@ -524,6 +524,17 @@ $('projects').addEventListener('click',e=>{
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
   projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+ if(p.website){
+   const workLink=projectDialog.querySelector('.sheet-link');
+   const websiteLink=workLink.cloneNode(false);
+   websiteLink.href=p.website;
+   websiteLink.classList.add('sheet-website');
+   websiteLink.textContent='View website ↗';
+   const actions=document.createElement('div');
+   actions.className='sheet-actions';
+   workLink.replaceWith(actions);
+   actions.append(workLink,websiteLink);
+ }
  if(p.micro)setMicrotubeIndex(projectDialog.querySelector('.mt-carousel'),Number(card.querySelector('.mt-carousel')?.dataset.mtIndex||0));
  if(p.paytech)setPaytechIndex(projectDialog.querySelector('.pt-carousel'),0);
  projectDialog.querySelector('.sheet-bar>span').textContent=String(card.dataset.displayNumber||i+1).padStart(2,'0');
