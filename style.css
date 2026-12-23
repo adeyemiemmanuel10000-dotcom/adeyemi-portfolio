@@ -224,7 +224,7 @@ body.light .filters button.active,body.light .filters button.active:hover{backgr
 .project:not(.in-view) .motion-layers *, .project:not(.in-view) .artboard{animation-play-state:paused}
 .project.in-view .artboard{will-change:transform}
 .portfolio-starting:not(.portfolio-exiting) .artboard,.portfolio-starting:not(.portfolio-exiting) .motion-layers *{animation-play-state:paused}
-.preview:hover .artboard{filter:brightness(1.035)}
+.preview:hover .artboard{filter:none}
 .preview .artboard{transition:filter .3s}
 .project.reveal{animation:card-entrance .55s cubic-bezier(.18,.78,.25,1) both}
 @keyframes card-entrance{from{opacity:.15;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -1264,3 +1264,52 @@ body.paytech-ready .pt-nav{display:block}
 #projects .preview.project-motion-6,.project-dialog .sheet-art.project-motion-6{background:var(--matte)}
 .project-motion-6 .artboard{background:var(--matte)}
 .project-motion-6 .artboard img,.project-dialog .sheet-art.project-motion-6 img.sheet-image{object-fit:contain!important;background:transparent}
+
+
+/* Preview hover: preserve original image brightness and remove shade from the
+   frame. Retain the blue corner brackets and the custom pointer. */
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  #projects .project:hover .preview,#projects .project:hover .preview .artboard{box-shadow:none;filter:none}
+  #projects .project:hover .preview img{filter:none}
+}
+
+/* Paytech on phones/tablets: fill each slide edge to edge, and keep the
+   4:5 vertical presentation for the tall design. Slide two uses its own
+   2048:1707 ratio, so the original cover is not cropped or distorted. */
+@media(max-width:900px){
+  #projects .project .preview.project-motion-6,
+  .project-dialog .sheet-art.project-motion-6{
+    width:100%;height:auto;max-height:none;aspect-ratio:4/5;padding:0;overflow:hidden;
+  }
+  #projects .project .preview.project-motion-6:has(.pt-carousel[data-pt-index="1"]),
+  .project-dialog .sheet-art.project-motion-6:has(.pt-carousel[data-pt-index="1"]){
+    aspect-ratio:2048/1707;
+  }
+  #projects .preview.project-motion-6 .artboard,
+  .project-dialog .sheet-art.project-motion-6 .artboard{
+    position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;translate:none;
+  }
+  .project-motion-6 .artboard img,
+  .project-dialog .sheet-art.project-motion-6 img.sheet-image{object-fit:cover!important;object-position:center top}
+  .project-motion-6 .pt-carousel[data-pt-index="0"] .pt-panner{
+    animation-name:pt-pan-mobile;
+  }
+  /* Preserve the cover's exact geometry even while switching frame ratios. */
+  .project-motion-6 .pt-legacy-art{
+    inset:50% 0 auto;width:100%;height:auto;aspect-ratio:2048/1707;translate:0 -50%;
+  }
+  .project-dialog .sheet-art.project-motion-6 .pt-nav-btn{top:50%;}
+}
+@keyframes pt-pan-mobile{
+  0%,10%{transform:translateY(0)}
+  45%,65%{transform:translateY(-15.13094083%)}
+  95%,100%{transform:translateY(0)}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){
+  #projects .project .preview.project-motion-6:has(.pt-carousel[data-pt-index="0"]),
+  .project-dialog .sheet-art.project-motion-6:has(.pt-carousel[data-pt-index="0"]){
+    aspect-ratio:1400/2062;
+  }
+  .project-motion-6 .artboard img,
+  .project-dialog .sheet-art.project-motion-6 img.sheet-image{object-fit:contain!important;}
+}
