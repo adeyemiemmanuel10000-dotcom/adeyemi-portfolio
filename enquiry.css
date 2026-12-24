@@ -67,3 +67,20 @@ body.light #enquiry-dialog {color-scheme:light}
   .enquiry-grid {grid-template-columns:1fr;gap:14px}
   .enquiry-alternative {padding:12px 17px;flex-wrap:wrap;gap:4px 12px}
 }
+
+/* Quick contact options and custom projects. */
+.enquiry-contact-options {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;margin-top:12px}
+.enquiry-contact-options .enquiry-contact-link {margin:0;gap:5px}
+.enquiry-contact-options svg {width:15px;height:15px;flex:none}
+.enquiry-alternative {flex-wrap:wrap;gap:6px 12px}
+.enquiry-alternative-links {display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.enquiry-alternative .enquiry-whatsapp {color:#58d69a}
+body.light .enquiry-alternative .enquiry-whatsapp {color:#187343}
+.enquiry-alternative .enquiry-whatsapp:hover {text-decoration:underline;text-underline-offset:3px}
+.special-enquiry {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px clamp(20px,2.5vw,36px);border:1px solid var(--line);border-top:0;background:var(--panel)}
+.special-enquiry strong {font-size:clamp(17px,2vw,22px);letter-spacing:-.025em}
+.special-enquiry p {margin:5px 0 0;font-size:13px;color:var(--muted)}
+.special-enquiry a {display:inline-flex;align-items:center;justify-content:space-between;gap:16px;flex:none;min-height:44px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;font-weight:650;transition:background .2s,color .2s}
+.special-enquiry a svg {width:18px;height:18px;flex:none}
+.special-enquiry a:hover,.special-enquiry a:focus-visible {background:var(--fg);color:var(--bg)}
+@media(max-width:600px){.special-enquiry {align-items:stretch;flex-direction:column;gap:15px}.special-enquiry a {width:100%}.enquiry-alternative-links {gap:4px 14px}.enquiry-contact-options{gap:0 4px}}

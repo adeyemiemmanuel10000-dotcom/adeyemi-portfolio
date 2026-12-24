@@ -33,7 +33,7 @@
         <p class="enquiry-note">Opens your email app with your project details ready to send. <button type="button" class="enquiry-copy">Copy enquiry</button></p>
         <p class="enquiry-status" role="status" hidden></p>
       </form>
-      <div class="enquiry-alternative"><span>Prefer a conversation?</span><a href="https://calendar.app.google/Eex1rsgA5q8z2UyeA" target="_blank" rel="noopener">Book a strategy call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="enquiry-alternative"><span>Prefer a conversation?</span><div class="enquiry-alternative-links"><a class="enquiry-whatsapp" href="https://wa.me/2347081405338?text=Hello%20Adeyemi%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://calendar.app.google/Eex1rsgA5q8z2UyeA" target="_blank" rel="noopener">Book a strategy call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
     </div>`;
   document.body.append(dialog);
   const form = dialog.querySelector('form');
