@@ -1,1 +1,1 @@
-{"name":"adeyemi-portfolio","version":"0.2.0","private":true,"scripts":{"start":"node server.js","test":"node tests/admin.test.js"}}
+{"name":"adeyemi-portfolio","version":"0.2.0","private":true,"scripts":{"start":"node server.js","test":"node tests/admin.test.js && node tests/github.test.js"}}

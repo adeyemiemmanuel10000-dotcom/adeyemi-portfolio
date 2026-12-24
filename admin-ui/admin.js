@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let data,tab='overview',editing=null,dirty=false,setup=false,busy=false;
+let data,tab='overview',editing=null,dirty=false,setup=false,tokenLogin=false,busy=false;
 const categories=['UI/UX Design','Development','Graphic Design'];
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function add(parent,...children){parent.append(...children);return parent}
@@ -15,20 +15,22 @@ async function api(url,method='GET',data){
 }
 async function initialize(){
   try{
-    const info=await api('session');setup=info.setup;
+    const info=await api('session');setup=info.setup;tokenLogin=info.tokenLogin;
     if(info.authenticated){await enter();return}
     $('auth').hidden=false;$('dashboard').hidden=true;
-    $('auth-form').hidden=!info.storage||!info.configured&&!setup;
-    if(!info.storage){$('auth-title').textContent='Storage not connected';$('auth-description').textContent='Your portfolio is unaffected. Permanent storage needs to be connected before you can publish edits.';return}
-    if(!info.configured&&!setup){$('auth-title').textContent='Setup required';$('auth-description').textContent='The owner needs a secure one-time setup code before this dashboard can be activated.';return}
-    $('auth-title').textContent=setup?'Create your password.':'Welcome back.';
-    $('auth-description').textContent=setup?'Enter your one-time setup code and choose a strong private password.':'Sign in to manage your portfolio.';
-    $('setup-field').hidden=!setup;$('setup-code').required=setup;$('password').autocomplete=setup?'new-password':'current-password';$('password').minLength=setup?12:1;$('auth-submit').textContent=setup?'Activate dashboard ↗':'Sign in ↗';
+    $('auth-form').hidden=!info.storage||!info.configured&&!setup&&!tokenLogin;
+    $('token-guide').hidden=!tokenLogin;
+    if(!info.storage){$('auth-title').textContent=info.mode==='github'?'GitHub not connected':'Storage not connected';$('auth-description').textContent='Your portfolio is unaffected. Complete the private dashboard configuration before publishing edits.';return}
+    if(!info.configured&&!setup&&!tokenLogin){$('auth-title').textContent='Setup required';$('auth-description').textContent=info.mode==='github'?'Set your private admin password in Railway service variables to activate this dashboard.':'The owner needs a secure one-time setup code before this dashboard can be activated.';return}
+    $('auth-title').textContent=setup?'Create your password.':tokenLogin?'Connect your GitHub.':'Welcome back.';
+    $('auth-description').textContent=setup?'Enter your one-time setup code and choose a strong private password.':tokenLogin?'Sign in using a fine-grained access token restricted to your adeyemi-portfolio repository, with Contents read/write permission. Your access token is kept in your private session only.':'Sign in to manage your portfolio.';
+    $('password-label').textContent=tokenLogin?'GitHub access token':'Password';$('password').maxLength=tokenLogin?255:128;
+    $('setup-field').hidden=!setup;$('setup-code').required=setup;$('password').autocomplete=tokenLogin?'off':setup?'new-password':'current-password';$('password').minLength=setup?12:1;$('auth-submit').textContent=setup?'Activate dashboard ↗':'Sign in ↗';
   }catch(e){$('auth-error').textContent=e.message}
 }
 $('auth-form').addEventListener('submit',async e=>{
   e.preventDefault();$('auth-submit').disabled=true;$('auth-error').textContent='';
-  try{await api(setup?'setup':'login','POST',{password:$('password').value,token:$('setup-code').value});$('password').value='';$('setup-code').value='';await enter()}
+  try{await api(setup?'setup':'login','POST',tokenLogin?{token:$('password').value}:{password:$('password').value,token:$('setup-code').value});$('password').value='';$('setup-code').value='';await enter()}
   catch(e){$('auth-error').textContent=e.message}finally{$('auth-submit').disabled=false}
 });
 async function enter(){data=await api('content');dirty=false;tab='overview';editing=null;$('auth').hidden=true;$('dashboard').hidden=false;$('publish').disabled=true;status('All changes saved');render()}
@@ -40,7 +42,7 @@ $('publish').onclick=async()=>{
   if(!dirty||busy)return;
   if(data.projects.some(p=>!p.name.trim()||!p.description.trim()||!p.type.trim()||!p.image)){error(Error('Complete all required project fields and upload a cover before publishing.'));return}
   busy=true;$('publish').disabled=true;status('Publishing changes…');
-  try{const r=await api('content','PUT',data);data.version=r.version;dirty=false;status('Published just now');render()}
+  try{const r=await api('content','PUT',data);data.version=r.version;dirty=false;status(r.storage==='github'?'Saved to GitHub · website updating':'Published just now');render()}
   catch(e){error(e)}finally{busy=false;$('publish').disabled=!dirty}
 };
 function page(title,desc,action){const h=node('div',undefined,'page-head'),copy=node('div');add(copy,node('h1',title),node('p',desc));add(h,copy);if(action)h.append(action);return h}
@@ -78,7 +80,7 @@ function overview(root){
   for(const [id,title,copy] of [['projects','Manage projects ↗','Add covers, links and reorder your work.'],['profile','Edit profile ↗','Update your bio, avatar and experience.'],['pricing','Edit pricing ↗','Change package details and quotes.'],['testimonials','Client feedback ↗','Publish genuine client testimonials.']]){
     const b=button(title,()=>go(id));b.append(node('small',copy));quick.append(b)
   }root.append(quick);
-  root.append(node('p','Changes stay in this editor until you press Publish changes. Your existing portfolio design and animations are preserved.','notice'));
+  root.append(node('p','Changes stay in this editor until you press Publish changes. GitHub saves your updates and Railway refreshes your live website. Only upload images and content you intend to make public.','notice'));
 }
 function newProject(){
   const id='new-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');
