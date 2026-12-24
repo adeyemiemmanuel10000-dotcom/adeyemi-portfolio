@@ -1,126 +1,66 @@
-/* Green profile panel: original animated illustration stickers. */
+/* Physically rendered 3D products, composed into the existing green grid panel. */
 #about-details .about-motion-stage {
   position:relative;display:grid;place-items:center;isolation:isolate;
-  width:min(100%,390px);min-height:132px;margin:12px auto 4px;
+  width:min(100%,450px);min-height:144px;margin:12px auto 4px;
 }
 #about-details .about-motion-stage .about-portrait {
   position:relative;z-index:2;margin:0 auto;
 }
 .profile-sticker {position:absolute;display:block;pointer-events:none;user-select:none;z-index:1;transform-origin:50% 50%}
-.profile-sticker svg {display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 5px #002c2180)}
-.sticker-laptop {left:4%;top:12%;width:29%;max-width:107px;transform:rotate(-11deg);animation:profile-laptop-float 5.2s ease-in-out infinite}
-.sticker-phone {right:6%;top:6%;width:22%;max-width:80px;transform:rotate(12deg);animation:profile-phone-float 5.8s ease-in-out -.8s infinite}
-.sticker-cursor {right:21%;bottom:1%;width:12%;max-width:46px;z-index:3;transform:rotate(-14deg);animation:profile-cursor-click 4.7s ease-in-out -.5s infinite}
-.sticker-sparkle {left:30%;top:0%;color:#e1ffb6;font-size:19px;text-shadow:0 2px 6px #002818;animation:profile-sparkle 3.7s ease-in-out infinite}
-.laptop-wire {animation:profile-screen-one 5.2s ease-in-out infinite}
-.laptop-polish {animation:profile-screen-two 5.2s ease-in-out infinite}
-.phone-screen-one {animation:profile-screen-one 5.8s ease-in-out -.8s infinite}
-.phone-screen-two {animation:profile-screen-two 5.8s ease-in-out -.8s infinite}
-.cursor-sparks {animation:profile-click-sparks 4.7s ease-in-out -.5s infinite}
-@keyframes profile-laptop-float{
-  0%,100%{transform:translateY(0) rotate(-11deg) scale(1)}
-  20%{transform:translateY(-9px) rotate(3deg) scale(1.05)}
-  46%{transform:translateY(-2px) rotate(-5deg) scale(.98)}
-  70%{transform:translateY(4px) rotate(-15deg) scale(1.02)}
+.realistic-gadget picture,.realistic-gadget img {display:block;width:100%;height:auto;object-fit:contain}
+.realistic-gadget picture {
+  filter:drop-shadow(1.2px 0 0 #f7fff7) drop-shadow(-1.2px 0 0 #f7fff7)
+         drop-shadow(0 1.2px 0 #f7fff7) drop-shadow(0 -1.2px 0 #f7fff7)
+         drop-shadow(0 5px 5px #002b2290);
 }
-@keyframes profile-phone-float{
+.sticker-laptop {
+  left:0;top:11%;width:35%;max-width:155px;
+  transform:rotate(-9deg);animation:gadget-laptop-float 5.5s ease-in-out infinite;
+}
+.sticker-phone {
+  right:1%;top:1%;width:22%;max-width:94px;
+  transform:rotate(12deg);animation:gadget-phone-float 5.9s ease-in-out -.6s infinite;
+}
+.sticker-gamepad {
+  left:6%;top:7%;width:clamp(54px,9vw,116px);z-index:2;
+  transform:rotate(-14deg);animation:gadget-pad-float 5.3s ease-in-out -.7s infinite;
+}
+@keyframes gadget-laptop-float{
+  0%,100%{transform:translateY(0) rotate(-9deg)}
+  25%{transform:translateY(-8px) rotate(0deg)}
+  55%{transform:translateY(3px) rotate(-8deg)}
+  78%{transform:translateY(-3px) rotate(-13deg)}
+}
+@keyframes gadget-phone-float{
   0%,100%{transform:translateY(0) rotate(12deg)}
-  22%{transform:translateY(-6px) rotate(-5deg) scaleX(.9)}
-  45%{transform:translateY(2px) rotate(8deg) scaleX(1)}
-  75%{transform:translateY(-7px) rotate(18deg)}
+  25%{transform:translateY(-7px) rotate(3deg)}
+  55%{transform:translateY(3px) rotate(10deg)}
+  80%{transform:translateY(-5px) rotate(15deg)}
 }
-@keyframes profile-screen-one{0%,21%,90%,100%{opacity:1}32%,76%{opacity:0}}
-@keyframes profile-screen-two{0%,21%,90%,100%{opacity:0}32%,76%{opacity:1}}
-@keyframes profile-cursor-click{
-  0%,100%{transform:translate(0,0) rotate(-14deg) scale(1)}
-  26%,42%{transform:translate(6px,-8px) rotate(0deg) scale(1)}
-  34%{transform:translate(6px,-8px) rotate(0deg) scale(.78)}
-  65%{transform:translate(-3px,3px) rotate(-12deg)}
+@keyframes gadget-pad-float{
+  0%,100%{transform:translate(0,0) rotate(-14deg)}
+  25%{transform:translate(3px,-6px) rotate(0deg)}
+  55%{transform:translate(0,3px) rotate(-10deg)}
+  80%{transform:translate(-3px,-3px) rotate(-18deg)}
 }
-@keyframes profile-click-sparks{0%,26%,48%,100%{opacity:0}35%,42%{opacity:1}}
-@keyframes profile-sparkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}52%{transform:scale(1.2) rotate(34deg);opacity:1}}
-html.profile-motion-observed #about-details:not(.profile-motion-visible) .profile-sticker,
-html.profile-motion-observed #about-details:not(.profile-motion-visible) .profile-sticker *{animation-play-state:paused}
-.strategy-contact h2 {font-weight:650}
+html.profile-motion-observed #about-details:not(.profile-motion-visible) .profile-sticker{animation-play-state:paused}
+.strategy-contact h2 {font-weight:650;font-size:clamp(16px,4.2vw,21px)}
 @media(min-width:901px){
-  .about-page #about-details .about-motion-stage{min-height:155px}
+  .about-page #about-details .about-motion-stage {min-height:166px}
 }
 @media(max-width:550px){
-  #about-details .about-motion-stage{width:min(100%,340px);min-height:132px;margin:12px auto 5px}
-  .sticker-laptop{left:1%;top:19%;width:29%}
-  .sticker-phone{right:1%;top:9%;width:22%}
-  .sticker-cursor{right:16%;bottom:5%;width:13%}
-  .sticker-sparkle{top:3%;left:29%;font-size:15px}
+  #about-details .about-motion-stage{width:min(100%,340px);min-height:140px;margin:12px auto 5px}
+  .sticker-laptop{left:0;top:15%;width:34%}
+  .sticker-phone{right:1%;top:4%;width:21%}
+  .sticker-gamepad{left:5%;top:3%;width:clamp(50px,16vw,76px)}
 }
 @media(max-width:360px){
   .about-page #about-details .about-motion-stage .about-portrait{width:88px;height:88px}
-  #about-details .about-motion-stage{min-height:118px}
-  .sticker-laptop{width:27%;left:0}
+  #about-details .about-motion-stage{min-height:126px}
+  .sticker-laptop{width:32%;top:19%}
   .sticker-phone{width:21%;right:0}
+  .sticker-gamepad{top:3%;left:4%;width:49px}
 }
 @media(prefers-reduced-motion:reduce){
-  #about-details .profile-sticker,#about-details .profile-sticker *{animation:none!important}
-  .laptop-wire,.phone-screen-one,.cursor-sparks{opacity:0}
-  .laptop-polish,.phone-screen-two{opacity:1}
-}
-
-/* Device upgrade: hinged silver MacBook, ultra-slim iPhone Air and gaming controller. */
-.strategy-contact h2 {font-size:clamp(16px,4.2vw,21px)}
-.sticker-laptop {width:33%;max-width:128px;left:1%;top:12%;animation:profile-laptop-float 6.4s ease-in-out infinite}
-.mac-hinge {transform-box:view-box;transform-origin:79px 85px;animation:mac-close-open 6.4s cubic-bezier(.5,.05,.35,1) infinite}
-.mac-front {animation:mac-screen-front 6.4s linear infinite}
-.mac-back {animation:mac-screen-back 6.4s linear infinite}
-@keyframes mac-close-open{
-  0%,21%,100%{transform:scaleY(1)}
-  39%{transform:scaleY(.04)}
-  48%,64%{transform:scaleY(-.30)}
-  73%{transform:scaleY(.04)}
-  91%{transform:scaleY(1)}
-}
-@keyframes mac-screen-front{0%,39%,73%,100%{opacity:1}40%,72%{opacity:0}}
-@keyframes mac-screen-back{0%,39%,73%,100%{opacity:0}40%,72%{opacity:1}}
-.sticker-phone {width:22%;max-width:82px;right:4%;top:1%;animation:profile-phone-float 6.8s ease-in-out -.6s infinite}
-.air-turn {transform-box:fill-box;transform-origin:center;animation:air-turn 6.8s cubic-bezier(.45,.05,.35,1) -.6s infinite}
-.air-front {animation:air-front 6.8s linear -.6s infinite}
-.air-rear {animation:air-rear 6.8s linear -.6s infinite}
-@keyframes air-turn{
-  0%,23%,100%{transform:scaleX(1)}
-  36%,69%{transform:scaleX(.065)}
-  49%,56%{transform:scaleX(1)}
-  82%{transform:scaleX(1)}
-}
-@keyframes air-front{0%,36%,69%,100%{opacity:1}37%,68%{opacity:0}}
-@keyframes air-rear{0%,36%,69%,100%{opacity:0}37%,68%{opacity:1}}
-.sticker-gamepad {left:6%;top:7%;width:clamp(50px,8.5vw,110px);z-index:2;transform:rotate(-16deg);animation:gamepad-bob 5.4s ease-in-out -.7s infinite}
-.sticker-gamepad svg {filter:drop-shadow(0 6px 6px #00291f99)}
-.pad-button,.pad-button-alt,.pad-stick,.pad-stick-alt {transform-box:fill-box;transform-origin:center}
-.pad-button {animation:pad-press 2.7s ease-in-out infinite}
-.pad-button-alt {animation:pad-press 2.7s ease-in-out 1s infinite}
-.pad-stick {animation:pad-joystick 3.6s ease-in-out infinite}
-.pad-stick-alt {animation:pad-joystick 3.6s ease-in-out -1.6s infinite}
-.pad-light {animation:pad-glow 2.7s ease-in-out infinite}
-@keyframes gamepad-bob{
-  0%,100%{transform:translate(0,0) rotate(-16deg)}
-  25%{transform:translate(4px,-8px) rotate(4deg) scale(1.05)}
-  56%{transform:translate(0,3px) rotate(-10deg)}
-  78%{transform:translate(-3px,-3px) rotate(-22deg)}
-}
-@keyframes pad-press{0%,28%,46%,100%{transform:scale(1)}36%{transform:scale(.7)}}
-@keyframes pad-joystick{0%,100%{transform:translate(0,0)}30%{transform:translate(-1.6px,1.3px)}65%{transform:translate(1.4px,-1px)}}
-@keyframes pad-glow{0%,100%{opacity:.55}46%{opacity:1}}
-@media(max-width:550px){
- .sticker-laptop{left:0;top:17%;width:32%}
- .sticker-phone{right:0;top:7%;width:22%}
- .sticker-gamepad{left:5%;top:3%;width:clamp(48px,15vw,72px)}
- .sticker-cursor{right:16%;bottom:3%}
-}
-@media(max-width:360px){
- .sticker-laptop{width:30%;top:20%}
- .sticker-phone{width:22%;right:0}
- .sticker-gamepad{top:3%;left:4%;width:47px}
-}
-@media(prefers-reduced-motion:reduce){
- .mac-hinge,.air-turn{transform:none}
- .mac-front,.air-front{opacity:1}
- .mac-back,.air-rear{opacity:0}
+  #about-details .profile-sticker{animation:none!important}
 }
