@@ -64,34 +64,7 @@
   ]
 }
 </script>
-<script>
-(()=> {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement;
-  const start = performance.now();
-  let closing = false;
-  root.classList.add('portfolio-starting');
-  const dismiss = () => {
-    if (closing) return;
-    closing = true;
-    const counter = document.querySelector('.splash-percent'); if(counter) counter.textContent='100%';
-    root.classList.add('portfolio-exiting');
-    window.setTimeout(() => root.classList.remove('portfolio-starting','portfolio-exiting'), 680);
-  };
-  document.addEventListener('DOMContentLoaded', () => {
-    const counter=document.querySelector('.splash-percent');
-    function tick(){if(closing||!counter)return;counter.textContent=Math.min(99,Math.floor((performance.now()-start)/12.5))+'%';requestAnimationFrame(tick)} tick();
-  }, {once:true});
-  window.addEventListener('load', () => {
-    window.setTimeout(dismiss, Math.max(0, 1250 - (performance.now() - start)));
-  }, {once:true});
-  // Even a slow or failed image must not trap visitors on the splash.
-  window.setTimeout(dismiss, 2600);
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Tab' || event.key === 'Escape') dismiss();
-  });
-})();
-</script><link rel="stylesheet" href="style.css?v=mobile-profile-1"><script defer src="projects.js?v=1"></script><script defer src="app.js?v=strategy-1"></script><link rel="stylesheet" href="avatar-motion.css?v=2"></head><body><div class="portfolio-splash" aria-hidden="true"><div class="splash-content"><div class="splash-logo">ae<span>™</span></div><div class="splash-name">Adeyemi Emmanuel</div><div class="splash-role">Design · Develop · Create</div><div class="splash-line"></div></div><span class="splash-percent">0%</span></div><header><a class="logo" href="#">ae<span>™</span></a><nav><a href="#works">Works</a><a href="/about.html">About me</a><a href="#process">My process</a><a href="#pricing">Pricing</a><a href="#testimonials">Testimonials</a></nav><a href="https://www.behance.net/adeyemiemmanuelayo" target="_blank" rel="noopener">Be ↗</a></header><main><div class="strip"><span>01 &nbsp; / &nbsp; PORTFOLIO — 2026</span><span>DESIGN · DEVELOPMENT · GRAPHICS</span><span class="available">● AVAILABLE FOR WORK</span></div><div class="layout"><div id="works" role="region" tabindex="0" aria-label="Selected work">
+<script src="splash.js?v=1"></script><link rel="stylesheet" href="style.css?v=mobile-profile-1"><script defer src="projects.js?v=1"></script><script defer src="app.js?v=strategy-1"></script><link rel="stylesheet" href="avatar-motion.css?v=2"></head><body><div class="portfolio-splash" aria-hidden="true"><div class="splash-content"><div class="splash-logo">ae<span>™</span></div><div class="splash-name">Adeyemi Emmanuel</div><div class="splash-role">Design · Develop · Create</div><div class="splash-line"></div></div><span class="splash-percent">0%</span></div><header><a class="logo" href="#">ae<span>™</span></a><nav><a href="#works">Works</a><a href="/about.html">About me</a><a href="#process">My process</a><a href="#pricing">Pricing</a><a href="#testimonials">Testimonials</a></nav><a href="https://www.behance.net/adeyemiemmanuelayo" target="_blank" rel="noopener">Be ↗</a></header><main><div class="strip"><span>01 &nbsp; / &nbsp; PORTFOLIO — 2026</span><span>DESIGN · DEVELOPMENT · GRAPHICS</span><span class="available">● AVAILABLE FOR WORK</span></div><div class="layout"><div id="works" role="region" tabindex="0" aria-label="Selected work">
 <div class="workintro">
   <div class="work-greeting">
     <small>MY WORK</small>

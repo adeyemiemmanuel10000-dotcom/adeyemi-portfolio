@@ -3,14 +3,15 @@
 .about-page header nav a[aria-current="page"]{color:#70a2ff}
 .about-page.light header nav a[aria-current="page"]{color:#1d5fe0}
 .about-page .about-main{max-width:1450px;margin:0 auto;border-inline:1px solid var(--line)}
-.about-page .about-lead{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:stretch}
-.about-page .about-lead .hero{border-right:1px solid var(--line);min-height:0;padding:62px 24px 64px;justify-content:center}
+.about-page .about-lead{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.about-page .about-lead .hero{border-top:1px solid var(--line);min-height:0;padding:62px 24px 64px;justify-content:center}
 .about-page .hero .avatar.avatar-motion{width:min(97%,440px);margin:0 auto 5px}
 .about-page .hero .fig{left:clamp(16px,3vw,30px);right:clamp(16px,3vw,30px);top:20px;font-size:clamp(9px,1vw,12px)}
 .about-page .hero .fig.bottom{top:auto;bottom:20px}
 .about-page .hero .bubbles{width:min(100%,365px);max-width:100%;margin-top:-14px}
 .about-page .hero .bubbles p,.about-page .hero .bubbles a{padding:10px 15px;font-size:clamp(15px,1.5vw,19px);border-radius:20px;line-height:1.55}
 .about-page .about-intro{padding:clamp(30px,5vw,76px);border-top:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.about-page .about-intro > *{max-width:1000px}
 .about-page .about-intro small,.about-page .about-section-heading small{font-family:inherit;font-size:clamp(11px,1.15vw,14px);letter-spacing:.18em}
 .about-page .about-intro h1{font-size:clamp(32px,3.8vw,56px);line-height:1.13;font-weight:400;letter-spacing:-.047em;margin:0 0 22px}
 .about-page .about-name{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -50,7 +51,7 @@
 @media(min-width:1451px){.about-page header{padding-inline:max(8%,calc((100vw - 1300px)/2))}}
 @media(max-width:900px){
  .about-page .about-lead{grid-template-columns:minmax(0,1fr)}
- .about-page .about-lead .hero{padding:52px 25px 56px;border-right:0;border-bottom:1px solid var(--line)}
+ .about-page .about-lead .hero{padding:52px 25px 56px;border-right:0}
  .about-page .hero .avatar.avatar-motion{width:min(100%,410px)}
  .about-page .hero .bubbles{width:min(92%,350px)}
  .about-page .about-intro{padding:36px 24px 40px}
@@ -82,3 +83,21 @@
  .about-page .about-chat.is-chat-visible .work-alias{animation:work-pop var(--greeting-cycle)}
  .about-page .about-chat.is-chat-visible .work-heart{animation:work-pop var(--greeting-cycle);animation-delay:.74s}
 }
+
+/* The work CTA is part of the stats frame, as in the supplied reference. */
+.about-page .about-see-work{
+  display:grid;grid-template-columns:minmax(44px,11.4%) minmax(0,1fr) minmax(44px,12.2%);
+  align-items:stretch;min-height:clamp(88px,27vw,178px);border-top:1px solid var(--line);
+  color:var(--fg);transition:background .25s,color .25s;
+}
+.about-page .about-see-work-label{
+  display:flex;align-items:center;padding:clamp(15px,4.7vw,62px);
+  font-size:clamp(26px,5.1vw,56px);font-weight:750;line-height:1.04;letter-spacing:-.055em;
+  border-inline:1px solid var(--line);
+}
+.about-page .about-see-work-arrow{display:grid;place-items:center}
+.about-page .about-see-work-arrow svg{width:clamp(13px,2.1vw,24px);height:auto;transition:transform .25s}
+.about-page .about-see-work-up svg{width:clamp(18px,3vw,32px)}
+.about-page .about-see-work:is(:hover,:focus-visible){background:var(--panel-hover);color:var(--accent)}
+.about-page .about-see-work:hover .about-see-work-up svg{transform:translate(3px,-3px)}
+html.portfolio-starting:not(.portfolio-exiting) .about-chat :is(.work-typing,.work-typing i,.work-alias,.work-heart){animation-play-state:paused}
