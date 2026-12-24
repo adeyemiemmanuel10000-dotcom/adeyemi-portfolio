@@ -1,13 +1,22 @@
 (() => {
   const avatar = document.querySelector('[data-avatar-motion]');
   if (!avatar) return;
-  const hero = document.querySelector('.hero');
+  const chat = document.querySelector('.about-chat');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       avatar.classList.toggle('is-avatar-visible', entry.isIntersecting);
     }, {threshold:0.1});
     observer.observe(avatar);
-  } else avatar.classList.add('is-avatar-visible');
+    if (chat) {
+      const chatObserver = new IntersectionObserver(([entry]) => {
+        chat.classList.toggle('is-chat-visible', entry.isIntersecting);
+      }, {threshold:0.2});
+      chatObserver.observe(chat);
+    }
+  } else {
+    avatar.classList.add('is-avatar-visible');
+    chat?.classList.add('is-chat-visible');
+  }
   if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
     avatar.addEventListener('pointermove', event => {
       const bounds = avatar.getBoundingClientRect();
