@@ -1493,3 +1493,11 @@ html.pointer-active #call-dialog :is(a,button,button *) {cursor:pointer!importan
   31%,95% {opacity:1; transform:scale(1)}
   99%,100% {opacity:0; transform:scale(.7)}
 }
+
+/* Hide only the home profile's CV panel in the existing stacked mobile layout. */
+.layout > aside .bubbles .home-profile-mobile-link { display:none; }
+@media (max-width:900px) {
+  .layout > aside > #about-details { display:none; }
+  .layout > aside .bubbles .home-profile-desktop-link { display:none; }
+  .layout > aside .bubbles .home-profile-mobile-link { display:table; }
+}
