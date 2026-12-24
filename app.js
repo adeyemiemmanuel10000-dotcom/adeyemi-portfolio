@@ -579,3 +579,29 @@ projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProj
 })();
 
 ;(()=>{const work=document.getElementById('works'),list=document.getElementById('projects');let frame=0;function fit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const first=list.querySelector('.project .preview, .wip-preview');if(!first||!matchMedia('(min-width:901px)').matches)return;const available=work.clientHeight-(first.getBoundingClientRect().top-work.getBoundingClientRect().top+work.scrollTop)-2;work.style.setProperty('--work-preview-height',Math.max(60,Math.floor(available))+'px')})}const ro=new ResizeObserver(fit);ro.observe(work);for(const el of work.querySelectorAll('.workintro,.work-controls,.tablehead'))ro.observe(el);new MutationObserver(fit).observe(list,{childList:true});window.addEventListener('resize',fit);document.fonts?.ready.then(fit);fit()})();
+
+
+/* Accessible client tabs. All quotes remain readable when scripts are disabled. */
+(() => {
+  const section=document.querySelector('.cms-testimonials');
+  if(!section)return;
+  const tabs=Array.from(section.querySelectorAll('[role="tab"]'));
+  const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+  const select=(index,focus=false)=>{
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(index===i));
+      tab.tabIndex=index===i?0:-1;
+      panels[i].hidden=index!==i;
+    });
+    if(focus){tabs[index].focus({preventScroll:true});tabs[index].scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})}
+  };
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>select(i));
+    tab.addEventListener('keydown',e=>{
+      const index=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i-1+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(index===null)return;
+      e.preventDefault();select(index,true);
+    });
+  });
+  if(tabs.length)select(0);
+})();

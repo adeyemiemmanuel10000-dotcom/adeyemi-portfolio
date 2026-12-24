@@ -135,7 +135,7 @@ function testimonials(root){
   root.append(page('Testimonials','Only publish feedback you have permission to share.',button('+ Add testimonial',()=>{data.testimonials.push({name:'',role:'',quote:''});mark();render()},'primary')));
   if(!data.testimonials.length){root.append(node('div','No testimonials yet. Add genuine client feedback when you have it.','empty'));return}
   data.testimonials.forEach((t,i)=>{
-    const grid=node('div',undefined,'form-grid');grid.append(field('Client name',t.name,v=>t.name=v,{max:90}),field('Role / company (optional)',t.role,v=>t.role=v,{max:120}),field('Testimonial',t.quote,v=>t.quote=v,{area:true,max:900,full:true}));
+    const grid=node('div',undefined,'form-grid');grid.append(field('Client name',t.name,v=>t.name=v,{max:90}),field('Role / company (optional)',t.role,v=>t.role=v,{max:120}),field('Testimonial',t.quote,v=>t.quote=v,{area:true,max:3000,full:true}));
     grid.append(button('Remove testimonial',()=>{data.testimonials.splice(i,1);mark();render()},'danger'));root.append(panel('Testimonial '+(i+1),grid))
   })
 }

@@ -49,7 +49,14 @@ function makeStore(token){
   const apiBase=process.env.NODE_ENV==='test'&&process.env.PORTFOLIO_TEST_GITHUB_API?process.env.PORTFOLIO_TEST_GITHUB_API:undefined;
   return createGitHubStore({token,...(apiBase?{apiBase}:{})});
 }
-function defaults(){return {version:0,projects:structuredClone(base),profile:structuredClone(profileDefaults),pricing:structuredClone(pricingDefaults),testimonials:[]}}
+const testimonialDefaults = [
+  {
+    "name": "ALIX Ventures Limited",
+    "role": "Founder",
+    "quote": "Working with Adeyemi Emmanuel (Adeyemi UI/UX Designer) on the Alix website was a valuable experience. He demonstrated a good understanding of our brand vision and translated our business concept into a clean, modern and professionally structured digital experience.\n\nOne thing I particularly appreciate about his work is how the design communicates what Alix represents while making the platform’s services and purpose easier for potential customers to understand. The layout, navigation structure, service presentation and call-to-action placements all contribute to giving the website a more organised and user-friendly feel.\n\nHis contribution has helped give Alix a stronger digital identity and a professional online presence. I appreciate his creativity, design input and the effort he put into bringing the vision to life.\n\nI would gladly recommend Adeyemi to businesses and individuals looking for someone who understands the importance of combining aesthetics with functionality in digital product design."
+  }
+];
+function defaults(){return {version:0,projects:structuredClone(base),profile:structuredClone(profileDefaults),pricing:structuredClone(pricingDefaults),testimonials:structuredClone(testimonialDefaults)}}
 let state=defaults();
 if(db&&fs.existsSync(db)){
   try{state=JSON.parse(fs.readFileSync(db,'utf8'));if(!Array.isArray(state.projects)||!state.profile||!Array.isArray(state.pricing)||!Array.isArray(state.testimonials))throw Error('invalid content')}
@@ -111,7 +118,7 @@ function clean(input){
   if(!Array.isArray(input.pricing)||input.pricing.length!==3)throw Error('Invalid pricing packages.');
   const pricing=input.pricing.map(p=>({name:str(p.name,90),description:str(p.description,300),rate:str(p.rate,60),timeline:str(p.timeline,120)}));
   if(!Array.isArray(input.testimonials)||input.testimonials.length>20)throw Error('Too many testimonials.');
-  const testimonials=input.testimonials.map(t=>({name:str(t.name,90),role:str(t.role,120,false),quote:str(t.quote,900)}));
+  const testimonials=input.testimonials.map(t=>({name:str(t.name,90),role:str(t.role,120,false),quote:str(t.quote,3000)}));
   return {version:state.version+1,projects,profile,pricing,testimonials};
 }
 function liveProjects(){
@@ -132,7 +139,22 @@ function liveProjects(){
   }
   return merged;
 }
+function renderTestimonials(){
+  if(!state.testimonials.length)return '<p class="testimonial-empty">Client testimonials will be added here when available.</p>';
+  const entries=state.testimonials;
+  const tabs=entries.map((t,i)=>{
+    const initials=t.name.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
+    return '<button type="button" class="testimonial-tab" id="testimonial-tab-'+i+'" role="tab" aria-controls="testimonial-panel-'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'"><span class="testimonial-initials" aria-hidden="true">'+esc(initials)+'</span><span>'+esc(t.name)+'</span></button>';
+  }).join('');
+  const panels=entries.map((t,i)=>{
+    const paragraphs=t.quote.split(/\r?\n\s*\r?\n/).map(x=>'<p>'+esc(x)+'</p>').join('');
+    const credit=t.role?t.role+', '+t.name:t.name;
+    return '<figure id="testimonial-panel-'+i+'" class="testimonial-panel" role="tabpanel" aria-labelledby="testimonial-tab-'+i+'" tabindex="0"><blockquote>'+paragraphs+'</blockquote><figcaption>'+esc(credit)+'</figcaption></figure>';
+  }).join('');
+  return '<div class="cms-testimonials"><div class="testimonial-tabs" role="tablist" aria-label="Client testimonials">'+tabs+'</div><div class="testimonial-panels">'+panels+'</div></div>';
+}
 function renderHTML(html){
+  html=html.replace('<!-- testimonial content -->',()=>renderTestimonials());
   if(!state.version)return html;
   const p=state.profile;
   const pairs=[['a Product Designer',p.lead],[' who makes complex digital experiences feel clear.',' '+p.leadTail.trim()],...['intro1','intro2','bio'].map(k=>[profileDefaults[k],p[k]])];
@@ -146,9 +168,6 @@ function renderHTML(html){
   if(!p.available)html=html.replace('● AVAILABLE FOR WORK','● CURRENTLY BOOKED');
   let i=0;
   html=html.replace(/<div class="pricing-heading"><h3>[\s\S]*?<\/div>\s*<div class="pricing-rate"><strong>[\s\S]*?<\/div>/g,()=>{const t=state.pricing[i++];return '<div class="pricing-heading"><h3>'+esc(t.name)+'</h3><p>'+esc(t.description)+'</p></div><div class="pricing-rate"><strong>'+esc(t.rate)+'</strong><span>'+esc(t.timeline)+'</span></div>'});
-  if(state.testimonials.length){
-    html=html.replace('<p>Client testimonials will be added here when available.</p>',()=>'<div class="cms-testimonials">'+state.testimonials.map(t=>'<figure><blockquote>“'+esc(t.quote)+'”</blockquote><figcaption><strong>'+esc(t.name)+'</strong>'+ (t.role?' · '+esc(t.role):'')+'</figcaption></figure>').join('')+'</div>');
-  }
   return html;
 }
 const sessions=new Map();
