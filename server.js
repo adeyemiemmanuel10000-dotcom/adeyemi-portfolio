@@ -113,4 +113,4 @@ http.createServer(async (req,res) => {
     }
     return send(req,res,prepare(data,type));
   });
-}).listen(process.env.PORT||3000,'0.0.0.0');
+}).listen(process.env.PORT||3000,'0.0.0.0',()=>admin.startSync());

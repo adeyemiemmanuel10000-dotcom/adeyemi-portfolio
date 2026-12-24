@@ -6,6 +6,18 @@ const BRANCH='main';
 const CONTENT_FILE='portfolio-content.json';
 const MEDIA_DIR='portfolio-media';
 const MAX_MEDIA_BYTES=150*1024*1024;
+const RAW_BASE='https://raw.githubusercontent.com/'+REPOSITORY+'/'+BRANCH+'/';
+async function readPublicFile(file,{max=6*1024*1024,fetcher=globalThis.fetch,base=RAW_BASE,missingOk=false}={}){
+  if(file!==CONTENT_FILE&&!/^portfolio-media\/[a-f0-9]{32}\.(?:jpg|png|webp)$/.test(file))throw Error('Invalid public content path.');
+  const response=await fetcher(base+file+'?v='+Math.floor(Date.now()/60000),{headers:{'Cache-Control':'no-cache','User-Agent':'adeyemi-portfolio'},signal:AbortSignal.timeout(12000),redirect:'error'});
+  if(response.status===404&&missingOk)return null;
+  if(!response.ok)throw Error('GitHub public content could not be read.');
+  if(Number(response.headers.get('content-length'))>max)throw Error('Public content exceeds the allowed size.');
+  const chunks=[];let size=0;
+  for await(const part of response.body){size+=part.length;if(size>max)throw Error('Public content exceeds the allowed size.');chunks.push(Buffer.from(part))}
+  return Buffer.concat(chunks);
+}
+
 function createGitHubStore({token,fetcher=globalThis.fetch,apiBase='https://api.github.com'}){
   if(typeof token!=='string'||!/^github_pat_[A-Za-z0-9_]{15,240}$/.test(token))throw Error('GitHub connection is not configured.');
   const prefix=apiBase+'/repos/'+REPOSITORY;
@@ -78,4 +90,4 @@ function createGitHubStore({token,fetcher=globalThis.fetch,apiBase='https://api.
   }
   return {publish,verifyOwner};
 }
-module.exports={createGitHubStore,CONTENT_FILE,MEDIA_DIR,MAX_MEDIA_BYTES};
+module.exports={createGitHubStore,readPublicFile,CONTENT_FILE,MEDIA_DIR,MAX_MEDIA_BYTES};

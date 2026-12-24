@@ -13,6 +13,11 @@ function createMock(){
  return http.createServer(async(req,res)=>{
   let raw='';for await(const chunk of req)raw+=chunk;
   const body=raw?JSON.parse(raw):null;const u=new URL(req.url,'http://127.0.0.1');
+  if(u.pathname.startsWith('/raw/')){
+    const name=u.pathname.slice(5),files=trees.get(commits.get(branch).tree),bytes=blobs.get(files[name]);
+    if(!bytes){res.writeHead(404);res.end();return}
+    res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Length':bytes.length});res.end(bytes);return;
+  }
   const route=u.pathname.replace('/repos/adeyemiemmanuel10000-dotcom/adeyemi-portfolio','');
   called.push([req.method,route]);
   const owner=req.headers.authorization==='Bearer github_pat_test_only_not_real';
@@ -41,8 +46,8 @@ function createMock(){
  });
 }
 let server,mock,origin,cookie='',mockPort,appPort;
-async function start(withCredentials=true){
- server=spawn(process.execPath,['server.js'],{cwd:temp,env:{...process.env,PORT:appPort,PORTFOLIO_STORAGE:'github',PORTFOLIO_GITHUB_TOKEN:withCredentials?'github_pat_test_only_not_real':'',PORTFOLIO_ADMIN_PASSWORD:withCredentials?'test-password-only-123':'',PORTFOLIO_TEST_GITHUB_API:'http://127.0.0.1:'+mockPort,NODE_ENV:'test'},stdio:'inherit'});
+async function start(withCredentials=true,publicSync=false){
+ server=spawn(process.execPath,['server.js'],{cwd:temp,env:{...process.env,PORT:appPort,PORTFOLIO_STORAGE:'github',PORTFOLIO_GITHUB_TOKEN:withCredentials?'github_pat_test_only_not_real':'',PORTFOLIO_ADMIN_PASSWORD:withCredentials?'test-password-only-123':'',PORTFOLIO_TEST_GITHUB_API:'http://127.0.0.1:'+mockPort,PORTFOLIO_TEST_PUBLIC_RAW:publicSync?'http://127.0.0.1:'+mockPort+'/raw/':'',NODE_ENV:'test'},stdio:'inherit'});
  origin='http://127.0.0.1:'+appPort;
  for(let i=0;i<50;i++){try{await fetch(origin);return}catch{await new Promise(r=>setTimeout(r,100))}}
  throw Error('App did not start');
@@ -85,6 +90,11 @@ function deploy(){
  await stop();await start();cookie='';
  assert.equal((await req('/admin/api/login','POST',{password:'test-password-only-123'})).status,200);
  assert.equal((await req('/admin/api/content','PUT',next)).status,400); // older deployment cannot overwrite remote version
+ await stop();await start(false,true);cookie='';
+ let recovered=false;
+ for(let i=0;i<30;i++){const html=await(await req('/')).text();if(html.includes('Updated Project')){recovered=true;break}await new Promise(r=>setTimeout(r,100))}
+ assert(recovered,'Old container must recover latest GitHub snapshot without a new deploy');
+ assert.equal((await req(uploaded.url)).status,200);
  await stop();deploy();await start(false);cookie='';
  session=await(await req('/admin/api/session')).json();assert.equal(session.storage,true);assert.equal(session.configured,false);assert.equal(session.tokenLogin,true);
  const home=await(await req('/')).text();assert(home.includes('Updated Project')&&home.includes('$123')&&home.includes('Test Client'));
@@ -95,5 +105,5 @@ function deploy(){
  const restored=await(await req('/admin/api/content')).json();assert.equal(restored.version,1);assert.equal(restored.projects[0].name,'Updated Project');
  restored.profile.bio='Token-login publish test';const tokenResult=await req('/admin/api/content','PUT',restored);assert.equal(tokenResult.status,200,await tokenResult.clone().text());assert.equal((await tokenResult.json()).version,2);
  assert.equal((await req('/admin/api/logout','POST')).status,200);
- console.log('PASS: GitHub mode login, private drafts, safe atomic commit, non-force conflict and uncertain-response recovery, stale deployment rejection, public persistence without credentials, re-login.');
+ console.log('PASS: GitHub mode login, private drafts, safe atomic commit, non-force conflict and uncertain-response recovery, stale deployment rejection, public persistence without credentials, direct GitHub snapshot recovery, re-login.');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await stop();if(mock)await new Promise(r=>mock.close(r));fs.rmSync(temp,{recursive:true,force:true})});

@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const {createGitHubStore,CONTENT_FILE,MEDIA_DIR,MAX_MEDIA_BYTES}=require('./github-store');
+const {createGitHubStore,readPublicFile,CONTENT_FILE,MEDIA_DIR,MAX_MEDIA_BYTES}=require('./github-store');
 const crypto = require('node:crypto');
 const {projects: original, projectImage, projectHref, escapeHTML: esc} = require('./projects');
 const base = original.map((p,i)=>({
@@ -81,7 +81,7 @@ const uploadPattern=/^\/media\/([a-f0-9]{32}\.(?:webp|png|jpg))$/;
 function image(v,allowed){
   if(allowed&&v===allowed)return v;
   const match=typeof v==='string'&&v.match(uploadPattern);
-  if(!match||!ready||!mediaPath(match[1]))throw Error('Please upload a valid cover image.');
+  if(!match||!mediaPath(match[1]))throw Error('Please upload a valid cover image.');
   return v;
 }
 function mediaPath(name){
@@ -270,4 +270,42 @@ async function handle(req,res,u){
     json(res,404,{error:'Not found.'});return true;
   }catch(e){json(res,400,{error:e instanceof SyntaxError?'Invalid JSON.':e.message});return true}
 }
-module.exports={handle,liveProjects,renderHTML};
+// GitHub is the durable source. This recovery also works if a Railway webhook is
+// delayed or a previously built container is restarted before the newest deployment.
+let syncing=false;
+async function syncPublic(){
+  if(!gitMode||!ready||!uploadDir||publishing||syncing)return;
+  // Tests can point to an isolated local fixture, and never query production content.
+  if(process.env.NODE_ENV==='test'&&!process.env.PORTFOLIO_TEST_PUBLIC_RAW)return;
+  syncing=true;
+  const opts=process.env.NODE_ENV==='test'?{base:process.env.PORTFOLIO_TEST_PUBLIC_RAW}:{};
+  try{
+    const bytes=await readPublicFile(CONTENT_FILE,{...opts,max:300000,missingOk:true});
+    if(!bytes)return;
+    const remote=JSON.parse(bytes.toString('utf8'));
+    if(!Number.isSafeInteger(remote.version)||remote.version<=state.version||!Array.isArray(remote.projects)||remote.projects.length>60||!remote.profile)return;
+    const names=new Set([remote.profile.portrait,remote.profile.avatar,...remote.projects.map(p=>p.image)].filter(v=>typeof v==='string').map(v=>v.match(uploadPattern)?.[1]).filter(Boolean));
+    let total=0;
+    for(const name of names){
+      let file=mediaPath(name);
+      if(!file){
+        const b=await readPublicFile(MEDIA_DIR+'/'+name,{...opts});
+        if(!mimeOf(b)||crypto.createHash('sha256').update(b).digest('hex').slice(0,32)!==name.split('.')[0])throw Error('Media integrity check failed.');
+        total+=b.length;if(total>MAX_MEDIA_BYTES)throw Error('Remote media too large.');
+        file=path.join(uploadDir,name);try{fs.writeFileSync(file,b,{flag:'wx',mode:0o600})}catch(e){if(e.code!=='EEXIST')throw e}
+      }else total+=fs.statSync(file).size;
+      if(total>MAX_MEDIA_BYTES)throw Error('Remote media too large.');
+    }
+    if(!publishing&&remote.version>state.version){
+      const validated=clean({...remote,version:state.version});
+      state={...validated,version:remote.version};
+    }
+  }catch{console.warn('Stored portfolio recovery deferred; serving the last verified version.')}
+  finally{syncing=false}
+}
+function startSync(){
+  if(!gitMode||!ready||process.env.NODE_ENV==='test'&&!process.env.PORTFOLIO_TEST_PUBLIC_RAW)return;
+  void syncPublic();
+  const timer=setInterval(()=>void syncPublic(),180000);timer.unref();
+}
+module.exports={handle,liveProjects,renderHTML,startSync};
