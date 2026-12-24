@@ -310,9 +310,9 @@ function projectArt(p,i,modal=false) {
   const layerMarkup = p.parts.map(c=>'<span class="art-piece '+c+'"></span>').join('');
   const alix = p.alix ? alixScene() : '';
   const micro = p.micro ? microtubeScene() : '';
-  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+artSource+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+p.name+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+(p.paytech?paytechScene(layerMarkup):layerMarkup)+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+(p.timskill?timskillScene():'')+'</span></span>';
+  return '<span class="artboard" style="--art-width:'+width+'%;--art-ratio:'+p.width+'/'+p.height+';--art-source:url('+artSource+')"><img '+(modal?'class="sheet-image" ':'')+'src="'+src+'" alt="'+escapeHTML(p.name)+' project preview" loading="'+(modal||i===0?'eager':'lazy')+'"><span class="motion-layers" aria-hidden="true">'+(p.paytech?paytechScene(layerMarkup):layerMarkup)+micro+alix+(p.woojer?woojerScene():'')+(p.harvest?harvestScene():'')+(p.purple?purpleScene():'')+(p.timskill?timskillScene():'')+'</span></span>';
 }
-function scene(p,i){return '<a class="preview project-motion-'+(i+1)+'" href="'+projectHref(p,i)+'" target="_blank" rel="noopener" aria-label="View '+p.name+' '+(p.link?'on Behance':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
+function scene(p,i){return '<a class="preview '+(p.customCover?'project-motion-custom':'project-motion-'+(i+1))+'" href="'+escapeHTML(projectHref(p,i))+'" target="_blank" rel="noopener" aria-label="View '+escapeHTML(p.name)+' '+(p.link?'on Behance':p.externalUrl?'project':'artwork')+'" style="--matte:'+p.matte+'">'+projectArt(p,i)+'</a>'}
 function progressCard(number){
  return '<article class="wip-card" aria-label="Work in progress"><div class="projecthead wip-head"><span>'+String(number).padStart(2,'0')+'</span><div><b>Work in progress</b><p>More case studies coming soon</p></div><span aria-hidden="true">•••</span></div><div class="wip-preview"><div class="wip-art"><h3>More projects coming soon</h3><p>New work is in the making.</p><div class="wip-tape" aria-hidden="true"><div class="wip-track">'+Array.from({length:8},()=>'<span>WORK IN PROGRESS</span>').join('')+'</div></div></div><div class="wip-footer"><span aria-hidden="true">+</span> MORE WORK COMING SOON</div></div></article>';
 }
@@ -509,7 +509,7 @@ $('projects').addEventListener('click',e=>{
  e.preventDefault();
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
-  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+p.type+'</small><h2 id="project-dialog-title">'+p.name+'</h2><p>'+p.description+'</p></div><a class="sheet-link" href="'+projectHref(p,i)+'" target="_blank" rel="noopener">'+(p.link?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art project-motion-'+(i+1)+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+escapeHTML(p.type)+'</small><h2 id="project-dialog-title">'+escapeHTML(p.name)+'</h2><p>'+escapeHTML(p.description)+'</p></div><a class="sheet-link" href="'+escapeHTML(projectHref(p,i))+'" target="_blank" rel="noopener">'+(p.link||p.externalUrl?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art '+(p.customCover?'project-motion-custom':'project-motion-'+(i+1))+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
  if(p.website){
    const workLink=projectDialog.querySelector('.sheet-link');
    const websiteLink=workLink.cloneNode(false);

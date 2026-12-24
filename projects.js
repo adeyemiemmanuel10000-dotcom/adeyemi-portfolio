@@ -11,18 +11,19 @@ const projects = [
   {name:'Unfold', category:'Graphic Design', additionalCategories:['UI/UX Design'], description:'App Store shot for social app', type:'Graphic · App Store', width:1444, height:815, matte:'#f3f3f3', image:'assets/unfold-app-store.webp', parts:[], featuredGraphic:true}
 ];
 
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function projectImage(p,i){return p.image||'assets/project-'+(i+1)+'.webp'}
-function projectHref(p,i){return p.link?'https://www.behance.net/gallery/'+p.link:projectImage(p,i)}
+function projectHref(p,i){return p.externalUrl||(p.link?'https://www.behance.net/gallery/'+p.link:projectImage(p,i))}
 
 // Keep original indices for project artwork, motion classes and preview links.
 const orderedProjects=projects.map((p,i)=>({p,i,order:p.displayOrder??(i+1)}))
-  .sort((a,b)=>a.order-b.order);
+  .filter(({p})=>!p.hidden).sort((a,b)=>a.order-b.order);
 
 // Use the same titles, destinations and order for the initial HTML and interactive grid.
 function projectHeading(p,i,position){
-  return '<a class="projecthead" href="'+projectHref(p,i)+'" target="_blank" rel="noopener"><span>'+String(position+1).padStart(2,'0')+'</span><div><b>'+p.name+'</b><p>'+p.description+'</p></div><span>'+p.type+'</span><span>↗</span></a>';
+  return '<a class="projecthead" href="'+escapeHTML(projectHref(p,i))+'" target="_blank" rel="noopener"><span>'+String(position+1).padStart(2,'0')+'</span><div><b>'+escapeHTML(p.name)+'</b><p>'+escapeHTML(p.description)+'</p></div><span>'+escapeHTML(p.type)+'</span><span>↗</span></a>';
 }
 
 if(typeof module !== 'undefined' && module.exports){
-  module.exports={orderedProjects,projectHeading};
+  module.exports={projects,orderedProjects,projectHeading,projectImage,projectHref,escapeHTML};
 }

@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
-const { orderedProjects, projectHeading } = require('./projects');
+const { projectHeading } = require('./projects');
+const admin = require('./admin-core');
 
 const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
@@ -15,11 +16,22 @@ const searchFiles = new Map([
   ['/sitemap.xml','application/xml; charset=utf-8']
 ]);
 
-// Send useful project links even before the animated previews have loaded.
-const headings = orderedProjects.map(({p,i},position) => projectHeading(p,i,position)).join('\n');
-const homepage = Buffer.from(fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
-  .replace('<!-- project links -->', () => headings)
-  .replace(/id="count">\d+/, 'id="count">'+String(orderedProjects.length).padStart(2,'0')));
+// Preserve server-rendered search links and use the same content for the animated cards.
+const pageTemplate=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const aboutTemplate=fs.readFileSync(path.join(__dirname,'about.html'),'utf8');
+const projectTemplate=fs.readFileSync(path.join(__dirname,'projects.js'),'utf8');
+const publicFiles=new Set(['style.css','app.js','projects.js','about.css','about.js','favicon.svg','splash.js','avatar-motion.css','profile-motion.css','profile-motion.js','booking.js','enquiry.js','enquiry.css']);
+function ordered(projects){return projects.map((p,i)=>({p,i,order:p.displayOrder??i+1})).filter(({p})=>!p.hidden).sort((a,b)=>a.order-b.order)}
+function homepage(){
+  const list=ordered(admin.liveProjects());
+  const headings=list.map(({p,i},position)=>projectHeading(p,i,position)).join('\n');
+  return prepare(Buffer.from(admin.renderHTML(pageTemplate).replace('<!-- project links -->',()=>headings).replace(/id="count">\d+/,'id="count">'+String(list.length).padStart(2,'0'))),types['.html']);
+}
+function projectScript(){
+  const start=projectTemplate.indexOf('\n];');
+  const json=JSON.stringify(admin.liveProjects()).replace(/</g,'\\u003c');
+  return prepare(Buffer.from('const projects = '+json+';'+projectTemplate.slice(start+3)),types['.js']);
+}
 
 // Revalidate cached files on repeat visits, without keeping outdated versions.
 // Compress text responses for faster initial downloads on slower connections.
@@ -68,9 +80,8 @@ function send(req,res,file) {
   res.writeHead(200,headers);
   return res.end(req.method==='HEAD' ? undefined : body);
 }
-const homeResponse=prepare(homepage,types['.html']);
 
-http.createServer((req,res) => {
+http.createServer(async (req,res) => {
   let parsed,url;
   try {
     parsed=new URL(req.url,'http://localhost');
@@ -79,15 +90,19 @@ http.createServer((req,res) => {
     res.writeHead(400);
     return res.end();
   }
+  if(await admin.handle(req,res,url))return;
+  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end();}
   // Serve a single canonical homepage, retaining any query parameters.
   if (url === '/index.html') {
     res.writeHead(301,{'Location':'/'+parsed.search,'Cache-Control':'public, max-age=3600'});
     return res.end();
   }
-  if (url === '/') return send(req,res,homeResponse);
+  if (url === '/') return send(req,res,homepage());
+  if(url==='/about.html')return send(req,res,prepare(Buffer.from(admin.renderHTML(aboutTemplate)),types['.html']));
+  if(url==='/projects.js')return send(req,res,projectScript());
   const file=path.resolve(__dirname,'.'+url);
   const type=searchFiles.get(url) || types[path.extname(file)];
-  if (!file.startsWith(__dirname+path.sep) || !type) {
+  if (!file.startsWith(__dirname+path.sep) || !type || !(url.startsWith('/assets/') && file.startsWith(path.join(__dirname,'assets')+path.sep) || publicFiles.has(url.slice(1)) || searchFiles.has(url))) {
     res.writeHead(404);
     return res.end('Not found');
   }

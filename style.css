@@ -1501,3 +1501,11 @@ html.pointer-active #call-dialog :is(a,button,button *) {cursor:pointer!importan
   .layout > aside .bubbles .home-profile-desktop-link { display:none; }
   .layout > aside .bubbles .home-profile-mobile-link { display:table; }
 }
+
+/* Published testimonials from the owner dashboard. */
+.cms-testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;margin-top:24px;border:1px solid currentColor}
+.cms-testimonials figure{margin:0;padding:24px;border:1px solid rgba(128,128,128,.25)}
+.cms-testimonials blockquote{margin:0 0 24px;font-size:clamp(17px,2vw,24px);line-height:1.55}
+.cms-testimonials figcaption{font-size:14px;opacity:.8}
+#projects .preview.project-motion-custom .artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)))}
+.project-motion-custom .artboard,.project-motion-custom .artboard img{animation:none!important;transform:none!important}
