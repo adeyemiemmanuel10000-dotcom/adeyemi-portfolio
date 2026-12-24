@@ -1,0 +1,65 @@
+/* Green profile panel: original animated illustration stickers. */
+#about-details .about-motion-stage {
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  width:min(100%,390px);min-height:132px;margin:12px auto 4px;
+}
+#about-details .about-motion-stage .about-portrait {
+  position:relative;z-index:2;margin:0 auto;
+}
+.profile-sticker {position:absolute;display:block;pointer-events:none;user-select:none;z-index:1;transform-origin:50% 50%}
+.profile-sticker svg {display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 5px #002c2180)}
+.sticker-laptop {left:4%;top:12%;width:29%;max-width:107px;transform:rotate(-11deg);animation:profile-laptop-float 5.2s ease-in-out infinite}
+.sticker-phone {right:6%;top:6%;width:22%;max-width:80px;transform:rotate(12deg);animation:profile-phone-float 5.8s ease-in-out -.8s infinite}
+.sticker-cursor {right:21%;bottom:1%;width:12%;max-width:46px;z-index:3;transform:rotate(-14deg);animation:profile-cursor-click 4.7s ease-in-out -.5s infinite}
+.sticker-sparkle {left:30%;top:0%;color:#e1ffb6;font-size:19px;text-shadow:0 2px 6px #002818;animation:profile-sparkle 3.7s ease-in-out infinite}
+.laptop-wire {animation:profile-screen-one 5.2s ease-in-out infinite}
+.laptop-polish {animation:profile-screen-two 5.2s ease-in-out infinite}
+.phone-screen-one {animation:profile-screen-one 5.8s ease-in-out -.8s infinite}
+.phone-screen-two {animation:profile-screen-two 5.8s ease-in-out -.8s infinite}
+.cursor-sparks {animation:profile-click-sparks 4.7s ease-in-out -.5s infinite}
+@keyframes profile-laptop-float{
+  0%,100%{transform:translateY(0) rotate(-11deg) scale(1)}
+  20%{transform:translateY(-9px) rotate(3deg) scale(1.05)}
+  46%{transform:translateY(-2px) rotate(-5deg) scale(.98)}
+  70%{transform:translateY(4px) rotate(-15deg) scale(1.02)}
+}
+@keyframes profile-phone-float{
+  0%,100%{transform:translateY(0) rotate(12deg)}
+  22%{transform:translateY(-6px) rotate(-5deg) scaleX(.9)}
+  45%{transform:translateY(2px) rotate(8deg) scaleX(1)}
+  75%{transform:translateY(-7px) rotate(18deg)}
+}
+@keyframes profile-screen-one{0%,21%,90%,100%{opacity:1}32%,76%{opacity:0}}
+@keyframes profile-screen-two{0%,21%,90%,100%{opacity:0}32%,76%{opacity:1}}
+@keyframes profile-cursor-click{
+  0%,100%{transform:translate(0,0) rotate(-14deg) scale(1)}
+  26%,42%{transform:translate(6px,-8px) rotate(0deg) scale(1)}
+  34%{transform:translate(6px,-8px) rotate(0deg) scale(.78)}
+  65%{transform:translate(-3px,3px) rotate(-12deg)}
+}
+@keyframes profile-click-sparks{0%,26%,48%,100%{opacity:0}35%,42%{opacity:1}}
+@keyframes profile-sparkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}52%{transform:scale(1.2) rotate(34deg);opacity:1}}
+html.profile-motion-observed #about-details:not(.profile-motion-visible) .profile-sticker,
+html.profile-motion-observed #about-details:not(.profile-motion-visible) .profile-sticker *{animation-play-state:paused}
+.strategy-contact h2 {font-weight:650}
+@media(min-width:901px){
+  .about-page #about-details .about-motion-stage{min-height:155px}
+}
+@media(max-width:550px){
+  #about-details .about-motion-stage{width:min(100%,340px);min-height:132px;margin:12px auto 5px}
+  .sticker-laptop{left:1%;top:19%;width:29%}
+  .sticker-phone{right:1%;top:9%;width:22%}
+  .sticker-cursor{right:16%;bottom:5%;width:13%}
+  .sticker-sparkle{top:3%;left:29%;font-size:15px}
+}
+@media(max-width:360px){
+  .about-page #about-details .about-motion-stage .about-portrait{width:88px;height:88px}
+  #about-details .about-motion-stage{min-height:118px}
+  .sticker-laptop{width:27%;left:0}
+  .sticker-phone{width:21%;right:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #about-details .profile-sticker,#about-details .profile-sticker *{animation:none!important}
+  .laptop-wire,.phone-screen-one,.cursor-sparks{opacity:0}
+  .laptop-polish,.phone-screen-two{opacity:1}
+}
