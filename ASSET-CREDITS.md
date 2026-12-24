@@ -31,3 +31,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 - Green profile gadgets: original physically-rendered 3D models and animations made for this portfolio, inspired by product design references from https://www.apple.com/macbook-air/ and https://www.apple.com/iphone-air/; no third-party product photographs or videos are embedded. Product names and marks identify the depicted devices.
+
+- Premium gadget update: supersampled 3D rendering, physically modeled metal/glass materials, PurplePay dashboard and HarvestIQ screen from the owner's existing portfolio artwork, and an original brass RGB table lamp. WebP delivery assets are optimized from the higher-resolution render masters.

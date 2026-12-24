@@ -64,3 +64,50 @@ html.profile-motion-observed #about-details:not(.profile-motion-visible) .profil
 @media(prefers-reduced-motion:reduce){
   #about-details .profile-sticker{animation:none!important}
 }
+
+/* Higher-quality physical renders, clean studio edge and a rainbow-lit table lamp. */
+.realistic-gadget picture {
+  filter:drop-shadow(.65px 0 0 #f7fff7) drop-shadow(-.65px 0 0 #f7fff7)
+         drop-shadow(0 .65px 0 #f7fff7) drop-shadow(0 -.65px 0 #f7fff7)
+         drop-shadow(0 6px 6px #002b2290);
+}
+.sticker-lamp {
+  left:6%;bottom:8%;width:clamp(65px,9vw,125px);z-index:1;
+  transform-origin:center bottom;
+  animation:gadget-lamp-sway 6.2s ease-in-out infinite;
+}
+.sticker-lamp picture {position:relative;z-index:2}
+.sticker-lamp::before {
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  left:-55%;top:-19%;width:205%;height:100%;
+  border-radius:50%;background:conic-gradient(from 25deg,#f8aa58,#f8e98c,#66efb2,#50bbfa,#aa86ed,#ef8ebd,#f8aa58);
+  filter:blur(19px);opacity:.2;mix-blend-mode:screen;
+  animation:lamp-rainbow-glow 6s ease-in-out infinite;
+}
+@keyframes gadget-lamp-sway{0%,100%{transform:translateY(0) rotate(-2deg)}35%{transform:translateY(-3px) rotate(1deg)}70%{transform:translateY(1px) rotate(-1deg)}}
+@keyframes lamp-rainbow-glow{0%,100%{opacity:.16;transform:scale(.94);filter:blur(19px) hue-rotate(0deg)}50%{opacity:.30;transform:scale(1.05);filter:blur(21px) hue-rotate(35deg)}}
+@media(min-width:901px){
+  .about-page #about-details .about-motion-stage{width:min(100%,480px);min-height:180px}
+  .about-page .sticker-laptop{max-width:167px}
+  .about-page .sticker-phone{max-width:100px}
+}
+@media(max-width:550px){
+  #about-details{padding-bottom:84px!important}
+  .sticker-lamp{left:5%;bottom:7px;width:clamp(47px,14vw,62px)}
+  .sticker-lamp::before{filter:blur(12px);opacity:.18}
+}
+@media(prefers-reduced-motion:reduce){
+  .sticker-lamp::before{animation:none}
+}
+html.profile-motion-observed #about-details:not(.profile-motion-visible) .sticker-lamp::before{animation-play-state:paused}
+@media(max-width:550px){
+  #about-details{padding-bottom:112px!important}
+  .sticker-lamp{width:clamp(43px,13vw,56px)}
+}
+@media(min-width:901px) and (max-width:1200px){
+  .layout > aside > #about-details{padding-bottom:132px}
+  .layout > aside .sticker-lamp{width:52px;bottom:8px;left:4%}
+}
+@media(min-width:1201px){
+  .layout > aside .sticker-lamp{width:clamp(58px,6.5vw,98px);left:5%}
+}
