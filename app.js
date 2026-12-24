@@ -363,8 +363,8 @@ motionObserver.observe(document.querySelector('.process-art'));
 document.querySelectorAll('.step').forEach(e=>motionObserver.observe(e));
 const tools=[
  ['Figma','Interface design, design systems and interactive prototypes.'],
- ['Framer','Responsive websites and interactive experiences.'],
- ['WordPress','Content-driven websites and site management.'],
+ ['WordPress','Web development: responsive websites, content management and custom pages.'],
+ ['Base44','App development: building functional applications, workflows and data-driven experiences.'],
  ['FigJam','Brainstorming, user journeys and collaborative planning.'],
  ['Photoshop','Image editing, creative composition and visual assets.'],
  ['Canva','Graphic layouts and social content.'],
@@ -372,16 +372,16 @@ const tools=[
  ['Notion','Project organization, documentation and notes.']
 ];
 const toolArtwork={
- 'Figma':'figma','Framer':'framer','WordPress':'wordpress','FigJam':'figjam',
+ 'Figma':'figma','WordPress':'wordpress','Base44':'base44','FigJam':'figjam',
  'Photoshop':'photoshop','Canva':'canva','Claude Code':'claude','Notion':'notion'
 };
 function toolImage(name){
- const img=document.createElement('img');img.src='assets/tool-'+toolArtwork[name]+'.webp';
+ const img=document.createElement('img');img.src='assets/tool-'+toolArtwork[name]+(name==='Base44'?'.png':'.webp');
  img.alt='';img.width=58;img.height=58;img.loading='lazy';img.className='tool-logo';return img;
 }
 let selectedTool='Figma';
 let toolCategory='All';
-const toolGroups={Figma:'Design',Framer:'Development',WordPress:'Development',FigJam:'Design',Photoshop:'Graphics',Canva:'Graphics','Claude Code':'Development',Notion:'Productivity'};
+const toolGroups={Figma:'Design',WordPress:'Development',Base44:'Development',FigJam:'Design',Photoshop:'Graphics',Canva:'Graphics','Claude Code':'Development',Notion:'Productivity'};
 const groupBar=document.createElement('div');groupBar.className='tool-filters';groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Tool categories');
 ['All','Design','Development','Graphics','Productivity'].forEach(group=>{const b=document.createElement('button');b.type='button';b.textContent=group;b.setAttribute('aria-pressed',String(group===toolCategory));b.onclick=()=>{toolCategory=group;groupBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showTools()};groupBar.append(b)});$('search').after(groupBar);
 function showTools(){

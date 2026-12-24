@@ -4,6 +4,8 @@
 - `assets/process-{discover,explore,define,design,refine}.webp`: Microsoft Fluent Emoji, rasterized from the Iconify Fluent Emoji set. Source: https://github.com/microsoft/fluentui-emoji (MIT).
 - Toolkit brand graphics: rasterized from the Iconify Logos set (CC0-1.0); Canva from Simple Icons v11.15.0 (CC0-1.0). The FigJam tile is an illustrative Figma-family mark with a purple collaboration accent, not the official standalone FigJam logo. Brand identities remain the property of their respective owners. Source: https://github.com/gilbarbara/logos and https://github.com/simple-icons/simple-icons.
 
+- Base44 icon: official Base44 favicon, sourced from https://media.base44.com/images/public/marketing-site-assets/branded/favicon-branded-v2.png (Base44 brand identity).
+
 ## Microsoft Fluent Emoji license
 
 MIT License
