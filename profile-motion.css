@@ -63,3 +63,64 @@ html.profile-motion-observed #about-details:not(.profile-motion-visible) .profil
   .laptop-wire,.phone-screen-one,.cursor-sparks{opacity:0}
   .laptop-polish,.phone-screen-two{opacity:1}
 }
+
+/* Device upgrade: hinged silver MacBook, ultra-slim iPhone Air and gaming controller. */
+.strategy-contact h2 {font-size:clamp(16px,4.2vw,21px)}
+.sticker-laptop {width:33%;max-width:128px;left:1%;top:12%;animation:profile-laptop-float 6.4s ease-in-out infinite}
+.mac-hinge {transform-box:view-box;transform-origin:79px 85px;animation:mac-close-open 6.4s cubic-bezier(.5,.05,.35,1) infinite}
+.mac-front {animation:mac-screen-front 6.4s linear infinite}
+.mac-back {animation:mac-screen-back 6.4s linear infinite}
+@keyframes mac-close-open{
+  0%,21%,100%{transform:scaleY(1)}
+  39%{transform:scaleY(.04)}
+  48%,64%{transform:scaleY(-.30)}
+  73%{transform:scaleY(.04)}
+  91%{transform:scaleY(1)}
+}
+@keyframes mac-screen-front{0%,39%,73%,100%{opacity:1}40%,72%{opacity:0}}
+@keyframes mac-screen-back{0%,39%,73%,100%{opacity:0}40%,72%{opacity:1}}
+.sticker-phone {width:22%;max-width:82px;right:4%;top:1%;animation:profile-phone-float 6.8s ease-in-out -.6s infinite}
+.air-turn {transform-box:fill-box;transform-origin:center;animation:air-turn 6.8s cubic-bezier(.45,.05,.35,1) -.6s infinite}
+.air-front {animation:air-front 6.8s linear -.6s infinite}
+.air-rear {animation:air-rear 6.8s linear -.6s infinite}
+@keyframes air-turn{
+  0%,23%,100%{transform:scaleX(1)}
+  36%,69%{transform:scaleX(.065)}
+  49%,56%{transform:scaleX(1)}
+  82%{transform:scaleX(1)}
+}
+@keyframes air-front{0%,36%,69%,100%{opacity:1}37%,68%{opacity:0}}
+@keyframes air-rear{0%,36%,69%,100%{opacity:0}37%,68%{opacity:1}}
+.sticker-gamepad {left:6%;top:7%;width:clamp(50px,8.5vw,110px);z-index:2;transform:rotate(-16deg);animation:gamepad-bob 5.4s ease-in-out -.7s infinite}
+.sticker-gamepad svg {filter:drop-shadow(0 6px 6px #00291f99)}
+.pad-button,.pad-button-alt,.pad-stick,.pad-stick-alt {transform-box:fill-box;transform-origin:center}
+.pad-button {animation:pad-press 2.7s ease-in-out infinite}
+.pad-button-alt {animation:pad-press 2.7s ease-in-out 1s infinite}
+.pad-stick {animation:pad-joystick 3.6s ease-in-out infinite}
+.pad-stick-alt {animation:pad-joystick 3.6s ease-in-out -1.6s infinite}
+.pad-light {animation:pad-glow 2.7s ease-in-out infinite}
+@keyframes gamepad-bob{
+  0%,100%{transform:translate(0,0) rotate(-16deg)}
+  25%{transform:translate(4px,-8px) rotate(4deg) scale(1.05)}
+  56%{transform:translate(0,3px) rotate(-10deg)}
+  78%{transform:translate(-3px,-3px) rotate(-22deg)}
+}
+@keyframes pad-press{0%,28%,46%,100%{transform:scale(1)}36%{transform:scale(.7)}}
+@keyframes pad-joystick{0%,100%{transform:translate(0,0)}30%{transform:translate(-1.6px,1.3px)}65%{transform:translate(1.4px,-1px)}}
+@keyframes pad-glow{0%,100%{opacity:.55}46%{opacity:1}}
+@media(max-width:550px){
+ .sticker-laptop{left:0;top:17%;width:32%}
+ .sticker-phone{right:0;top:7%;width:22%}
+ .sticker-gamepad{left:5%;top:3%;width:clamp(48px,15vw,72px)}
+ .sticker-cursor{right:16%;bottom:3%}
+}
+@media(max-width:360px){
+ .sticker-laptop{width:30%;top:20%}
+ .sticker-phone{width:22%;right:0}
+ .sticker-gamepad{top:3%;left:4%;width:47px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mac-hinge,.air-turn{transform:none}
+ .mac-front,.air-front{opacity:1}
+ .mac-back,.air-rear{opacity:0}
+}
