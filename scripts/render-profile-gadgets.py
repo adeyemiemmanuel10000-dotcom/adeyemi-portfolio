@@ -7,10 +7,10 @@ out=os.path.join(args[2] if len(args)>2 else 'gadget-renders',kind)
 os.makedirs(out,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene
-scene.render.engine='CYCLES'; scene.cycles.device='CPU';scene.cycles.samples=96 if mode=='preview' else 56
+scene.render.engine='CYCLES'; scene.cycles.device='CPU';scene.cycles.samples=96 if mode in ('preview','lamp-off') else 48
 scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True
-scene.cycles.adaptive_threshold=.037
-resolution=int(os.getenv('GADGET_RENDER_SIZE','800' if mode=='preview' else '576'))
+scene.cycles.adaptive_threshold=.043
+resolution=int(os.getenv('GADGET_RENDER_SIZE','1200' if kind=='lamp' else ('1000' if mode=='preview' else '768')))
 scene.render.resolution_x=resolution
 scene.render.resolution_y=resolution
 scene.render.resolution_percentage=100;scene.render.film_transparent=True
@@ -97,7 +97,7 @@ def prism(name,w,h,d,r,loc,m,p=None,b=.006,seg=16):
    a=math.radians(a0+90*i/seg);pts.append((cx+r*cos(a),cy+r*sin(a)))
  # The ring traverses CCW: top-right from right to top, then top-left etc.
  return polyprism(name,pts,d,loc,m,p,b)
-def photo_screen(name,w,h,r,loc,path,p,flip=False):
+def photo_screen(name,w,h,r,loc,path,p,flip=False,crop=None):
  # An actual source design is UV-mapped onto a rounded emissive glass display.
  im=bpy.data.images.load(os.path.join(repo,'assets',path),check_existing=True)
  m=bpy.data.materials.new(name+' material');m.use_nodes=True
@@ -118,11 +118,14 @@ def photo_screen(name,w,h,r,loc,path,p,flip=False):
    a=math.radians(a0+90*i/12);pts.append((cx+r*cos(a),cy+r*sin(a)))
  coords=[(x,y,0) for x,y in pts];face=tuple(range(len(pts)-1,-1,-1)) if flip else tuple(range(len(pts)))
  me=bpy.data.meshes.new(name);me.from_pydata(coords,[],[face]);me.update()
- uv=me.uv_layers.new(name='Screen UV');source_ratio=im.size[0]/im.size[1];target_ratio=w/h
+ uv=me.uv_layers.new(name='Screen UV')
+ iw,ih=im.size[:];x0,y0,x1,y1=crop or (0,0,iw,ih)
+ source_ratio=(x1-x0)/(y1-y0);target_ratio=w/h
  xscale=min(1,target_ratio/source_ratio);yscale=min(1,source_ratio/target_ratio)
  for loop in me.loops:
   x,y,_=me.vertices[loop.vertex_index].co
-  uv.data[loop.index].uv=(.5+(x/w)*xscale,.5+(-y/h if flip else y/h)*yscale)
+  u=.5+(x/w)*xscale;v=.5+(-y/h if flip else y/h)*yscale
+  uv.data[loop.index].uv=((x0+u*(x1-x0))/iw,(ih-y1+v*(y1-y0))/ih)
  o=bpy.data.objects.new(name,me);scene.collection.objects.link(o);o.location=loc;setmat(o,m);return parent(o,p)
 def label(name,value,loc,size,m,p):
  data=bpy.data.curves.new(name,'FONT');data.body=value;data.align_x='CENTER';data.align_y='CENTER';data.size=size
@@ -202,9 +205,7 @@ elif kind=='phone':
  # 5.6-mm profile: 75-mm wide phone represented at width 0.78.
  prism('titanium frame',.78,1.63,.059,.115,(0,0,0),blue,root,.009)
  prism('front glass',.752,1.604,.009,.108,(0,0,.032),black,root,.004)
- photo_screen('HarvestIQ crop scanner on iPhone display',.720,1.557,.101,(0,0,.038),'harvest-screen-scanner.webp',root)
- prism('dynamic island',.247,.067,.002,.033,(0,.713,.041),black,root,.001)
- cyl('front camera',.014,.002,(.078,.713,.042),lens2,root,.001)
+ photo_screen('Microtube Home interface on iPhone Air',.720,1.557,.101,(0,0,.038),'micro-frame-one.webp',root,crop=(126,178,629,1266))
  prism('rear ceramic glass',.75,1.60,.010,.108,(0,0,-.031),backglass,root,.003)
  prism('full-width machined camera plateau',.73,.34,.047,.105,(0,.60,-.046),blue,root,.009)
  cyl('camera titanium ring',.109,.032,(.216,.613,-.080),silver_edge,root,.006)
@@ -288,7 +289,14 @@ elif kind=='lamp':
  for pos,color in [(.20,(.10,.35,1,1)),(.40,(.04,.83,.76,1)),(.60,(.45,.95,.16,1)),(.80,(1,.83,.12,1))]:
   el=cr.elements.new(pos);el.color=color
  l.new(sep.outputs['X'],colors.inputs['Fac']);l.new(colors.outputs['Color'],sh.inputs['Base Color']);l.new(colors.outputs['Color'],sh.inputs['Emission Color'])
- sh.inputs['Emission Strength'].default_value=.64;sh.inputs['Roughness'].default_value=.31
+ sh.inputs['Emission Strength'].default_value=.76;sh.inputs['Roughness'].default_value=.31
+ if mode=='lamp-off':
+  for input_name in ('Base Color','Emission Color'):
+   inp=sh.inputs[input_name]
+   for link in list(inp.links):l.remove(link)
+  sh.inputs['Base Color'].default_value=(.82,.81,.76,1)
+  sh.inputs['Emission Color'].default_value=(0,0,0,1)
+  sh.inputs['Emission Strength'].default_value=0
  sh.inputs['Coat Weight'].default_value=.21;sh.inputs['Coat Roughness'].default_value=.19
  # Shade profile includes a subtly curved outside and open lip, not a solid cartoon shape.
  rings=[(.416,1.08),(.430,1.105),(.367,1.28),(.294,1.43),(.235,1.56),(.218,1.58),(.201,1.565),(.219,1.54),(.278,1.425),(.348,1.28),(.407,1.11),(.398,1.085)]
@@ -311,11 +319,11 @@ elif kind=='lamp':
  cyl('small tactile power switch',.048,.013,(.22,-.13,.11),rim,root,.005)
  camera((2.55,-4.1,2.50),(0,0,.78),1.96);lights((0,0,.75),.7)
  # Colored practical spill on its own brass surfaces, while the website adds a soft halo.
- bpy.ops.object.light_add(type='POINT',location=(0,0,1.14));point=bpy.context.object;point.data.energy=3;point.data.color=(.5,.7,1);point.data.shadow_soft_size=.14
+ bpy.ops.object.light_add(type='POINT',location=(0,0,1.14));point=bpy.context.object;point.data.energy=0 if mode=='lamp-off' else 3;point.data.color=(.5,.7,1);point.data.shadow_soft_size=.14
 else:raise ValueError(kind)
 # Use clean white sticker edge as a narrow optical separation, added by webpage CSS, not painted into materials.
-if mode=='preview':
- scene.frame_set(1);scene.render.filepath=out+'/preview.png';bpy.ops.render.render(write_still=True)
+if mode in ('preview','lamp-off'):
+ scene.frame_set(1);scene.render.filepath=out+('/off.png' if mode=='lamp-off' else '/preview.png');bpy.ops.render.render(write_still=True)
 elif mode=='closed':
  scene.frame_set(36);scene.render.filepath=out+'/closed.png';bpy.ops.render.render(write_still=True)
 else:

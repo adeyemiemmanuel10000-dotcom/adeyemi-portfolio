@@ -33,3 +33,5 @@ SOFTWARE.
 - Green profile gadgets: original physically-rendered 3D models and animations made for this portfolio, inspired by product design references from https://www.apple.com/macbook-air/ and https://www.apple.com/iphone-air/; no third-party product photographs or videos are embedded. Product names and marks identify the depicted devices.
 
 - Premium gadget update: supersampled 3D rendering, physically modeled metal/glass materials, PurplePay dashboard and HarvestIQ screen from the owner's existing portfolio artwork, and an original brass RGB table lamp. WebP delivery assets are optimized from the higher-resolution render masters.
+
+- Higher-resolution device revision: all gadget animations rendered from higher-resolution 3D masters; the iPhone shows the original Microtube Home UI from the owner's artwork. The RGB lamp uses separately rendered illuminated and unlit states with matching geometry; the CSS lighting cycle spreads rainbow light over the green grid.

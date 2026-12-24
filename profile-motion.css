@@ -111,3 +111,61 @@ html.profile-motion-observed #about-details:not(.profile-motion-visible) .sticke
 @media(min-width:1201px){
   .layout > aside .sticker-lamp{width:clamp(58px,6.5vw,98px);left:5%}
 }
+
+/* The practical lamp alternates between its physically rendered off and illuminated states.
+   Its light spreads across the grid, with copy and contact controls always above the wash. */
+#about-details::before {
+  content:"";position:absolute;inset:-14px;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 9% 92%,rgba(255,215,119,.66),transparent 42%),
+    conic-gradient(from -18deg at 8% 93%,
+      rgba(222,76,247,.48) 0deg,rgba(104,100,255,.52) 20deg,
+      rgba(44,196,255,.47) 38deg,rgba(50,238,167,.44) 55deg,
+      rgba(238,228,80,.50) 73deg,rgba(255,139,77,.49) 91deg,
+      rgba(255,103,158,.43) 110deg,rgba(167,76,239,.35) 215deg,
+      rgba(222,76,247,.48) 360deg);
+  filter:blur(16px);mix-blend-mode:screen;opacity:0;
+  animation:section-rainbow-wash 7s ease-in-out infinite;
+}
+#about-details > :not(.profile-sticker) {position:relative;z-index:1}
+#about-details > .profile-sticker {z-index:2}
+.sticker-lamp .lamp-dark {position:relative;z-index:2}
+.sticker-lamp .lamp-lit {position:absolute;inset:0;z-index:3;opacity:0;animation:lamp-power-state 7s ease-in-out infinite}
+.sticker-lamp::before {
+  animation:lamp-local-halo 7s ease-in-out infinite;
+  background:conic-gradient(from 25deg,#f8aa58,#f8e98c,#66efb2,#50bbfa,#aa86ed,#ef8ebd,#f8aa58);
+}
+@keyframes lamp-power-state {
+  0%,13%,100%{opacity:0}
+  29%,64%{opacity:1}
+  84%{opacity:0}
+}
+@keyframes section-rainbow-wash {
+  0%,13%,100%{opacity:0}
+  29%,64%{opacity:.68}
+  84%{opacity:0}
+}
+@keyframes lamp-local-halo {
+  0%,13%,100%{opacity:0;transform:scale(.88)}
+  29%,64%{opacity:.38;transform:scale(1.13)}
+  84%{opacity:0;transform:scale(.88)}
+}
+html.profile-motion-observed #about-details:not(.profile-motion-visible)::before,
+html.profile-motion-observed #about-details:not(.profile-motion-visible) .lamp-lit,
+html.profile-motion-observed #about-details:not(.profile-motion-visible) .sticker-lamp::before{animation-play-state:paused}
+/* Smaller iPhone: keep it balanced with the portrait, even on a narrow phone. */
+.sticker-phone{width:18.5%;max-width:84px;right:4%;top:6%}
+@media(min-width:901px){
+  .about-page .sticker-phone{max-width:86px}
+}
+@media(max-width:550px){
+  .sticker-phone{width:18.5%;right:2%;top:10%}
+}
+@media(max-width:360px){
+  .sticker-phone{width:18.5%;right:1%;top:10%}
+}
+@media(prefers-reduced-motion:reduce){
+  #about-details::before{animation:none;opacity:.22}
+  .sticker-lamp .lamp-lit{animation:none;opacity:1}
+  .sticker-lamp::before{animation:none;opacity:.16}
+}
