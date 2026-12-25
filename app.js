@@ -304,6 +304,7 @@ setInterval(()=>{
   });
 },250);
 function projectArt(p,i,modal=false) {
+  if(p.bincom)return BincomGallery.art();
   const src = projectImage(p,i);
   const artSource = p.paytech ? 'assets/project-6.webp' : src;
   const width = Math.min(100, p.width/p.height*56.25);
@@ -326,7 +327,7 @@ function render() {
   const selected=visibleProjects(active);
   $('count').textContent=String(selected.length).padStart(2,'0');
   $('projects').innerHTML=selected.map(({p,i},position)=>
-    '<article class="project" data-project="'+i+'" data-display-number="'+(position+1)+'">'+projectHeading(p,i,position)+scene(p,i)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'</article>'
+    '<article class="project" data-project="'+i+'" data-display-number="'+(position+1)+'">'+projectHeading(p,i,position)+scene(p,i)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+(p.bincom?BincomGallery.nav():'')+'</article>'
   ).join('')+((active===categories[0]||active===categories[2]||active===categories[3])?progressCard(selected.length+1):'');
   document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active', b.dataset.filter===active); b.setAttribute('aria-pressed',String(b.dataset.filter===active))});
   document.querySelectorAll('.project .preview').forEach(e=>{motionObserver.observe(e)});
@@ -509,7 +510,7 @@ $('projects').addEventListener('click',e=>{
  e.preventDefault();
  const i=Number(card.dataset.project),p=projects[i];
  previousProjectFocus=link;
-  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+escapeHTML(p.type)+'</small><h2 id="project-dialog-title">'+escapeHTML(p.name)+'</h2><p>'+escapeHTML(p.description)+'</p></div><a class="sheet-link" href="'+escapeHTML(projectHref(p,i))+'" target="_blank" rel="noopener">'+(p.link||p.externalUrl?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art '+(p.customCover?'project-motion-custom':'project-motion-'+(i+1))+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
+  projectDialog.querySelector('.sheet-content').innerHTML='<div class="sheet-heading"><div><small>'+escapeHTML(p.type)+'</small><h2 id="project-dialog-title">'+escapeHTML(p.name)+'</h2><p>'+escapeHTML(p.description)+'</p></div><a class="sheet-link" href="'+escapeHTML(projectHref(p,i))+'" target="_blank" rel="noopener">'+(p.link||p.externalUrl?'See the full work':'View full artwork')+' ↗</a></div><div class="sheet-art '+(p.customCover?'project-motion-custom':'project-motion-'+(i+1))+'" style="--sheet-ratio:'+p.width+'/'+p.height+';--matte:'+p.matte+'">'+projectArt(p,i,true)+(p.micro?microtubeNav():'')+(p.paytech?paytechNav():'')+(p.bincom?BincomGallery.nav():'')+'<span class="sheet-corners" aria-hidden="true"></span></div>';
  if(p.website){
    const workLink=projectDialog.querySelector('.sheet-link');
    const websiteLink=workLink.cloneNode(false);
@@ -523,6 +524,7 @@ $('projects').addEventListener('click',e=>{
  }
  if(p.micro)setMicrotubeIndex(projectDialog.querySelector('.mt-carousel'),Number(card.querySelector('.mt-carousel')?.dataset.mtIndex||0));
  if(p.paytech)setPaytechIndex(projectDialog.querySelector('.pt-carousel'),0);
+ if(p.bincom)BincomGallery.set(projectDialog.querySelector('.bc-carousel'),0,true);
  projectDialog.querySelector('.sheet-bar>span').textContent=String(card.dataset.displayNumber||i+1).padStart(2,'0');
  projectDialog.querySelector('.sheet-bar').dataset.title=p.name;
  projectDialog.showModal();document.querySelector('.portfolio-pointer')?.classList.add('is-preview');projectDialog.scrollTop=0;document.body.classList.add('preview-open');projectDialog.querySelector('.sheet-close').focus();

@@ -63,9 +63,16 @@ const testimonialDefaults = [
   }
 ];
 function defaults(){return {version:0,projects:structuredClone(base),profile:structuredClone(profileDefaults),pricing:structuredClone(pricingDefaults),testimonials:structuredClone(testimonialDefaults)}}
+function withNewBaseProjects(snapshot){
+  if(!Array.isArray(snapshot.projects))return snapshot;
+  const seen=new Set(snapshot.projects.map(p=>p.id));const missing=base.filter(p=>!seen.has(p.id));
+  if(!missing.length)return snapshot;
+  let order=Math.max(0,...snapshot.projects.map(p=>Number(p.order)||0));
+  return {...snapshot,projects:[...snapshot.projects,...missing.map(p=>({...structuredClone(p),order:++order}))]};
+}
 let state=defaults();
 if(db&&fs.existsSync(db)){
-  try{state=JSON.parse(fs.readFileSync(db,'utf8'));if(!Array.isArray(state.projects)||!state.profile||!Array.isArray(state.pricing)||!Array.isArray(state.testimonials))throw Error('invalid content')}
+  try{state=withNewBaseProjects(JSON.parse(fs.readFileSync(db,'utf8')));if(!Array.isArray(state.projects)||!state.profile||!Array.isArray(state.pricing)||!Array.isArray(state.testimonials))throw Error('invalid content')}
   catch(e){console.error('Portfolio content could not be read; admin disabled.');ready=false;state=defaults()}
 }
 let auth=null;
@@ -137,7 +144,7 @@ function liveProjects(){
     if(p.category!==b.category)delete out.additionalCategories;
     if(p.link===b.link){/* retain original Behance URLs and labels */}
     else{delete out.link;if(p.link){const match=p.link.match(/^https:\/\/www\.behance\.net\/gallery\/(.+)$/);if(match)out.link=match[1];else out.externalUrl=p.link}}
-    if(changed){for(const key of ['woojer','harvest','alix','micro','purple','paytech','timskill','featuredGraphic'])delete out[key];out.parts=[];out.customCover=true;out.image=p.image;out.width=p.width;out.height=p.height;out.matte='#f2f2f2';}
+    if(changed){for(const key of ['woojer','harvest','alix','micro','purple','paytech','timskill','featuredGraphic','bincom','artworkUrl'])delete out[key];out.parts=[];out.customCover=true;out.image=p.image;out.width=p.width;out.height=p.height;out.matte='#f2f2f2';}
     return out;
   });
   for(const p of items.filter(r=>r.id.startsWith('new-'))){
@@ -308,7 +315,7 @@ async function syncPublic(){
   try{
     const bytes=await readPublicFile(CONTENT_FILE,{...opts,max:300000,missingOk:true});
     if(!bytes)return;
-    const remote=JSON.parse(bytes.toString('utf8'));
+    const remote=withNewBaseProjects(JSON.parse(bytes.toString('utf8')));
     if(!Number.isSafeInteger(remote.version)||remote.version<=state.version||!Array.isArray(remote.projects)||remote.projects.length>60||!remote.profile)return;
     const names=new Set([remote.profile.portrait,remote.profile.avatar,...remote.projects.map(p=>p.image)].filter(v=>typeof v==='string').map(v=>v.match(uploadPattern)?.[1]).filter(Boolean));
     let total=0;

@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.webdriver)return;
-  const page=location.pathname==='/about.html'?'About me':'Work';
+  const page=location.pathname==='/about.html'?'About me':location.pathname==='/bincom-brand.html'?'Brand collection':'Work';
   function source(){
     const campaign=new URLSearchParams(location.search).get('utm_medium')?.toLowerCase();
     if(campaign&&['email','newsletter','outreach'].includes(campaign))return 'Email / campaign';

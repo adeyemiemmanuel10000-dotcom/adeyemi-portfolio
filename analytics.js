@@ -5,7 +5,7 @@ const path=require('node:path');
 const os=require('node:os');
 const {randomBytes}=require('node:crypto');
 const DAY=86400000,HISTORY=90;
-const pages=['Work','About me'];
+const pages=['Work','About me','Brand collection'];
 const sources=['Direct / unknown','Search','Social','Portfolio platform','Email / campaign','Other referral','Internal'];
 const devices=['Mobile','Desktop','Tablet'];
 const actions=['Project preview','Full work','Live website','Project enquiry','Strategy call','WhatsApp','Request CV'];
@@ -35,6 +35,7 @@ function createAnalytics({file='',now=()=>Date.now()}={}){
       if(!sources.includes(event.source)||!devices.includes(event.device))return false;
     }else if(event.type!=='action'||!actions.includes(event.action))return false;
     prune();const key=dayKey(now());const d=base.days[key]??=emptyDay();
+    for(const page of pages)if(!Number.isFinite(d.pages[page]))d.pages[page]=0;
     if(event.type==='view'){
       d.pageViews++;d.pages[event.page]++;d.devices[event.device]++;
       if(event.source!=='Internal'){d.entrances++;d.sources[event.source]++}
@@ -43,7 +44,7 @@ function createAnalytics({file='',now=()=>Date.now()}={}){
   }
   function report(){
     prune();const days=[];
-    for(let i=HISTORY-1;i>=0;i--){const date=dayKey(now()-i*DAY);days.push({date,...(base.days[date]||emptyDay())})}
+    for(let i=HISTORY-1;i>=0;i--){const date=dayKey(now()-i*DAY);const stored=base.days[date]||emptyDay();days.push({date,...stored,pages:{...blank(pages),...stored.pages}})}
     return {startedAt:base.startedAt,updatedAt:base.updatedAt,days,storage:disk?'local':'memory',timezone:'Africa/Lagos'};
   }
   return {record,report}

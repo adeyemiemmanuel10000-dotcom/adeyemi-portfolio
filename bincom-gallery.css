@@ -1,0 +1,26 @@
+/* Original Bincom collateral: six flyer-first slides and non-destructive print contact overlays. */
+.bc-artboard{position:relative;overflow:hidden;background:#fbfbf7;touch-action:pan-y}
+.bc-carousel{position:absolute;inset:0;display:flex;width:100%;height:100%;transform:translateX(calc(var(--bc-index,0) * -100%));transition:transform .9s cubic-bezier(.65,.05,.24,1)}
+.bc-slide{flex:0 0 100%;height:100%;width:100%;position:relative;overflow:hidden}
+.bc-panel{display:block;position:relative;width:100%;aspect-ratio:3000/2300;overflow:hidden;background:#fbfbf7;container-type:inline-size}
+.bc-slide .bc-panel{height:100%}
+.bc-panel img,.preview .bc-panel img,.project-dialog .bc-panel img{display:block!important;position:absolute!important;width:213.333333%!important;height:368.695652%!important;max-width:none!important;max-height:none!important;left:var(--bc-x)!important;top:var(--bc-y)!important;object-fit:fill!important;transform:none!important;animation:none!important;opacity:1!important;filter:none!important;pointer-events:none}
+.bc-contact,.bc-print-link{font-family:Arial,Helvetica,sans-serif;position:absolute;display:flex;background:#d8ef88;color:#073e43;overflow:hidden;white-space:nowrap;box-sizing:border-box;font-weight:650;letter-spacing:-.02em;line-height:1.12}
+.bc-contact{left:58.15%;top:77%;width:28.85%;height:8.6%;flex-direction:column;justify-content:center;align-items:flex-start;gap:.12cqw;border-radius:.65cqw;padding:.42cqw .92cqw;font-size:1.22cqw}
+.bc-contact b{font-size:.82cqw;letter-spacing:.025em;line-height:1.1;margin-bottom:.07cqw}
+.bc-contact span{display:block}
+.bc-print-link{align-items:center;justify-content:space-between;border-radius:999px}
+.bc-campaign-link{left:7.25%;top:65.55%;width:30%;height:6.5%;padding-inline:1.65cqw;font-size:1.65cqw}
+.bc-rollup-flat{left:7.25%;top:87.3%;width:21.5%;height:3.3%;padding-inline:1.15cqw;font-size:1.07cqw}
+.bc-rollup-room{left:58.85%;top:77.69%;width:15.72%;height:2.55%;padding-inline:.72cqw;font-size:.81cqw}
+.bc-nav{position:absolute;inset:0;z-index:14;pointer-events:none}
+.bc-nav-btn{position:absolute;top:calc(50% + 22px);translate:0 -50%;pointer-events:auto;display:grid;place-items:center;width:clamp(30px,3.2vw,42px);height:clamp(30px,3.2vw,42px);padding:0;border:1px solid #fff9;border-radius:50%;background:#073e43ed;color:#fff;box-shadow:0 4px 15px #073e4329;cursor:pointer;touch-action:manipulation;transition:background .2s,transform .2s}
+.bc-nav-btn[data-bc-step="-1"]{left:clamp(4px,1vw,12px)}.bc-nav-btn[data-bc-step="1"]{right:clamp(4px,1vw,12px)}
+.bc-nav-btn:hover,.bc-nav-btn:focus-visible{background:#1d5fe0;outline:2px solid #fff;outline-offset:2px}.bc-nav-btn:active{transform:scale(.92)}
+.bc-chevron{display:block;width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(-45deg);margin-left:3px}.bc-chevron.bc-right{transform:rotate(135deg);margin-left:-3px}
+.bc-caption{position:absolute;bottom:clamp(5px,1.1vw,12px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:7px;border-radius:100px;background:#073e43e8;color:#fff;padding:6px 10px;font-size:10px;font-family:Arial,sans-serif;font-weight:650;white-space:nowrap}
+.bc-dots{display:flex;gap:3px;align-items:center}.bc-dots i{width:4px;height:4px;border-radius:50%;background:#ffffff80}.bc-dots i.current{width:10px;border-radius:5px;background:#d8ef88}
+#projects .preview.project-motion-11 .bc-artboard{width:min(100cqw,calc(100cqh * var(--art-ratio)));height:auto;aspect-ratio:var(--art-ratio);background:#fbfbf7;overflow:hidden}
+.project-dialog .bc-nav-btn{top:50%}.project-dialog .sheet-art.project-motion-11 .bc-artboard{width:100%;height:auto;aspect-ratio:var(--sheet-ratio);max-width:none;overflow:hidden}
+@media(max-width:600px){.bc-nav-btn{width:32px;height:32px}.bc-nav-btn[data-bc-step="-1"]{left:3px}.bc-nav-btn[data-bc-step="1"]{right:3px}.bc-caption{font-size:9px;padding:5px 8px;bottom:5px}}
+@media(prefers-reduced-motion:reduce){.bc-carousel{transition:none!important}}

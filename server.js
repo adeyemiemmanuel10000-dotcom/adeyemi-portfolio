@@ -21,7 +21,7 @@ const searchFiles = new Map([
 const pageTemplate=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const aboutTemplate=fs.readFileSync(path.join(__dirname,'about.html'),'utf8');
 const projectTemplate=fs.readFileSync(path.join(__dirname,'projects.js'),'utf8');
-const publicFiles=new Set(['style.css','app.js','projects.js','about.css','about.js','favicon.svg','splash.js','avatar-motion.css','profile-motion.css','profile-motion.js','booking.js','enquiry.js','enquiry.css','analytics-client.js']);
+const publicFiles=new Set(['style.css','app.js','projects.js','about.css','about.js','favicon.svg','splash.js','avatar-motion.css','profile-motion.css','profile-motion.js','booking.js','enquiry.js','enquiry.css','analytics-client.js','bincom-gallery.js','bincom-gallery.css','bincom-brand.html','bincom-brand.js','bincom-brand.css']);
 function ordered(projects){return projects.map((p,i)=>({p,i,order:p.displayOrder??i+1})).filter(({p})=>!p.hidden).sort((a,b)=>a.order-b.order)}
 function homepage(){
   const list=ordered(admin.liveProjects());

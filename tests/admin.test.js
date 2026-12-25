@@ -20,7 +20,7 @@ async function req(route,method='GET',payload,options={}){
 }
 (async()=>{
  await start();
- let r=await req('/');assert.equal(r.status,200);let home=await r.text();assert(home.includes('Woojer')&&home.includes('ALIX')&&home.indexOf('ALIX')<home.indexOf('HarvestIQ'));assert(home.includes('id="count">10'));
+ let r=await req('/');assert.equal(r.status,200);let home=await r.text();assert(home.includes('Woojer')&&home.includes('ALIX')&&home.indexOf('ALIX')<home.indexOf('HarvestIQ'));assert(home.includes('id="count">11'));
  assert.equal((await req('/index.html?x=1')).headers.get('location'),'/?x=1');
  assert.equal((await req('/about.html')).status,200);
  assert.equal((await req('/admin-core.js')).status,404);
@@ -47,7 +47,7 @@ async function req(route,method='GET',payload,options={}){
  let stats=await (await req('/admin/api/analytics')).json();assert.equal(stats.days.length,90);let today=stats.days.at(-1);assert.equal(today.pageViews,2);assert.equal(today.entrances,1);assert.equal(today.pages['About me'],1);assert.equal(today.sources.Search,1);assert.equal(today.actions['Project preview'],1);
  assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'Work',source:'Search',device:'Desktop'},{headers:traffic.headers})).status,204);
  assert.equal((await(await req('/admin/api/analytics')).json()).days.at(-1).pageViews,2); // owner sessions excluded
- r=await req('/admin/api/content');let c=await r.json();assert.equal(c.projects.length,10);assert.equal(c.projects[1].name,'ALIX');
+ r=await req('/admin/api/content');let c=await r.json();assert.equal(c.projects.length,11);assert.equal(c.projects[1].name,'ALIX');
  assert.equal((await req('/admin/api/content','PUT',c,{auth:false})).status,401);
  assert.equal((await req('/admin/api/content','PUT',c,{headers:{origin:'https://example.com'}})).status,403);
  let bad=structuredClone(c);bad.projects[0].link='javascript:alert(1)';assert.equal((await req('/admin/api/content','PUT',bad)).status,400);
@@ -67,7 +67,7 @@ async function req(route,method='GET',payload,options={}){
  await stop();await start();currentCookie='';
  assert.equal((await req('/admin/api/content')).status,401);assert.equal((await req('/admin/api/login','POST',{password:'wrong'})).status,401);assert.equal((await req('/admin/api/login','POST',{password})).status,200);
  stats=await(await req('/admin/api/analytics')).json();assert.equal(stats.days.at(-1).pageViews,2);assert.equal(stats.days.at(-1).entrances,1);assert.equal(stats.days.at(-1).actions['Project preview'],1);
- c=await (await req('/admin/api/content')).json();assert.equal(c.projects.length,11);assert.equal(c.profile.years,'03+');assert.equal(c.version,1);
+ c=await (await req('/admin/api/content')).json();assert.equal(c.projects.length,12);assert.equal(c.profile.years,'03+');assert.equal(c.version,1);
  assert.equal((await req('/admin/api/logout','POST')).status,200);assert.equal((await req('/admin/api/content')).status,401);
  console.log('PASS: default rendering, protected login/setup, CSRF, validation, private uploads, publish, escaping, persistence, logout');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await stop();fs.rmSync(temp,{recursive:true,force:true})});

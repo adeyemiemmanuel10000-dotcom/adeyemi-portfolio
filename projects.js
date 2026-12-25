@@ -8,12 +8,13 @@ const projects = [
   {name:'On Time Logistics', description:'Streamlined shipping experience', type:'Web · Logistics', link:'254789249/On-Time-Logistics', width:1638, height:2048, matte:'#e8e8e8', parts:['parcel-mask','parcel']},
   {name:'Timskill Agency', category:'Graphic Design', description:'Visual case study for a marketing agency', type:'Case study design', link:'255424015/Case-Study-Design-For-Timskill-Agency', width:1920, height:1873, matte:'#ffffff', image:'assets/timskill-poster.webp', parts:[], timskill:true},
   {name:'VIBE AFRICA', category:'Graphic Design', description:'Editorial magazine cover · The New Sound of Africa', type:'Graphic · Editorial', width:1448, height:2048, matte:'#11132c', parts:['magazine-clean','magazine-type magazine-masthead','magazine-type magazine-left-top','magazine-type magazine-left-bottom','magazine-type magazine-right-top','magazine-type magazine-right-bottom','magazine-type magazine-footer','magazine-type magazine-meta']},
-  {name:'Unfold', category:'Graphic Design', additionalCategories:['UI/UX Design'], description:'App Store shot for social app', type:'Graphic · App Store', width:1444, height:815, matte:'#f3f3f3', image:'assets/unfold-app-store.webp', parts:[], featuredGraphic:true}
+  {name:'Unfold', category:'Graphic Design', additionalCategories:['UI/UX Design'], description:'App Store shot for social app', type:'Graphic · App Store', width:1444, height:815, matte:'#f3f3f3', image:'assets/unfold-app-store.webp', parts:[], featuredGraphic:true},
+  {name:'BINCOM BANK', category:'Graphic Design', description:'Proposed brand identity and print collateral collection', type:'Graphic · Brand identity', width:3000, height:2300, matte:'#f1f1ea', image:'assets/bincom-brand-collection.webp', artworkUrl:'/bincom-brand.html', parts:[], bincom:true}
 ];
 
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function projectImage(p,i){return p.image||'assets/project-'+(i+1)+'.webp'}
-function projectHref(p,i){return p.externalUrl||(p.link?'https://www.behance.net/gallery/'+p.link:projectImage(p,i))}
+function projectHref(p,i){return p.externalUrl||(p.link?'https://www.behance.net/gallery/'+p.link:(p.artworkUrl||projectImage(p,i)))}
 
 // Keep original indices for project artwork, motion classes and preview links.
 const orderedProjects=projects.map((p,i)=>({p,i,order:p.displayOrder??(i+1)}))
