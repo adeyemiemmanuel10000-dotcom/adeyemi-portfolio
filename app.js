@@ -319,7 +319,10 @@ function progressCard(number){
 }
 function visibleProjects(category){
   const selected=orderedProjects.filter(({p})=>category===categories[0]||category===(p.category||'UI/UX Design')||p.additionalCategories?.includes(category));
-  if(category===categories[3])selected.sort((a,b)=>Number(!!b.p.featuredGraphic)-Number(!!a.p.featuredGraphic));
+  if(category===categories[3]){
+    const rank=p=>p.graphicOrder??(p.featuredGraphic?1:3);
+    selected.sort((a,b)=>rank(a.p)-rank(b.p));
+  }
   return selected;
 }
 function render() {
