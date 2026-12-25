@@ -1,7 +1,44 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>Admin · Adeyemi UI Designer</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/admin/admin.css"><script defer src="/admin/admin.js"></script></head>
-<body><main id="auth" class="auth-screen"><section class="auth-card"><div class="brand">ae<span>™</span><em>STUDIO CONTROL</em></div><p class="eyebrow">PRIVATE WORKSPACE</p><h1 id="auth-title">Welcome back.</h1><p id="auth-description">Sign in to manage your portfolio.</p><form id="auth-form"><label id="setup-field" hidden>One-time setup code<input id="setup-code" type="password" autocomplete="off"></label><label><span id="password-label">Password</span><input id="password" type="password" autocomplete="current-password" maxlength="128" required></label><button class="primary" type="submit" id="auth-submit">Sign in <span>↗</span></button></form><p id="auth-error" role="status"></p><a id="token-guide" hidden href="https://github.com/settings/personal-access-tokens/new?name=Portfolio%20Admin&amp;target_name=adeyemiemmanuel10000-dotcom&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a GitHub access token ↗</a> <a href="/">← Back to portfolio</a></section></main>
-<div id="dashboard" hidden><aside class="sidebar"><div class="brand">ae<span>™</span><em>STUDIO CONTROL</em></div><p class="eyebrow">WORKSPACE</p><nav aria-label="Dashboard sections"><button data-tab="overview" class="selected"><span>▦</span> Overview</button><button data-tab="projects"><span>▤</span> Projects</button><button data-tab="profile"><span>◉</span> Profile</button><button data-tab="pricing"><span>◈</span> Pricing</button><button data-tab="testimonials"><span>✦</span> Testimonials</button></nav><div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">View website ↗</a><button type="button" id="logout">Sign out ↗</button></div></aside>
-<div class="workspace"><header class="topbar"><div><p class="eyebrow">YOUR PORTFOLIO / <span id="breadcrumb">Overview</span></p><span id="save-status" role="status">All changes saved</span></div><button id="publish" class="primary" type="button">Publish changes <span>↗</span></button></header><main id="view" tabindex="-1"></main><footer class="dash-footer">© Adeyemi Emmanuel · Your creative workspace</footer></div></div>
-<template id="field"><label><span></span><input></label></template><template id="area"><label><span></span><textarea rows="4"></textarea></label></template>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light">
+  <title>Studio · Adeyemi UI Designer</title><link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin/admin.css"><script defer src="/admin/admin.js"></script>
+</head>
+<body>
+<main id="auth" class="auth-screen">
+  <section class="auth-intro" aria-label="Portfolio Studio"><div class="brand">ae<span>™</span><em>PORTFOLIO STUDIO</em></div>
+    <div class="auth-hero"><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h2>Make room<br>for your best work.</h2><p>Curate, edit and publish your portfolio in one place.</p>
+    <div class="auth-showcase"><img src="/assets/woojer-poster.webp" alt="Woojer project"><img src="/assets/alix-v3-poster.webp" alt="ALIX project"><img src="/assets/harvest-poster.webp" alt="HarvestIQ project"></div></div>
+    <p class="auth-footer">ADEYEMI UI DESIGNER <span>PRIVATE STUDIO / 01</span></p>
+  </section>
+  <section class="auth-card">
+    <div class="brand mobile-brand">ae<span>™</span><em>PORTFOLIO STUDIO</em></div>
+    <span class="secure-pill"><i></i> PRIVATE WORKSPACE</span><h1 id="auth-title">Welcome back.</h1><p id="auth-description">Sign in to manage your portfolio.</p>
+    <form id="auth-form">
+      <label id="setup-field" hidden>One-time setup code<input id="setup-code" type="password" autocomplete="off"></label>
+      <label><span id="password-label">Password</span><input id="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <button class="primary" type="submit" id="auth-submit">Sign in ↗</button>
+    </form>
+    <p id="auth-error" role="status"></p>
+    <a id="token-guide" hidden href="https://github.com/settings/personal-access-tokens/new?name=Portfolio%20Admin&amp;target_name=adeyemiemmanuel10000-dotcom&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a GitHub access token ↗</a>
+    <a class="auth-back" href="/">← Back to portfolio</a>
+  </section>
+</main>
+<div id="dashboard" hidden>
+  <header class="studio-nav">
+    <div class="brand">ae<span>™</span><em>STUDIO</em></div>
+    <nav aria-label="Dashboard sections">
+      <button data-tab="overview">Overview</button><button data-tab="projects" class="selected">Projects</button><button data-tab="profile">Profile</button><button data-tab="pricing">Pricing</button><button data-tab="testimonials">Testimonials</button>
+    </nav>
+    <div class="account-nav"><a class="view-site" href="/" target="_blank" rel="noopener">View website ↗</a><button type="button" id="logout" aria-label="Sign out">Sign out</button><span class="account-avatar" aria-hidden="true">AE</span></div>
+  </header>
+  <div class="workspace">
+    <header class="topbar"><div class="work-status"><p class="eyebrow">STUDIO <span class="crumb-sep">/</span> <span id="breadcrumb">Projects</span></p><span id="save-status" role="status">All changes saved</span></div><div class="top-actions"><button id="publish" class="primary" type="button">Publish changes ↗</button></div></header>
+    <main id="view" tabindex="-1"></main>
+    <footer class="dash-footer"><span>© Adeyemi Emmanuel</span><span>PORTFOLIO STUDIO · OWNER ACCESS</span></footer>
+  </div>
+</div>
+<dialog id="draft-preview" aria-labelledby="preview-title"><div class="preview-bar"><div><p class="eyebrow">DRAFT PREVIEW</p><h2 id="preview-title">Project preview</h2></div><button id="close-preview" class="icon-btn" type="button" aria-label="Close preview">✕</button></div><div id="preview-body"></div></dialog>
 </body></html>

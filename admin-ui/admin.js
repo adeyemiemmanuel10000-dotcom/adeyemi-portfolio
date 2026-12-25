@@ -1,11 +1,12 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let data,tab='overview',editing=null,dirty=false,setup=false,tokenLogin=false,busy=false;
+let data,tab='projects',editing=null,dirty=false,setup=false,tokenLogin=false,busy=false;
+let projectFilter='All projects',projectQuery='';
 const categories=['UI/UX Design','Development','Graphic Design'];
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function add(parent,...children){parent.append(...children);return parent}
 function button(text,action,cls='secondary'){const b=node('button',text,cls);b.type='button';b.addEventListener('click',action);return b}
-function mark(){dirty=true;$('save-status').textContent='Unpublished changes';$('save-status').classList.add('dirty');$('publish').disabled=false}
+function mark(){dirty=true;$('save-status').textContent='Unpublished changes';$('save-status').classList.add('dirty');$('publish').disabled=busy}
 function status(text){$('save-status').textContent=text;$('save-status').classList.toggle('dirty',dirty)}
 function error(e){status(e.message||'Something went wrong.');$('save-status').classList.add('dirty')}
 async function api(url,method='GET',data){
@@ -33,10 +34,10 @@ $('auth-form').addEventListener('submit',async e=>{
   try{await api(setup?'setup':'login','POST',tokenLogin?{token:$('password').value}:{password:$('password').value,token:$('setup-code').value});$('password').value='';$('setup-code').value='';await enter()}
   catch(e){$('auth-error').textContent=e.message}finally{$('auth-submit').disabled=false}
 });
-async function enter(){data=await api('content');dirty=false;tab='overview';editing=null;$('auth').hidden=true;$('dashboard').hidden=false;$('publish').disabled=true;status('All changes saved');render()}
-function go(next){tab=next;editing=null;render();$('view').focus()}
+async function enter(){data=await api('content');dirty=false;tab='projects';editing=null;projectFilter='All projects';projectQuery='';$('auth').hidden=true;$('dashboard').hidden=false;$('publish').disabled=true;status('All changes saved');render()}
+function go(next){if(busy)return;tab=next;editing=null;render();window.scrollTo(0,0);$('view').focus({preventScroll:true})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-$('logout').onclick=async()=>{if(dirty&&!confirm('Discard unpublished changes and sign out?'))return;try{await api('logout','POST');dirty=false;data=null;await initialize()}catch(e){error(e)}};
+$('logout').onclick=async()=>{if(busy)return;if(dirty&&!confirm('Discard unpublished changes and sign out?'))return;try{await api('logout','POST');dirty=false;data=null;await initialize()}catch(e){error(e)}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 $('publish').onclick=async()=>{
   if(!dirty||busy)return;
@@ -55,17 +56,36 @@ function select(title,value,options,change){
   for(const name of options){const op=node('option',name);op.value=name;el.append(op)}el.value=value;el.onchange=()=>{change(el.value);mark()};return add(label,el)
 }
 function checkbox(title,value,change){const l=node('label',undefined,'check'),el=node('input');el.type='checkbox';el.checked=value;el.onchange=()=>{change(el.checked);mark()};return add(l,el,node('span',title))}
-function media(title,value,change,dimensions,original){
-  const wrap=node('div',undefined,'media-area'),img=node('img');img.alt=title;img.src=value?'/'+value.replace(/^\//,''):'/favicon.svg';wrap.append(img);
-  const label=node('label',title),input=node('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';label.append(input,node('span','JPEG, PNG or WebP · up to 6 MB'));wrap.append(label);
-  if(original&&value!==original)wrap.append(button('Restore original',()=>{change(original);mark();render()}));
-  input.onchange=async()=>{
-    const f=input.files[0];if(!f)return;if(f.size>6*1024*1024){error(Error('Maximum image size is 6 MB.'));return}
-    const objectUrl=URL.createObjectURL(f);const probe=new Image();probe.src=objectUrl;$('publish').disabled=true;busy=true;status('Uploading image…');
+function artworkSrc(value){return value?'/'+value.replace(/^\//,''):''}
+function coverIcon(){const icon=node('span','+', 'upload-plus');icon.setAttribute('aria-hidden','true');return icon}
+function media(title,value,change,dimensions,original,{canvas=false}={}){
+  const wrap=node('div',undefined,canvas?'cover-editor':'media-area');
+  const img=node('img');img.alt=title;img.hidden=!value;if(value)img.src=artworkSrc(value);
+  const input=node('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';input.className='file-input';input.setAttribute('aria-label','Upload '+title.toLowerCase());
+  const drop=node('label',undefined,canvas?'cover-drop':'small-drop');
+  const empty=node('div',undefined,'upload-empty');empty.append(coverIcon(),node('strong',value?'Replace image':'Upload an image'),node('span','Drag & drop or browse files'),node('small','JPG, PNG, WEBP · max 6 MB'));
+  if(canvas&&value)empty.hidden=true;
+  const hover=node('span','Replace image ↗','replace-overlay');hover.hidden=!value||!canvas;
+  drop.append(input,img,empty,hover);wrap.append(drop);
+  const info=node('div',undefined,'media-info');
+  const state=node('div',undefined,'media-state');state.append(node('strong',title),node('small',value?'Current image':'No image selected'));info.append(state);
+  const controls=node('div',undefined,'media-buttons');
+  controls.append(button(value?'Replace':'Browse files',()=>input.click(),'secondary'));
+  if(original&&value!==original)controls.append(button('Restore original',()=>{if(busy)return;change(original);mark();render()},'secondary'));
+  info.append(controls);wrap.append(info);
+  async function upload(f){
+    if(!f||busy)return;
+    if(f.size>6*1024*1024){error(Error('Maximum image size is 6 MB.'));return}
+    if(f.type&&!['image/png','image/jpeg','image/webp'].includes(f.type)){error(Error('Choose a JPG, PNG or WebP image.'));return}
+    const objectUrl=URL.createObjectURL(f);const probe=new Image();probe.src=objectUrl;$('publish').disabled=true;busy=true;status('Uploading image…');drop.classList.add('uploading');
     try{await probe.decode();if(probe.naturalWidth<16||probe.naturalHeight<16||probe.naturalWidth>12000||probe.naturalHeight>12000)throw Error('Choose an image between 16 and 12,000 pixels.');
-      const result=await api('upload','POST',f);change(result.url);if(dimensions)dimensions(probe.naturalWidth,probe.naturalHeight);img.src=result.url;mark();render()}
-    catch(e){error(e)}finally{busy=false;$('publish').disabled=!dirty;URL.revokeObjectURL(objectUrl);input.value=''}
-  };
+      const result=await api('upload','POST',f);change(result.url);if(dimensions)dimensions(probe.naturalWidth,probe.naturalHeight);mark();render()
+    }catch(e){error(e)}finally{busy=false;$('publish').disabled=!dirty;URL.revokeObjectURL(objectUrl);input.value='';drop.classList.remove('uploading')}
+  }
+  input.addEventListener('change',()=>upload(input.files[0]));
+  for(const name of ['dragenter','dragover'])drop.addEventListener(name,e=>{e.preventDefault();if(!busy)drop.classList.add('dragover')});
+  drop.addEventListener('dragleave',e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('dragover')});
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('dragover');upload(e.dataTransfer?.files?.[0])});
   return wrap
 }
 function panel(title,content){const box=node('section',undefined,'panel');return add(box,node('h2',title),content)}
@@ -83,37 +103,84 @@ function overview(root){
   root.append(node('p','Changes stay in this editor until you press Publish changes. GitHub saves your updates and Railway refreshes your live website. Only upload images and content you intend to make public.','notice'));
 }
 function newProject(){
+  if(busy)return;
   const id='new-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');
-  data.projects.push({id,name:'',description:'',type:'',category:'UI/UX Design',link:'',website:'',image:'',width:1920,height:1440,hidden:false,order:data.projects.length+1});editing=id;mark();render()
+  data.projects.push({id,name:'',description:'',type:'',category:'UI/UX Design',link:'',website:'',image:'',width:1920,height:1440,hidden:false,order:data.projects.length+1});editing=id;tab='projects';projectFilter='All projects';projectQuery='';mark();render();window.scrollTo(0,0)
 }
+function previewProject(p){
+  const shell=$('preview-body');shell.replaceChildren();$('preview-title').textContent=p.name||'Untitled project';
+  const heading=node('div',undefined,'preview-heading');heading.append(node('small',p.type||p.category),node('h3',p.name||'Untitled project'),node('p',p.description||'Add a description in Project details.'));
+  shell.append(heading);if(p.image){const img=node('img');img.src=artworkSrc(p.image);img.alt=p.name||'Project cover';shell.append(img)}else shell.append(node('div','Upload an image to preview your cover.','empty'));
+  shell.append(node('p','Draft cover preview · Existing custom animations are not played here.','preview-note'));
+  $('draft-preview').showModal()
+}
+$('close-preview').onclick=()=>$('draft-preview').close();
+$('draft-preview').addEventListener('click',e=>{if(e.target===$('draft-preview'))$('draft-preview').close()});
+function closeEditor(){if(busy)return;editing=null;render();window.scrollTo(0,0)}
 function projectEditor(p){
-  const box=node('section',undefined,'editor');box.append(node('h2',p.name||'New project'));
-  box.append(media('Project cover',p.image,v=>{p.image=v;if(v===p.originalImage){p.width=p.originalWidth;p.height=p.originalHeight}},(w,h)=>{p.width=w;p.height=h},p.originalImage));
-  if(p.id.startsWith('p'))box.append(node('p','The original cover keeps its custom animations. Uploading a replacement uses a clean, still cover.','notice'));
-  const grid=node('div',undefined,'form-grid');
+  const box=node('section',undefined,'editor-workspace');
+  const header=node('div',undefined,'editor-header');
+  const crumb=button('← All projects',closeEditor,'text-button');
+  const label=node('div',undefined,'editor-head-copy');label.append(node('p','PROJECT EDITOR','eyebrow'),node('h1',p.name||'New project'));
+  const actions=node('div',undefined,'editor-head-actions');actions.append(button('Preview draft',()=>previewProject(p),'secondary'),button('Done editing',closeEditor,'primary'));
+  header.append(crumb,label,actions);box.append(header);
+  const layout=node('div',undefined,'editor-layout');
+  const canvas=node('section',undefined,'editor-canvas');
+  const canvasTitle=node('div',undefined,'canvas-title');canvasTitle.append(node('span','PROJECT CANVAS','eyebrow'),node('small',p.image?p.width+' × '+p.height+' px':'No cover selected'));
+  canvas.append(canvasTitle);
+  const cover=media('Project cover',p.image,v=>{p.image=v;if(v===p.originalImage){p.width=p.originalWidth;p.height=p.originalHeight}},(w,h)=>{p.width=w;p.height=h},p.originalImage,{canvas:true});
+  canvas.append(cover);
+  const liveCopy=node('div',undefined,'canvas-copy'),liveType=node('p',p.type||p.category,'eyebrow'),liveTitle=node('h2',p.name||'Untitled project'),liveDesc=node('p',p.description||'Your project description appears here.');
+  liveCopy.append(liveType,liveTitle,liveDesc);canvas.append(liveCopy);
+  if(p.id.startsWith('p'))canvas.append(node('p','Original cover artwork retains its custom animation. A replacement becomes a still image.','canvas-note'));
+  const inspector=node('aside',undefined,'editor-inspector');
+  const section1=node('section',undefined,'inspector-section');
+  section1.append(node('div','01 / ADD CONTENT','eyebrow'),node('h2','Your project cover'));
+  const uploadAction=button(p.image?'Replace cover image':'Upload cover image',()=>cover.querySelector('input[type=file]').click(),'upload-action');uploadAction.prepend(coverIcon());section1.append(uploadAction,node('p','Use a high-quality image to represent the project.','inspector-hint'));
+  const section2=node('section',undefined,'inspector-section');
+  section2.append(node('div','02 / PROJECT DETAILS','eyebrow'),node('h2','Tell the story'));
+  const grid=node('div',undefined,'inspector-fields');
   for(const [key,title,max,type,placeholder] of [['name','Project title',90,'text','ALIX'],['type','Project type',90,'text','Mobile · Marketplace'],['description','Short description',250,'text','What the project does'],['link','Case study / Behance link',1200,'url','https://www.behance.net/gallery/...'],['website','Live website link (optional)',1200,'url','https://...']]){
-    grid.append(field(title,p[key],v=>p[key]=v,{max,type,placeholder,full:key==='description'}))
-  }grid.append(select('Category',p.category,categories,v=>p.category=v));box.append(grid,checkbox('Hide from public portfolio',p.hidden,v=>p.hidden=v));
-  const controls=node('div',undefined,'editor-actions');
-  controls.append(button('Done editing',()=>{editing=null;render()},'primary'));
-  if(p.id.startsWith('new-'))controls.append(button('Remove project',()=>{if(confirm('Remove this project from your draft?')){data.projects=data.projects.filter(x=>x.id!==p.id);editing=null;mark();render()}},'danger'));
-  box.append(controls);return box
+    grid.append(field(title,p[key],v=>{p[key]=v;if(key==='name'){liveTitle.textContent=v||'Untitled project';label.querySelector('h1').textContent=v||'New project'}if(key==='type')liveType.textContent=v||p.category;if(key==='description')liveDesc.textContent=v||'Your project description appears here.'},{max,type,placeholder,area:key==='description'}))
+  }
+  grid.append(select('Category',p.category,categories,v=>{p.category=v;if(!p.type)liveType.textContent=v}));section2.append(grid);
+  const section3=node('section',undefined,'inspector-section');
+  section3.append(node('div','03 / VISIBILITY','eyebrow'),node('h2','Publishing settings'),checkbox('Hide from public portfolio',p.hidden,v=>p.hidden=v),node('p','Done editing keeps changes in this session. Publish changes saves them to GitHub and updates your portfolio.','inspector-hint'));
+  if(p.id.startsWith('new-'))section3.append(button('Remove project',()=>{if(busy)return;if(confirm('Remove this project from your draft?')){data.projects=data.projects.filter(x=>x.id!==p.id);editing=null;mark();render()}},'danger'));
+  inspector.append(section1,section2,section3);layout.append(canvas,inspector);box.append(layout);return box
 }
+function editProject(id){if(busy)return;editing=id;render();window.scrollTo(0,0)}
 function projects(root){
-  root.append(page('Projects','Add projects, edit descriptions, reorder and manage visibility.',button('+ Add project',newProject,'primary')));
-  const current=data.projects.find(p=>p.id===editing);if(current)root.append(projectEditor(current));
-  const list=node('div',undefined,'project-list');
-  data.projects.forEach((p,i)=>{
-    const row=node('article',undefined,'project-row'),img=node('img');img.src=p.image?'/'+p.image.replace(/^\//,''):'/favicon.svg';img.alt=p.name||'Project cover';row.append(img);
-    const copy=node('div');add(copy,node('h3',p.name||'Untitled project'),node('p',p.category+' · '+(p.type||'New project')),node('span',p.hidden?'Hidden':'Visible',p.hidden?'tag off':'tag'));row.append(copy);
-    const tools=node('div',undefined,'tools');
-    const up=button('↑',()=>move(i,-1),'icon-btn');up.disabled=i===0;up.setAttribute('aria-label','Move '+(p.name||'project')+' up');
-    const down=button('↓',()=>move(i,1),'icon-btn');down.disabled=i===data.projects.length-1;down.setAttribute('aria-label','Move '+(p.name||'project')+' down');
-    add(tools,up,down,button(p.hidden?'Show':'Hide',()=>{p.hidden=!p.hidden;mark();render()}),button('Edit',()=>{editing=p.id;render();document.querySelector('.editor').scrollIntoView({block:'start'})}));
-    add(row,tools);list.append(row)
-  });root.append(list)
+  const current=data.projects.find(p=>p.id===editing);if(current){root.append(projectEditor(current));return}
+  const head=page('My projects','Curate your portfolio, update artwork and publish new work.',button('+ Create project',newProject,'primary'));
+  const sub=node('div',undefined,'project-summary');sub.append(node('span',String(data.projects.filter(p=>!p.hidden).length).padStart(2,'0')+' visible projects','summary-count'),node('span',' · '+data.projects.filter(p=>p.hidden).length+' hidden'));head.firstChild.append(sub);root.append(head);
+  const toolbar=node('div',undefined,'gallery-toolbar');
+  const chips=node('div',undefined,'gallery-filters');chips.setAttribute('aria-label','Filter projects');
+  for(const name of ['All projects',...categories,'Hidden']){const chip=button(name,()=>{projectFilter=name;render()},'filter-chip');chip.classList.toggle('active',projectFilter===name);chip.setAttribute('aria-pressed',String(projectFilter===name));chips.append(chip)}
+  const search=node('input');search.type='search';search.placeholder='Search projects';search.setAttribute('aria-label','Search projects');search.value=projectQuery;search.className='gallery-search';toolbar.append(chips,search);root.append(toolbar);
+  const grid=node('div',undefined,'project-grid');root.append(grid);
+  function paint(){
+    grid.replaceChildren();
+    const filtered=data.projects.map((p,i)=>({p,i})).filter(({p})=>(projectFilter==='All projects'||(projectFilter==='Hidden'?p.hidden:p.category===projectFilter))&&[p.name,p.description,p.type].join(' ').toLowerCase().includes(projectQuery.toLowerCase()));
+    if(!filtered.length){grid.append(node('div','No matching projects. Try another filter.','empty'));return}
+    for(const {p,i} of filtered){
+      const card=node('article',undefined,'project-card');
+      const cover=button('',()=>editProject(p.id),'project-cover');cover.setAttribute('aria-label','Edit '+(p.name||'untitled project'));
+      if(p.image){const img=node('img');img.src=artworkSrc(p.image);img.alt=p.name||'Project cover';img.loading='lazy';cover.append(img)}else{cover.append(coverIcon(),node('strong','Add cover image'))}
+      const badge=node('span',p.hidden?'Hidden':'Visible',p.hidden?'visibility-badge off':'visibility-badge');cover.append(badge);
+      const meta=node('div',undefined,'project-meta');meta.append(node('p',String(i+1).padStart(2,'0')+' / '+p.category,'eyebrow'),node('h3',p.name||'Untitled project'),node('p',p.type||'New project','project-type'));
+      const tools=node('div',undefined,'card-actions');
+      const reorder=node('div',undefined,'reorder');
+      const up=button('↑',()=>move(i,-1),'icon-btn');up.disabled=i===0;up.setAttribute('aria-label','Move '+(p.name||'project')+' up');
+      const down=button('↓',()=>move(i,1),'icon-btn');down.disabled=i===data.projects.length-1;down.setAttribute('aria-label','Move '+(p.name||'project')+' down');
+      reorder.append(up,down);
+      tools.append(reorder,button(p.hidden?'Show':'Hide',()=>{if(busy)return;p.hidden=!p.hidden;mark();render()},'text-button'),button('Edit ↗',()=>editProject(p.id),'secondary'));
+      card.append(cover,meta,tools);grid.append(card)
+    }
+  }
+  search.addEventListener('input',()=>{projectQuery=search.value;paint()});paint();
 }
-function move(i,dir){const j=i+dir;if(j<0||j>=data.projects.length)return;[data.projects[i],data.projects[j]]=[data.projects[j],data.projects[i]];mark();render()}
+function move(i,dir){if(busy)return;const j=i+dir;if(j<0||j>=data.projects.length)return;[data.projects[i],data.projects[j]]=[data.projects[j],data.projects[i]];mark();render()}
 function profile(root){
   root.append(page('Profile','Keep your introduction, experience and portrait consistent across pages.'));
   const p=data.profile,box=node('div',undefined,'form-grid');
@@ -136,11 +203,11 @@ function testimonials(root){
   if(!data.testimonials.length){root.append(node('div','No testimonials yet. Add genuine client feedback when you have it.','empty'));return}
   data.testimonials.forEach((t,i)=>{
     const grid=node('div',undefined,'form-grid');grid.append(field('Client name',t.name,v=>t.name=v,{max:90}),field('Role / company (optional)',t.role,v=>t.role=v,{max:120}),field('Testimonial',t.quote,v=>t.quote=v,{area:true,max:3000,full:true}));
-    grid.append(button('Remove testimonial',()=>{data.testimonials.splice(i,1);mark();render()},'danger'));root.append(panel('Testimonial '+(i+1),grid))
+    const actions=node('div',undefined,'testimonial-actions');const up=button('↑ Move up',()=>{if(busy||i===0)return;[data.testimonials[i-1],data.testimonials[i]]=[data.testimonials[i],data.testimonials[i-1]];mark();render()});up.disabled=i===0;const down=button('↓ Move down',()=>{if(busy||i===data.testimonials.length-1)return;[data.testimonials[i+1],data.testimonials[i]]=[data.testimonials[i],data.testimonials[i+1]];mark();render()});down.disabled=i===data.testimonials.length-1;actions.append(up,down,button('Remove testimonial',()=>{if(busy)return;data.testimonials.splice(i,1);mark();render()},'danger'));grid.append(actions);root.append(panel(t.name||'Testimonial '+(i+1),grid))
   })
 }
 function render(){
-  const root=$('view');root.replaceChildren();$('breadcrumb').textContent=tab[0].toUpperCase()+tab.slice(1);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});
+  const root=$('view');root.replaceChildren();root.classList.toggle('editing-project',tab==='projects'&&!!editing);$('breadcrumb').textContent=tab==='projects'&&editing?'Projects / Editor':tab[0].toUpperCase()+tab.slice(1);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});
   ({overview,projects,profile,pricing,testimonials})[tab](root);
 }
 initialize();
