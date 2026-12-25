@@ -27,11 +27,26 @@ async function req(route,method='GET',payload,options={}){
  assert.equal((await req('/admin-ui/admin.html')).status,404);
  r=await req('/admin');assert.equal(r.status,200);assert(r.headers.get('x-robots-tag').includes('noindex'));
  assert.equal((await req('/admin/api/content')).status,401);
+ assert.equal((await req('/admin/api/analytics')).status,401);
+ assert.equal((await req('/analytics.js')).status,404);
+ assert.equal((await req('/analytics-client.js')).status,200);
+ const traffic={auth:false,headers:{'x-portfolio-analytics':'1','content-type':'application/json','sec-fetch-site':'same-origin'}};
+ assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'Work',source:'Search',device:'Desktop'},traffic)).status,204);
+ assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'About me',source:'Internal',device:'Desktop'},traffic)).status,204);
+ assert.equal((await req('/api/visitor-event','POST',{type:'action',page:'Work',action:'Project preview'},traffic)).status,204);
+ assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'Work',source:'Direct / unknown',device:'Mobile'},{...traffic,headers:{...traffic.headers,dnt:'1'}})).status,204);
+ assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'PRIVATE',source:'Search',device:'Desktop'},traffic)).status,400);
+ assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'Work',source:'Search',device:'Desktop'},{...traffic,headers:{...traffic.headers,origin:'https://example.com'}})).status,403);
+ assert.equal((await req('/api/visitor-event','GET')).status,405);
+
  assert.equal((await req('/admin/api/setup','POST',{token,password},{csrf:false})).status,403);
  assert.equal((await req('/admin/api/setup','POST',{token:'wrong',password})).status,401);
  assert.equal((await req('/admin/api/setup','POST',{token,password:'short'})).status,400);
  r=await req('/admin/api/setup','POST',{token,password});assert.equal(r.status,200);assert(r.headers.get('set-cookie').includes('HttpOnly'));assert(r.headers.get('set-cookie').includes('SameSite=Strict'));
  assert.equal((await req('/admin/api/setup','POST',{token,password})).status,403);
+ let stats=await (await req('/admin/api/analytics')).json();assert.equal(stats.days.length,90);let today=stats.days.at(-1);assert.equal(today.pageViews,2);assert.equal(today.entrances,1);assert.equal(today.pages['About me'],1);assert.equal(today.sources.Search,1);assert.equal(today.actions['Project preview'],1);
+ assert.equal((await req('/api/visitor-event','POST',{type:'view',page:'Work',source:'Search',device:'Desktop'},{headers:traffic.headers})).status,204);
+ assert.equal((await(await req('/admin/api/analytics')).json()).days.at(-1).pageViews,2); // owner sessions excluded
  r=await req('/admin/api/content');let c=await r.json();assert.equal(c.projects.length,10);assert.equal(c.projects[1].name,'ALIX');
  assert.equal((await req('/admin/api/content','PUT',c,{auth:false})).status,401);
  assert.equal((await req('/admin/api/content','PUT',c,{headers:{origin:'https://example.com'}})).status,403);
@@ -51,6 +66,7 @@ async function req(route,method='GET',payload,options={}){
  const js=await (await req('/projects.js')).text();assert(js.includes('new project')||js.includes('New project'));assert(!js.includes('<script>alert(1)</script>'));require('node:vm').runInNewContext(js);
  await stop();await start();currentCookie='';
  assert.equal((await req('/admin/api/content')).status,401);assert.equal((await req('/admin/api/login','POST',{password:'wrong'})).status,401);assert.equal((await req('/admin/api/login','POST',{password})).status,200);
+ stats=await(await req('/admin/api/analytics')).json();assert.equal(stats.days.at(-1).pageViews,2);assert.equal(stats.days.at(-1).entrances,1);assert.equal(stats.days.at(-1).actions['Project preview'],1);
  c=await (await req('/admin/api/content')).json();assert.equal(c.projects.length,11);assert.equal(c.profile.years,'03+');assert.equal(c.version,1);
  assert.equal((await req('/admin/api/logout','POST')).status,200);assert.equal((await req('/admin/api/content')).status,401);
  console.log('PASS: default rendering, protected login/setup, CSRF, validation, private uploads, publish, escaping, persistence, logout');

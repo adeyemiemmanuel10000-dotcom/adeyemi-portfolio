@@ -1,5 +1,6 @@
 'use strict';
 const fs = require('node:fs');
+const analytics = require('./analytics');
 const path = require('node:path');
 const os = require('node:os');
 const {createGitHubStore,readPublicFile,CONTENT_FILE,MEDIA_DIR,MAX_MEDIA_BYTES}=require('./github-store');
@@ -260,6 +261,7 @@ async function handle(req,res,u){
     }
     const id=session(req);if(!id){json(res,401,{error:'Sign in to continue.'});return true}
     if(u==='/admin/api/logout'&&req.method==='POST'){sessions.delete(id);json(res,200,{ok:true},{'Set-Cookie':cookie('',0)});return true}
+    if(u==='/admin/api/analytics'&&req.method==='GET'){json(res,200,analytics.report());return true}
     if(u==='/admin/api/content'&&req.method==='GET'){json(res,200,{...state,projects:state.projects.map(p=>{const b=base.find(x=>x.id===p.id);return b?{...p,originalImage:b.image,originalWidth:b.width,originalHeight:b.height}:p})});return true}
     if(u==='/admin/api/content'&&req.method==='PUT'){
       if(publishing){json(res,409,{error:'A portfolio update is already publishing. Please wait.'});return true}
@@ -332,4 +334,4 @@ function startSync(){
   void syncPublic();
   const timer=setInterval(()=>void syncPublic(),180000);timer.unref();
 }
-module.exports={handle,liveProjects,renderHTML,startSync};
+module.exports={handle,liveProjects,renderHTML,startSync,isAuthenticated:req=>!!session(req)};

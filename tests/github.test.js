@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');const os=require('node:os');const path=require('node:path');
 const http=require('node:http');const crypto=require('node:crypto');const {spawn}=require('node:child_process');
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-github-test-'));
-for(const f of ['server.js','admin-core.js','github-store.js','projects.js','index.html','about.html','app.js'])fs.copyFileSync(f,path.join(temp,f));
+for(const f of ['server.js','analytics.js','admin-core.js','github-store.js','projects.js','index.html','about.html','app.js'])fs.copyFileSync(f,path.join(temp,f));
 fs.cpSync('admin-ui',path.join(temp,'admin-ui'),{recursive:true});
 const sha=v=>crypto.createHash('sha1').update(JSON.stringify(v)).digest('hex');
 const blobs=new Map(),trees=new Map(),commits=new Map();let branch,conflict=false,interrupted=false,called=[];

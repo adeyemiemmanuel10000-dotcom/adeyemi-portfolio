@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let data,tab='projects',editing=null,dirty=false,setup=false,tokenLogin=false,busy=false;
+let data,tab='overview',editing=null,dirty=false,setup=false,tokenLogin=false,busy=false;
 let projectFilter='All projects',projectQuery='';
 const categories=['UI/UX Design','Development','Graphic Design'];
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
@@ -34,7 +34,7 @@ $('auth-form').addEventListener('submit',async e=>{
   try{await api(setup?'setup':'login','POST',tokenLogin?{token:$('password').value}:{password:$('password').value,token:$('setup-code').value});$('password').value='';$('setup-code').value='';await enter()}
   catch(e){$('auth-error').textContent=e.message}finally{$('auth-submit').disabled=false}
 });
-async function enter(){data=await api('content');dirty=false;tab='projects';editing=null;projectFilter='All projects';projectQuery='';$('auth').hidden=true;$('dashboard').hidden=false;$('publish').disabled=true;status('All changes saved');render()}
+async function enter(){data=await api('content');dirty=false;tab='overview';editing=null;projectFilter='All projects';projectQuery='';$('auth').hidden=true;$('dashboard').hidden=false;$('publish').disabled=true;status('All changes saved');render()}
 function go(next){if(busy)return;tab=next;editing=null;render();window.scrollTo(0,0);$('view').focus({preventScroll:true})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $('logout').onclick=async()=>{if(busy)return;if(dirty&&!confirm('Discard unpublished changes and sign out?'))return;try{await api('logout','POST');dirty=false;data=null;await initialize()}catch(e){error(e)}};
@@ -89,18 +89,60 @@ function media(title,value,change,dimensions,original,{canvas=false}={}){
   return wrap
 }
 function panel(title,content){const box=node('section',undefined,'panel');return add(box,node('h2',title),content)}
+let analyticsRange=7,analyticsRequest=0;
 function overview(root){
-  root.append(page('Good to see you, Emmanuel.','Manage your live portfolio from a single workspace.'));
-  const welcome=node('section',undefined,'welcome');const link=node('a','Open live portfolio ↗');link.href='/';link.target='_blank';link.rel='noopener';
-  add(welcome,node('p','YOUR CREATIVE SPACE','eyebrow'),node('h2','Your work. Your control.'),node('p','Edit projects, keep your story up to date and publish changes whenever you’re ready.'),link);root.append(welcome);
-  const cards=node('div',undefined,'metrics');
-  const metrics=[['Live projects',data.projects.filter(p=>!p.hidden).length,'Visible work'],['Hidden projects',data.projects.filter(p=>p.hidden).length,'Unpublished work'],['Testimonials',data.testimonials.length,'Client feedback']];
-  for(const [label,count,copy] of metrics)add(cards,add(node('div',undefined,'metric'),node('small',label),node('strong',String(count).padStart(2,'0')),node('p',copy)));root.append(cards);
-  const quick=node('div',undefined,'quick');
-  for(const [id,title,copy] of [['projects','Manage projects ↗','Add covers, links and reorder your work.'],['profile','Edit profile ↗','Update your bio, avatar and experience.'],['pricing','Edit pricing ↗','Change package details and quotes.'],['testimonials','Client feedback ↗','Publish genuine client testimonials.']]){
-    const b=button(title,()=>go(id));b.append(node('small',copy));quick.append(b)
-  }root.append(quick);
-  root.append(node('p','Changes stay in this editor until you press Publish changes. GitHub saves your updates and Railway refreshes your live website. Only upload images and content you intend to make public.','notice'));
+  const request=++analyticsRequest;
+  const controls=node('div',undefined,'analytics-controls');
+  const range=node('select');range.setAttribute('aria-label','Traffic date range');
+  for(const days of [7,30,90]){const opt=node('option','Last '+days+' days');opt.value=days;range.append(opt)}
+  range.value=analyticsRange;range.onchange=()=>{analyticsRange=Number(range.value);render()};
+  const refresh=button('↻ Refresh',()=>render(),'secondary');
+  controls.append(range,refresh);root.append(page('Visitor analytics','See how people discover and engage with your portfolio.',controls));
+  const content=node('div',undefined,'analytics-content');content.append(node('p','Loading live traffic…','analytics-loading'));root.append(content);
+  api('analytics').then(report=>{
+    if(tab!=='overview'||request!==analyticsRequest||!content.isConnected)return;
+    const collectionDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(report.startedAt));
+    const days=report.days.slice(-analyticsRange).filter(d=>d.date>=collectionDate),sum=key=>days.reduce((a,d)=>a+d[key],0);
+    const combine=key=>{const out={};for(const day of days)for(const [k,v] of Object.entries(day[key]))out[k]=(out[k]||0)+v;return out};
+    const views=sum('pageViews'),visits=sum('entrances'),clicks=Object.values(combine('actions')).reduce((a,v)=>a+v,0);
+    const last=days.at(-1),fmt=n=>Number(n).toLocaleString('en-US');
+    content.replaceChildren();const strip=node('div',undefined,'analytics-strip');
+    const signal=node('span','COLLECTING TRAFFIC','traffic-signal');signal.prepend(node('i'));
+    strip.append(signal,node('span','Tracking since '+new Date(report.startedAt).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos',day:'numeric',month:'short',year:'numeric'})+' · WAT'));
+    const csv=button('Export CSV ↓',()=>{
+      const keys=['date','pageViews','entrances',...Object.keys(last.pages),...Object.keys(last.sources),...Object.keys(last.devices),...Object.keys(last.actions)];
+      const rows=days.map(d=>[d.date,d.pageViews,d.entrances,...Object.values(d.pages),...Object.values(d.sources),...Object.values(d.devices),...Object.values(d.actions)].join(','));
+      const href=URL.createObjectURL(new Blob([keys.join(',')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=href;a.download='portfolio-analytics-'+last.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)
+    },'secondary');strip.append(csv);content.append(strip);
+    const cards=node('div',undefined,'analytics-metrics');
+    for(const [label,n,caption,glyph] of [['Visits',visits,'Estimated site entrances','↗'],['Page views',views,'Total pages viewed','▤'],['Views today',last.pageViews,'Since midnight WAT','◷'],['Interactions',clicks,'Project and contact clicks','✦']]){
+      const metric=node('article',undefined,'metric analytics-metric'),top=node('div',undefined,'analytics-metric-top');top.append(node('span',label),node('span',glyph,'analytics-icon'));
+      metric.append(top,node('strong',fmt(n)),node('p',caption));cards.append(metric)
+    }content.append(cards);
+    const graph=node('section',undefined,'panel analytics-chart');
+    const heading=node('div',undefined,'analytics-chart-heading');
+    const left=node('div');left.append(node('h2','Traffic over time'),node('p','Page views by day · '+(days.length<analyticsRange?'since tracking began':'last '+analyticsRange+' days')));
+    const key=node('span','Page views','chart-key');key.prepend(node('i'));heading.append(left,key);graph.append(heading);
+    const chart=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    chart.setAttribute('viewBox','0 0 760 220');chart.setAttribute('role','img');chart.setAttribute('aria-label','Daily page views: '+days.map(d=>d.date+' '+d.pageViews).join(', '));chart.classList.add('traffic-chart');
+    const svg=(tag,attrs,text)=>{const a=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);if(text!==undefined)a.textContent=text;chart.append(a);return a};
+    const max=Math.max(4,...days.map(d=>d.pageViews)),grid=Math.ceil(max/4),scale=grid*4;
+    for(let i=0;i<5;i++){const y=180-i*40;svg('line',{x1:38,x2:748,y1:y,y2:y,class:'chart-grid'});svg('text',{x:30,y:y+4,'text-anchor':'end',class:'chart-label'},fmt(i*grid))}
+    const step=708/days.length,w=Math.min(46,Math.max(3,step*.62));
+    days.forEach((d,i)=>{const x=40+i*step+(step-w)/2,h=d.pageViews/scale*160;const bar=svg('rect',{x,y:180-h,width:w,height:h||1,rx:Math.min(4,w/3),class:d.pageViews?'chart-bar':'chart-zero'});const tip=document.createElementNS('http://www.w3.org/2000/svg','title');tip.textContent=d.date+': '+d.pageViews+' views';bar.append(tip);
+      if(i===0||i===days.length-1||i%Math.ceil(days.length/6)===0)svg('text',{x:x+w/2,y:203,'text-anchor':'middle',class:'chart-label'},d.date.slice(5).replace('-','/'))
+    });graph.append(chart);if(!views)graph.append(node('p','No recorded page views in this period yet. Real visits will appear here as they happen.','analytics-empty'));content.append(graph);
+    function list(title,sub,values){
+      const section=node('section',undefined,'panel analytics-breakdown');section.append(node('h2',title),node('p',sub,'breakdown-note'));
+      const entries=Object.entries(values).sort((a,b)=>b[1]-a[1]);const total=entries.reduce((a,x)=>a+x[1],0);
+      for(const [label,value] of entries){const row=node('div',undefined,'analytics-row'),meta=node('div',undefined,'analytics-row-meta');meta.append(node('span',label),node('strong',fmt(value)));
+        const bar=node('progress');bar.max=total||1;bar.value=value;bar.setAttribute('aria-label',label+' '+value+' of '+total);row.append(meta,bar);section.append(row)
+      }return section
+    }
+    const breakdowns=node('div',undefined,'analytics-breakdowns');
+    breakdowns.append(list('Popular pages','Page views by section',combine('pages')),list('Traffic sources','Where visits started',combine('sources')),list('Devices','Page views by device type',combine('devices')),list('Engagement','Clicks, not confirmed enquiries or bookings',combine('actions')));content.append(breakdowns);
+    content.append(node('p','Privacy-friendly: no visitor names, cookies, IP addresses or individual visitor profiles are stored. Visits are estimated from entry page views, not unique people. This free local history is limited to 90 days and may reset on a new Railway deployment or container replacement; export CSV to keep a copy. Historical visits before tracking began are unavailable.','notice analytics-note'));
+  }).catch(e=>{if(tab==='overview'&&request===analyticsRequest){content.replaceChildren(node('p','Traffic could not be loaded. '+e.message,'notice'),button('Try again',()=>render(),'secondary'))}});
 }
 function newProject(){
   if(busy)return;

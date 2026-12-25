@@ -5,6 +5,7 @@ const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const { projectHeading } = require('./projects');
 const admin = require('./admin-core');
+const analytics = require('./analytics');
 
 const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
@@ -20,7 +21,7 @@ const searchFiles = new Map([
 const pageTemplate=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const aboutTemplate=fs.readFileSync(path.join(__dirname,'about.html'),'utf8');
 const projectTemplate=fs.readFileSync(path.join(__dirname,'projects.js'),'utf8');
-const publicFiles=new Set(['style.css','app.js','projects.js','about.css','about.js','favicon.svg','splash.js','avatar-motion.css','profile-motion.css','profile-motion.js','booking.js','enquiry.js','enquiry.css']);
+const publicFiles=new Set(['style.css','app.js','projects.js','about.css','about.js','favicon.svg','splash.js','avatar-motion.css','profile-motion.css','profile-motion.js','booking.js','enquiry.js','enquiry.css','analytics-client.js']);
 function ordered(projects){return projects.map((p,i)=>({p,i,order:p.displayOrder??i+1})).filter(({p})=>!p.hidden).sort((a,b)=>a.order-b.order)}
 function homepage(){
   const list=ordered(admin.liveProjects());
@@ -90,6 +91,7 @@ http.createServer(async (req,res) => {
     res.writeHead(400);
     return res.end();
   }
+  if(url==='/api/visitor-event')return analytics.handle(req,res,admin.isAuthenticated(req));
   if(await admin.handle(req,res,url))return;
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end();}
   // Serve a single canonical homepage, retaining any query parameters.
