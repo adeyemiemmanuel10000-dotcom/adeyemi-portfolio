@@ -54,6 +54,11 @@ const testimonialDefaults = [
     "name": "Samuel Akintunde",
     "role": "Founder, ALIX Ventures Limited",
     "quote": "Working with Adeyemi Emmanuel (Adeyemi UI/UX Designer) on the Alix website was a valuable experience. He demonstrated a good understanding of our brand vision and translated our business concept into a clean, modern and professionally structured digital experience.\n\nOne thing I particularly appreciate about his work is how the design communicates what Alix represents while making the platform’s services and purpose easier for potential customers to understand. The layout, navigation structure, service presentation and call-to-action placements all contribute to giving the website a more organised and user-friendly feel.\n\nI genuinely appreciate his work and dedication, and I’d gladly recommend him!"
+  },
+  {
+    "name": "Kfir Bar-Levav",
+    "role": "Co-founder, Woojer",
+    "quote": "I just went through the new UI screens—truly kol hakavod (well done) Emmanuel . The flow is super intuitive, clean, and hits the exact feeling we want users to experience. You nailed the details without overcomplicating things. Keep up the great work, really appreciate what you're bringing to the team."
   }
 ];
 function defaults(){return {version:0,projects:structuredClone(base),profile:structuredClone(profileDefaults),pricing:structuredClone(pricingDefaults),testimonials:structuredClone(testimonialDefaults)}}
